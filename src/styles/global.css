@@ -3,14 +3,15 @@
 @theme {
     --color-*: initial;
 
-    --color-sky-blue: oklch(87.3% 0.066 230.6);
-    --color-sky-purple: oklch(87.3% 0.085 310.8);
-    --color-sky-pink: oklch(92.3% 0.07 326.1);
+    --color-highlight-purple: oklch(87.3% 0.085 310.8);
+    --color-highlight-pink: oklch(92.3% 0.07 326.1);
+    --color-highlight-mint: oklch(92.3% 0.07 158.5);
 
-    --color-highlight: oklch(87.3% 0.085 310.8);
-    --color-ink: oklch(29% 0.016 290);
-    --color-muted: oklch(53% 0.037 291);
-    --color-panel: oklch(100% 0 0);
+    --color-pen: oklch(29% 0.016 290);
+    --color-pencil: oklch(53% 0.037 291);
+
+    --color-paper: oklch(100% 0 0);
+    --color-grid: oklch(87.3% 0.066 230.6);
 }
 
 @theme inline {
