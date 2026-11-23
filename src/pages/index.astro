@@ -1,21 +1,31 @@
 ---
-import { Font } from "astro:assets";
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Polaroid from "../components/Polaroid.astro";
+import candid from "../assets/images/candid.jpg";
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <Font cssVariable="--font-shantell-sans" preload />
-        <Font cssVariable="--font-nunito" preload />
-        <title>Astro</title>
-    </head>
-    <body
-        class="min-h-svh bg-paper bg-[radial-gradient(circle,var(--color-grid)_1px,transparent_1px)]
-                 bg-size-[15px_15px]"
-    ></body>
-</html>
+<BaseLayout
+    title="Noah Park-Nguyen"
+    description="Welcome to my corner of the web."
+>
+    <header></header>
+    <main class="items-center justify-center flex">
+        <div class="relative">
+            <hgroup>
+                <h1 class="font-hand text-5xl font-bold">Noah Park-Nguyen</h1>
+                <p>Welcome!</p>
+            </hgroup>
+            <Polaroid
+                src={candid}
+                alt="Me smiling in a dark winter coat, with bare trees behind me"
+                position="top"
+                tilt={4}
+                priority
+                class="top-8 left-full ml-16"
+            >
+                That's me!
+            </Polaroid>
+        </div>
+    </main>
+    <footer></footer>
+</BaseLayout>
