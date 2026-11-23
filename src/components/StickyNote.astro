@@ -1,0 +1,56 @@
+---
+import type { Highlighter } from "../lib/colours";
+
+interface Props {
+    colour: Highlighter;
+    tilt?: number;
+    class?: string;
+}
+
+const { colour, tilt = 0, class: className } = Astro.props;
+
+const colours = {
+    purple: "bg-highlight-purple",
+    pink: "bg-highlight-pink",
+    mint: "bg-highlight-mint",
+};
+---
+
+<aside
+    class:list={[
+        "absolute hidden size-56 overflow-hidden px-4.5 py-4 font-hand text-base leading-snug tracking-normal xl:block",
+        colours[colour],
+        className,
+    ]}
+    style={`rotate: ${tilt}deg`}
+>
+    <slot />
+</aside>
+
+<style>
+    aside {
+        clip-path: polygon(
+            0 0,
+            calc(100% - 1rem) 0,
+            100% 1rem,
+            100% 100%,
+            0 100%
+        );
+    }
+
+    aside::before {
+        --fold: oklch(from var(--color-pen) l c h / 20%);
+
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        border-width: 0 1rem 1rem 0;
+        border-style: solid;
+        border-color: transparent transparent var(--fold) var(--fold);
+        background-color: inherit;
+        box-shadow:
+            0 1px 1px rgb(0 0 0 / 0.3),
+            -1px 1px 1px rgb(0 0 0 / 0.2);
+    }
+</style>

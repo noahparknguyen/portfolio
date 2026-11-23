@@ -1,0 +1,101 @@
+---
+interface Props {
+    note: string;
+    side?: "left" | "right";
+}
+
+const { note, side = "right" } = Astro.props;
+
+const words = (await Astro.slots.render("default")).trim();
+const anchor = `--pen-${`${words} ${note}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}`;
+---
+
+<span style={`anchor-name: ${anchor}`} set:html={words} />
+<span
+    aria-hidden="true"
+    class:list={["arrow", side]}
+    style={`position-anchor: ${anchor}`}
+></span>
+<span
+    class:list={["note font-hand", side]}
+    style={`position-anchor: ${anchor}`}
+>
+    <span class="sr-only">(</span>
+    {note}
+    <span class="sr-only">)</span>
+</span>
+
+<style>
+    @reference "../styles/global.css";
+
+    .arrow,
+    .note {
+        display: none;
+        position: absolute;
+
+        @variant xl {
+            @supports (anchor-name: --a) {
+                display: block;
+            }
+        }
+    }
+
+    .note {
+        top: calc(anchor(top) + 0.25rem);
+        width: max-content;
+        max-width: 12rem;
+        font-size: 1.125rem;
+        line-height: 1.375;
+        letter-spacing: normal;
+        rotate: -3deg;
+    }
+
+    .note.right {
+        left: calc(100% + 3.5rem);
+    }
+
+    .note.left {
+        right: calc(100% + 3.5rem);
+    }
+
+    .arrow {
+        top: calc(anchor(bottom) - 0.2rem);
+        height: 0.5rem;
+        border-bottom: 1.5px solid currentColor;
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+
+    .arrow.right {
+        left: anchor(center);
+        right: -3rem;
+    }
+
+    .arrow.left {
+        right: anchor(center);
+        left: -3rem;
+    }
+
+    .arrow::after {
+        content: "";
+        position: absolute;
+        bottom: 0.05rem;
+        width: 0.45rem;
+        height: 0.45rem;
+        border-top: 1.5px solid currentColor;
+    }
+
+    .arrow.right::after {
+        right: 0.05rem;
+        border-right: 1.5px solid currentColor;
+        rotate: 30deg;
+    }
+
+    .arrow.left::after {
+        left: 0.05rem;
+        border-left: 1.5px solid currentColor;
+        rotate: -30deg;
+    }
+</style>
