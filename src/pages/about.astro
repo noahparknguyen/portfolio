@@ -11,14 +11,14 @@ import grad2026 from "../assets/images/grad-2026.jpg";
 
 <BaseLayout
     title="About – Noah Park-Nguyen"
-    description="The full journey, from 2020's high-school graduation, all the way until college graduation."
+    description="The full journey, from 2020's high-school graduation all the way to college graduation."
 >
     <header></header>
     <main class="flex flex-col items-center min-h-screen px-4 py-16">
         <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
             <Highlight colour="purple">About me!</Highlight>
         </h1>
-        <section class="max-w-2xl space-y-4 text-lg leading-8 tracking-wide p-5 border-2 border-pen">
+        <section class="max-w-2xl space-y-4 text-lg leading-8 tracking-wide p-5 border-3 border-pen bg-paper shadow-ink">
             <div class="relative">
                 <p>
                     In 2020, I graduated from high school with a
@@ -27,11 +27,47 @@ import grad2026 from "../assets/images/grad-2026.jpg";
                     <Highlight colour="pink">adult education courses</Highlight>{" "}
                     to improve my math and science grades in order to get into
                     either the HVAC or electrician program at{" "}
-                    <Highlight colour="purple">BCIT</Highlight>. Throughout the
-                    next few years (while waiting for the pandemic to clear), I
+                    <Highlight colour="purple">BCIT</Highlight>. Over the next
+                    few years (while waiting for the pandemic to clear), I
                     worked at various jobs in order to save up money, studied to
                     upgrade my transcript, and started applying to various
                     programs.
+                </p>
+                <StickyNote
+                    colour="purple"
+                    tilt={3}
+                    class="top-20 right-full mr-19"
+                >
+                    BCIT is a well-known tech and trade school in Burnaby.
+                </StickyNote>
+                <StickyNote
+                    colour="pink"
+                    tilt={2}
+                    class="top-0 left-full ml-18"
+                >
+                    The school district I was from has tuition-free adult
+                    education you can take to earn upgrade credits after
+                    graduating.
+                </StickyNote>
+            </div>
+            <Scribble align="right" tilt={1}>
+                I then invested that money in the stock known as TF2 crates.
+            </Scribble>
+            <div class="relative">
+                <p>
+                    But during this long waiting game, I thought back to my last
+                    year in school. Apparently, I forgot to hand in my elective
+                    selections for my last semester, so I had to sit with my
+                    counsellor and pick out a couple of{" "}
+                    <PenNote note="because I was stupid" side="left">
+                        classes last minute
+                    </PenNote>
+                    . This resulted in me choosing a beginner programming class
+                    as my final selection. At the time, I thought nothing of it,
+                    but looking back, I realized that was probably the most fun
+                    I've ever had in a classroom, probably ever. After thinking
+                    back on the fun I had, I decided to pivot. I wanted to study
+                    computer science.
                 </p>
                 <Polaroid
                     src={grad2020}
@@ -39,103 +75,77 @@ import grad2026 from "../assets/images/grad-2026.jpg";
                     position="top"
                     tilt={-2}
                     priority
-                    class="top-2 right-full mr-16"
+                    class="top-1 left-full ml-17"
                 >
                     class of 2020!
                 </Polaroid>
-                <StickyNote
-                    colour="purple"
-                    tilt={3}
-                    class="top-128 right-full mr-10"
-                >
-                    BCIT is a well-known tech and trade school in Burnaby.
-                </StickyNote>
-                <StickyNote
-                    colour="pink"
-                    tilt={2}
-                    class="top-10 left-full ml-10"
-                >
-                    The school district I was from has tuition-free adult
-                    education you can take to earn upgrade credits after
-                    graduating.
-                </StickyNote>
             </div>
-            <Scribble>
-                I then invested that money into the stock known as TF2 crates
-            </Scribble>
-            <p class="relative">
-                But during this long waiting game, I thought back to my last
-                year in school. Apparently, I forgot to hand in my elective
-                selections for my last semester, so I had to sit with my
-                counsellor and pick out a couple of classes last{" "}
-                <PenNote note="because I was stupid" side="left">
-                    minute
-                </PenNote>
-                . This resulted in me choosing a beginner programming class as
-                my final selection. At the time, I thought nothing of it, but
-                looking back, I realized that was probably the most fun I've
-                ever had in a classroom, probably ever. After thinking back on
-                the fun I had, I decided to pivot. I wanted to study computer
-                science.
-            </p>
-            <Scribble>Computah, get me into Harvard</Scribble>
+            <Scribble>Computah, get me into Harvard!</Scribble>
             <div class="relative">
                 <p>
                     I started applying to some universities and colleges
-                    locally. Got <PenNote note="humble brag">accepted</PenNote>{" "}
+                    locally. <PenNote note="humble brag">Got accepted</PenNote>{" "}
                     into a couple. But what really caught my eye was{" "}
                     <Highlight colour="purple">co-op programs</Highlight>. My
-                    dad was talking with his sister, and she told him about this
-                    Algonquin school that is known to have a pretty decent
-                    student work program. I was excited, but Algonquin is all
-                    the way across the country in Ottawa. Plus, I had never even
-                    set foot outside of BC. Why would I, an introverted,
-                    socially anxious homebody who's never lived away from his
-                    parents, suddenly move across the country to live on my own
-                    to attend a school I'd never even heard of? A month after
-                    applying I was accepted and was immediately shipped off to
-                    Ontario.
+                    dad was talking with his sister, and she told him about this{" "}
+                    <Highlight colour="pink">Algonquin</Highlight> school that
+                    is known to have a pretty decent co-op program. I was
+                    excited, but Algonquin is all the way across the country in{" "}
+                    <Highlight colour="mint">Ottawa</Highlight>. Plus, I had
+                    never even set foot outside of BC. Why would I, an
+                    introverted, socially anxious homebody who'd never lived
+                    away from his parents, suddenly move across the country to
+                    live on my own to attend a school I'd never even heard of? A
+                    month after applying, I was accepted and was immediately
+                    shipped off to Ontario.
                 </p>
                 <StickyNote
                     colour="purple"
                     tilt={-2}
-                    class="top-24 left-full ml-14"
+                    class="top-24 left-full ml-18"
                 >
-                    A co-op program is a post-secondary structure, common in
-                    Canada, where students can get real-world, full-time work
-                    experience during their program.
+                    A co-op program is a common setup in Canadian schools that
+                    lets you get real-world work experience in your field while
+                    you're still studying.
                 </StickyNote>
-            </div>
-            <Scribble>Somebody go smoke that yute</Scribble>
-            <div class="relative">
-                <p>
-                    At <Highlight colour="pink">Algonquin</Highlight>, I learned
-                    a lot, not just about computer science, but about myself as
-                    well. I'd always thought that I would forever be a
-                    procrastinator, that I just didn't have the discipline to
-                    turn in my work on time, and that I would be pulling
-                    all-nighters forever. Apparently not. I guess when you get
-                    to work on something you're actually interested and invested
-                    in, you actually want to get stuff{" "}
-                    <PenNote note="who knew?">done</PenNote>.
-                </p>
                 <StickyNote
                     colour="pink"
                     tilt={-2}
-                    class="bottom-8 right-full mr-12"
+                    class="top-14 right-full mr-18"
                 >
                     Fun fact: Algonquin College is named after the First Nations
                     people of the Ottawa Valley. "Algonquin" may come from a
                     Maliseet word meaning "they are our relatives."
                 </StickyNote>
+                <StickyNote
+                    colour="mint"
+                    tilt={2}
+                    class="top-86 right-full mr-17"
+                >
+                    To all you non-Canadians out there, Ottawa is the capital of
+                    Canada. Not Toronto, not Vancouver, Ottawa. It also comes
+                    from an Algonquin word meaning "to trade."
+                </StickyNote>
             </div>
-            <Scribble>Let's Go Wolves!</Scribble>
+            <Scribble align="centre" tilt={-2}>
+                Let's Go Wolves!
+            </Scribble>
+            <p>
+                At Algonquin, I learned a lot, not just about computer science,
+                but about myself as well. I'd always thought that I would
+                forever be a procrastinator, that I just didn't have the
+                discipline to turn in my work on time, and that I would be
+                pulling all-nighters forever. Apparently not. I guess when you
+                get to work on something you're actually interested and invested
+                in, you actually want to get stuff done.
+            </p>
+            <Scribble tilt={1}>Who knew?</Scribble>
             <div class="relative">
                 <Polaroid
                     src={grad2026}
                     alt="Mimi the cat looking at me proudly in front of my Algonquin College diploma."
                     tilt={3}
-                    class="top-10 left-full ml-12"
+                    class="top-12 left-full ml-18"
                 >
                     she's so proud :)
                 </Polaroid>
@@ -143,13 +153,16 @@ import grad2026 from "../assets/images/grad-2026.jpg";
                     Oh yeah, I guess I did learn some computer stuff as well. I
                     learned a ton about coding, software design, and system
                     architecture. If I had to pick a lesson I think stuck with
-                    me the most, it would be this. Most software is made with
-                    intent (even when it's poorly designed). You might find
-                    yourself asking: why does this coding language have this
-                    feature? Or, why does this software use this framework? With
-                    enough experience, you can discover why something was built
-                    the way it was, just through intuition. It's honestly a
-                    great exercise, especially when preparing for stuff like{" "}
+                    me the most, it would be this: most software is{" "}
+                    <PenNote note="unless you vibe code" side="left">
+                        made with intent
+                    </PenNote>{" "}
+                    (even when it's poorly designed). You might find yourself
+                    asking: why does this coding language have this feature? Or,
+                    why does this software use this framework? With enough
+                    experience, you can discover why something was built the way
+                    it was, just through intuition. It's honestly a great
+                    exercise, especially when preparing for stuff like{" "}
                     <Highlight colour="mint">technical interviews</Highlight>.
                     Exercising your deductive reasoning is a great way to
                     improve your problem-solving skills, which are especially
@@ -158,13 +171,24 @@ import grad2026 from "../assets/images/grad-2026.jpg";
                 <StickyNote
                     colour="mint"
                     tilt={3}
-                    class="bottom-0 right-full mr-14"
+                    class="-bottom-22 right-full mr-19"
                 >
                     Technical interviews for software jobs usually have you
                     answer questions about a language or tool, or code a
                     solution with data structures and algorithms.
                 </StickyNote>
             </div>
+            <p class="relative">
+                In fact, you could probably apply this lesson to other things in
+                life as well. Your past experiences will dictate how you
+                navigate the tough decisions you'll eventually encounter over
+                time, and being self-aware of how you make choices and come to
+                conclusions can make you realize things about yourself you may{" "}
+                <PenNote note="okay Master Oogway">never have known</PenNote>.
+            </p>
+            <Scribble align="right" tilt={1}>
+                Except me: I still don't know why I decided to move to Ontario.
+            </Scribble>
         </section>
     </main>
     <footer></footer>
