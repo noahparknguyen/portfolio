@@ -1,3 +1,21 @@
-<p class="-rotate-1 pl-6 font-hand text-lg text-pencil tracking-normal">
+---
+interface Props {
+    align?: "left" | "centre" | "right";
+    tilt?: number;
+}
+
+const { align = "left", tilt = -1 } = Astro.props;
+
+const aligns = {
+    left: "pl-6",
+    centre: "text-center",
+    right: "pr-6 text-right",
+};
+---
+
+<p
+    class:list={["font-hand text-lg text-pen tracking-normal", aligns[align]]}
+    style={`rotate: ${tilt}deg`}
+>
     <slot />
 </p>

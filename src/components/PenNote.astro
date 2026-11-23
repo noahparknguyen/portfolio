@@ -13,7 +13,12 @@ const anchor = `--pen-${`${words} ${note}`
     .replace(/^-|-$/g, "")}`;
 ---
 
-<span style={`anchor-name: ${anchor}`} set:html={words} />
+<span class="phrase" style={`anchor-name: ${anchor}`} set:html={words} />
+<span
+    aria-hidden="true"
+    class:list={["underline", side]}
+    style={`position-anchor: ${anchor}`}
+></span>
 <span
     aria-hidden="true"
     class:list={["arrow", side]}
@@ -31,8 +36,12 @@ const anchor = `--pen-${`${words} ${note}`
 <style>
     @reference "../styles/global.css";
 
-    .arrow,
-    .note {
+    .phrase {
+        white-space: nowrap;
+    }
+
+    .underline,
+    .arrow {
         display: none;
         position: absolute;
 
@@ -44,38 +53,63 @@ const anchor = `--pen-${`${words} ${note}`
     }
 
     .note {
-        top: calc(anchor(top) + 0.25rem);
-        width: max-content;
-        max-width: 12rem;
-        font-size: 1.125rem;
-        line-height: 1.375;
-        letter-spacing: normal;
-        rotate: -3deg;
+        @apply sr-only;
+
+        @variant xl {
+            @supports (anchor-name: --a) {
+                @apply not-sr-only;
+                position: absolute;
+                top: calc(anchor(top) + 0.25rem);
+                width: max-content;
+                max-width: 12rem;
+                font-size: 1.125rem;
+                line-height: 1.375;
+                letter-spacing: normal;
+                rotate: -3deg;
+            }
+        }
     }
 
     .note.right {
-        left: calc(100% + 3.5rem);
+        @variant xl {
+            left: calc(100% + 4.5rem);
+        }
     }
 
     .note.left {
-        right: calc(100% + 3.5rem);
+        @variant xl {
+            right: calc(100% + 4.5rem);
+        }
+    }
+
+    .underline,
+    .arrow {
+        border-bottom: 1.5px solid currentColor;
+    }
+
+    .underline {
+        top: calc(anchor(bottom) - 0.1rem);
+        left: calc(anchor(left) - 0.1rem);
+        right: calc(anchor(right) - 0.3rem);
+        height: 0.25rem;
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        rotate: -1deg;
     }
 
     .arrow {
-        top: calc(anchor(bottom) - 0.2rem);
-        height: 0.5rem;
-        border-bottom: 1.5px solid currentColor;
+        top: calc(anchor(bottom) + 0.15rem - 1.5px);
+        height: 0.45rem;
         border-radius: 0 0 50% 50% / 0 0 100% 100%;
     }
 
     .arrow.right {
         left: anchor(center);
-        right: -3rem;
+        right: -4rem;
     }
 
     .arrow.left {
         right: anchor(center);
-        left: -3rem;
+        left: -4rem;
     }
 
     .arrow::after {
