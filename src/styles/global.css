@@ -18,3 +18,10 @@
     --font-sans: var(--font-nunito);
     --font-hand: var(--font-shantell-sans);
 }
+
+@layer base {
+    html {
+        @apply min-h-svh bg-paper bg-[radial-gradient(circle,var(--color-grid)_1px,transparent_1px)]
+                 bg-size-[15px_15px] text-pen;
+    }
+}
