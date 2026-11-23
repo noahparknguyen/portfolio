@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StickyNote from "../components/StickyNote.astro";
+import Highlight from "../components/Highlight.astro";
+import Polaroid from "../components/Polaroid.astro";
+import PenNote from "../components/PenNote.astro";
+import Scribble from "../components/Scribble.astro";
+import grad2020 from "../assets/images/grad-2020.jpg";
+import grad2026 from "../assets/images/grad-2026.jpg";
+---
+
+<BaseLayout
+    title="About – Noah Park-Nguyen"
+    description="The full journey, from 2020's high-school graduation, all the way until college graduation."
+>
+    <header></header>
+    <main class="flex flex-col items-center min-h-screen px-4 py-16">
+        <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
+            <Highlight colour="purple">About me!</Highlight>
+        </h1>
+        <section class="max-w-2xl space-y-4 text-lg leading-8 tracking-wide p-5 border-2 border-pen">
+            <div class="relative">
+                <p>
+                    In 2020, I graduated from high school with a
+                    less-than-stellar transcript. The plan was fairly simple: do
+                    some{" "}
+                    <Highlight colour="pink">adult education courses</Highlight>{" "}
+                    to improve my math and science grades in order to get into
+                    either the HVAC or electrician program at{" "}
+                    <Highlight colour="purple">BCIT</Highlight>. Throughout the
+                    next few years (while waiting for the pandemic to clear), I
+                    worked at various jobs in order to save up money, studied to
+                    upgrade my transcript, and started applying to various
+                    programs.
+                </p>
+                <Polaroid
+                    src={grad2020}
+                    alt="Me in a blue graduation gown holding flowers in front of balloons that show 2020."
+                    position="top"
+                    tilt={-2}
+                    priority
+                    class="top-2 right-full mr-16"
+                >
+                    class of 2020!
+                </Polaroid>
+                <StickyNote
+                    colour="purple"
+                    tilt={3}
+                    class="top-128 right-full mr-10"
+                >
+                    BCIT is a well-known tech and trade school in Burnaby.
+                </StickyNote>
+                <StickyNote
+                    colour="pink"
+                    tilt={2}
+                    class="top-10 left-full ml-10"
+                >
+                    The school district I was from has tuition-free adult
+                    education you can take to earn upgrade credits after
+                    graduating.
+                </StickyNote>
+            </div>
+            <Scribble>
+                I then invested that money into the stock known as TF2 crates
+            </Scribble>
+            <p class="relative">
+                But during this long waiting game, I thought back to my last
+                year in school. Apparently, I forgot to hand in my elective
+                selections for my last semester, so I had to sit with my
+                counsellor and pick out a couple of classes last{" "}
+                <PenNote note="because I was stupid" side="left">
+                    minute
+                </PenNote>
+                . This resulted in me choosing a beginner programming class as
+                my final selection. At the time, I thought nothing of it, but
+                looking back, I realized that was probably the most fun I've
+                ever had in a classroom, probably ever. After thinking back on
+                the fun I had, I decided to pivot. I wanted to study computer
+                science.
+            </p>
+            <Scribble>Computah, get me into Harvard</Scribble>
+            <div class="relative">
+                <p>
+                    I started applying to some universities and colleges
+                    locally. Got <PenNote note="humble brag">accepted</PenNote>{" "}
+                    into a couple. But what really caught my eye was{" "}
+                    <Highlight colour="purple">co-op programs</Highlight>. My
+                    dad was talking with his sister, and she told him about this
+                    Algonquin school that is known to have a pretty decent
+                    student work program. I was excited, but Algonquin is all
+                    the way across the country in Ottawa. Plus, I had never even
+                    set foot outside of BC. Why would I, an introverted,
+                    socially anxious homebody who's never lived away from his
+                    parents, suddenly move across the country to live on my own
+                    to attend a school I'd never even heard of? A month after
+                    applying I was accepted and was immediately shipped off to
+                    Ontario.
+                </p>
+                <StickyNote
+                    colour="purple"
+                    tilt={-2}
+                    class="top-24 left-full ml-14"
+                >
+                    A co-op program is a post-secondary structure, common in
+                    Canada, where students can get real-world, full-time work
+                    experience during their program.
+                </StickyNote>
+            </div>
+            <Scribble>Somebody go smoke that yute</Scribble>
+            <div class="relative">
+                <p>
+                    At <Highlight colour="pink">Algonquin</Highlight>, I learned
+                    a lot, not just about computer science, but about myself as
+                    well. I'd always thought that I would forever be a
+                    procrastinator, that I just didn't have the discipline to
+                    turn in my work on time, and that I would be pulling
+                    all-nighters forever. Apparently not. I guess when you get
+                    to work on something you're actually interested and invested
+                    in, you actually want to get stuff{" "}
+                    <PenNote note="who knew?">done</PenNote>.
+                </p>
+                <StickyNote
+                    colour="pink"
+                    tilt={-2}
+                    class="bottom-8 right-full mr-12"
+                >
+                    Fun fact: Algonquin College is named after the First Nations
+                    people of the Ottawa Valley. "Algonquin" may come from a
+                    Maliseet word meaning "they are our relatives."
+                </StickyNote>
+            </div>
+            <Scribble>Let's Go Wolves!</Scribble>
+            <div class="relative">
+                <Polaroid
+                    src={grad2026}
+                    alt="Mimi the cat looking at me proudly in front of my Algonquin College diploma."
+                    tilt={3}
+                    class="top-10 left-full ml-12"
+                >
+                    she's so proud :)
+                </Polaroid>
+                <p>
+                    Oh yeah, I guess I did learn some computer stuff as well. I
+                    learned a ton about coding, software design, and system
+                    architecture. If I had to pick a lesson I think stuck with
+                    me the most, it would be this. Most software is made with
+                    intent (even when it's poorly designed). You might find
+                    yourself asking: why does this coding language have this
+                    feature? Or, why does this software use this framework? With
+                    enough experience, you can discover why something was built
+                    the way it was, just through intuition. It's honestly a
+                    great exercise, especially when preparing for stuff like{" "}
+                    <Highlight colour="mint">technical interviews</Highlight>.
+                    Exercising your deductive reasoning is a great way to
+                    improve your problem-solving skills, which are especially
+                    important in computer science.
+                </p>
+                <StickyNote
+                    colour="mint"
+                    tilt={3}
+                    class="bottom-0 right-full mr-14"
+                >
+                    Technical interviews for software jobs usually have you
+                    answer questions about a language or tool, or code a
+                    solution with data structures and algorithms.
+                </StickyNote>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+</BaseLayout>
