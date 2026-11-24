@@ -1,0 +1,240 @@
+---
+import type { ImageMetadata } from "astro";
+import type { Pastel } from "../lib/colours";
+import zed from "../assets/logos/zed.svg";
+import obsidian from "../assets/logos/obsidian.svg";
+import ubuntu from "../assets/logos/ubuntu.svg";
+import astro from "../assets/logos/astro.svg";
+import tailwind from "../assets/logos/tailwind.svg";
+import vite from "../assets/logos/vite.svg";
+import java from "../assets/logos/java.svg";
+import firefox from "../assets/logos/firefox.svg";
+import zsh from "../assets/logos/zsh.svg";
+import javascript from "../assets/logos/javascript.svg";
+
+const techs: { name: string; logo: ImageMetadata; colour: Pastel }[] = [
+    { name: "Zed", logo: zed, colour: "yellow" },
+    { name: "Obsidian", logo: obsidian, colour: "mint" },
+    { name: "Ubuntu", logo: ubuntu, colour: "blue" },
+    { name: "Astro", logo: astro, colour: "orange" },
+    { name: "Tailwind", logo: tailwind, colour: "pink" },
+    { name: "Vite", logo: vite, colour: "mint" },
+    { name: "Java", logo: java, colour: "purple" },
+    { name: "Firefox", logo: firefox, colour: "blue" },
+    { name: "Zsh", logo: zsh, colour: "yellow" },
+    { name: "JavaScript", logo: javascript, colour: "pink" },
+];
+
+const fills = {
+    purple: "bg-highlight-purple",
+    pink: "bg-highlight-pink",
+    mint: "bg-highlight-mint",
+    blue: "bg-highlight-blue",
+    orange: "bg-highlight-orange",
+    yellow: "bg-highlight-yellow",
+};
+---
+
+<div class="relative h-full overflow-hidden" data-tech-pit>
+    <ul class="flex h-full flex-wrap content-end justify-center gap-1 p-1">
+        {techs.map(({ name, logo, colour }) => (
+            <li
+                class:list={[
+                    "grid size-18 place-items-center rounded-full border-3 border-pen select-none",
+                    fills[colour],
+                ]}
+            >
+                <img
+                    src={logo.src}
+                    alt={name}
+                    width={logo.width}
+                    height={logo.height}
+                    draggable="false"
+                    class="pointer-events-none size-10 object-contain"
+                />
+            </li>
+        ))}
+    </ul>
+</div>
+
+<script>
+    import Matter from "matter-js";
+
+    const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
+
+    type MouseHandlers = Record<
+        "mousewheel" | "mousemove" | "mousedown" | "mouseup",
+        EventListener
+    >;
+
+    const pit = document.querySelector<HTMLElement>("[data-tech-pit]");
+
+    if (pit) {
+        const list = pit.querySelector("ul")!;
+        const items = [...list.querySelectorAll<HTMLElement>("li")];
+        const radii = items.map(() => Math.round(28 + Math.random() * 12));
+        const thickness = 100;
+        const step = 1000 / 60;
+
+        let width = pit.clientWidth;
+        let height = pit.clientHeight;
+
+        const engine = Engine.create({ enableSleeping: true });
+        let walls: Matter.Body[] = [];
+
+        const placeWalls = () => {
+            const tall = height * 4 + thickness * 2;
+            const side = { isStatic: true };
+            Composite.remove(engine.world, walls);
+            walls = [
+                Bodies.rectangle(
+                    width / 2,
+                    height + thickness / 2,
+                    width + thickness * 2,
+                    thickness,
+                    side,
+                ),
+                Bodies.rectangle(
+                    -thickness / 2,
+                    height - tall / 2,
+                    thickness,
+                    tall,
+                    side,
+                ),
+                Bodies.rectangle(
+                    width + thickness / 2,
+                    height - tall / 2,
+                    thickness,
+                    tall,
+                    side,
+                ),
+            ];
+            Composite.add(engine.world, walls);
+        };
+
+        const spawn = (radius: number, i: number) => ({
+            x: radius + Math.random() * Math.max(width - radius * 2, 0),
+            y: -radius - i * 60,
+        });
+
+        const balls = radii.map((radius, i) => {
+            const { x, y } = spawn(radius, i);
+            return Bodies.circle(x, y, radius, {
+                restitution: 0.4,
+                friction: 0.05,
+                frictionAir: 0.01,
+                angle: Math.random() * Math.PI * 2,
+            });
+        });
+
+        placeWalls();
+        Composite.add(engine.world, balls);
+
+        list.classList.remove("flex");
+        list.classList.add("block");
+        items.forEach((item, i) => {
+            item.classList.add("absolute", "top-0", "left-0");
+            item.style.width = item.style.height = `${radii[i] * 2}px`;
+            item.querySelector("img")!.style.width = item.querySelector(
+                "img",
+            )!.style.height = `${Math.round(radii[i] * 1.1)}px`;
+        });
+
+        const draw = () => {
+            balls.forEach((ball, i) => {
+                const { x, y } = ball.position;
+                items[i].style.transform =
+                    `translate(${x - radii[i]}px, ${y - radii[i]}px) rotate(${ball.angle}rad)`;
+            });
+        };
+
+        draw();
+
+        if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const mouse = Mouse.create(pit);
+            const handlers = mouse as unknown as MouseHandlers;
+            pit.removeEventListener("wheel", handlers.mousewheel);
+            pit.removeEventListener("touchmove", handlers.mousemove);
+            pit.removeEventListener("touchstart", handlers.mousedown);
+            pit.removeEventListener("touchend", handlers.mouseup);
+            pit.addEventListener("mouseleave", () => {
+                mouse.button = -1;
+            });
+
+            Composite.add(
+                engine.world,
+                MouseConstraint.create(engine, {
+                    mouse,
+                    constraint: { stiffness: 0.2 },
+                }),
+            );
+            pit.classList.add("cursor-grab", "active:cursor-grabbing");
+        }
+
+        let frame = 0;
+        let last = 0;
+        let pending = 0;
+
+        const tick = (time: number) => {
+            pending = Math.min(pending + time - last, step * 4);
+            last = time;
+            while (pending >= step) {
+                Engine.update(engine, step);
+                pending -= step;
+            }
+            balls.forEach((ball, i) => {
+                const { x, y } = ball.position;
+                const out = radii[i] * 4;
+                if (y > height + out || x < -out || x > width + out) {
+                    Body.setPosition(ball, spawn(radii[i], 0));
+                    Body.setVelocity(ball, { x: 0, y: 0 });
+                }
+            });
+            draw();
+            frame = requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+            if (frame) return;
+            last = performance.now();
+            frame = requestAnimationFrame(tick);
+        };
+
+        const stop = () => {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        };
+
+        let inView = false;
+
+        new IntersectionObserver(
+            ([entry]) => {
+                inView = entry.isIntersecting;
+                if (inView) start();
+                else stop();
+            },
+            { threshold: 0.4 },
+        ).observe(pit);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stop();
+            else if (inView) start();
+        });
+
+        new ResizeObserver(() => {
+            width = pit.clientWidth;
+            height = pit.clientHeight;
+            placeWalls();
+            balls.forEach((ball, i) => {
+                Matter.Sleeping.set(ball, false);
+                Body.setPosition(ball, {
+                    x: Math.min(
+                        Math.max(ball.position.x, radii[i]),
+                        width - radii[i],
+                    ),
+                    y: Math.min(ball.position.y, height - radii[i]),
+                });
+            });
+        }).observe(pit);
+    }
+</script>

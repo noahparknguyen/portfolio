@@ -1,11 +1,11 @@
 ---
 import type { ImageMetadata } from "astro";
-import type { Highlighter } from "../lib/colours";
+import type { Pastel } from "../lib/colours";
 
 interface Props {
     href?: string;
     logo?: ImageMetadata;
-    colour?: Highlighter | "blue" | "orange" | "paper";
+    colour?: Pastel | "paper";
     font?: "bold" | "pixel";
     label?: string;
     swap?: boolean;
@@ -29,6 +29,7 @@ const colours = {
     mint: "bg-highlight-mint",
     blue: "bg-highlight-blue",
     orange: "bg-highlight-orange",
+    yellow: "bg-highlight-yellow",
 };
 
 const fonts = {

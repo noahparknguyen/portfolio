@@ -225,9 +225,16 @@ importers:
             astro:
                 specifier: ^7.4.13
                 version: 7.4.13(jiti@2.7.0)(yaml@2.9.1)
+            matter-js:
+                specifier: 0.20.0
+                version: 0.20.0
             tailwindcss:
                 specifier: ^4.3.5
                 version: 4.3.5
+        devDependencies:
+            "@types/matter-js":
+                specifier: ^0.20.2
+                version: 0.20.2
 
 packages:
     "@astrojs/compiler-binding-android-arm64@0.5.3":
@@ -1406,6 +1413,12 @@ packages:
                 integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==,
             }
 
+    "@types/matter-js@0.20.2":
+        resolution:
+            {
+                integrity: sha512-3PPKy3QxvZ89h9+wdBV2488I1JLVs7DEpIkPvgO8JC1mUdiVSO37ZIvVctOTD7hIq8OAL2gJ3ugGSuUip6DhCw==,
+            }
+
     "@types/mdast@4.0.4":
         resolution:
             {
@@ -1981,6 +1994,12 @@ packages:
         resolution:
             {
                 integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==,
+            }
+
+    matter-js@0.20.0:
+        resolution:
+            {
+                integrity: sha512-iC9fYR7zVT3HppNnsFsp9XOoQdQN2tUyfaKg4CHLH8bN+j6GT4Gw7IH2rP0tflAebrHFw730RR3DkVSZRX8hwA==,
             }
 
     mdast-util-to-hast@13.2.2:
@@ -3236,6 +3255,8 @@ snapshots:
         dependencies:
             "@types/unist": 3.0.3
 
+    "@types/matter-js@0.20.2": {}
+
     "@types/mdast@4.0.4":
         dependencies:
             "@types/unist": 3.0.3
@@ -3596,6 +3617,8 @@ snapshots:
             "@babel/parser": 7.29.15
             "@babel/types": 7.29.15
             source-map-js: 1.2.4
+
+    matter-js@0.20.0: {}
 
     mdast-util-to-hast@13.2.2:
         dependencies:

@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Highlight from "../components/Highlight.astro";
 import Widget from "../components/Widget.astro";
 import TimeWeather from "../components/TimeWeather.astro";
+import TechStack from "../components/TechStack.astro";
 import type { Highlighter } from "../lib/colours";
 import candid from "../assets/images/candid.jpg";
 
@@ -53,7 +54,7 @@ const stats = [
                         alt="Me smiling in a dark winter coat, with bare trees behind me"
                         width={480}
                         priority
-                        class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-none"
+                        class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-0"
                     />
                 </div>
                 <div class="space-y-4 border-t border-pen pt-5 text-lg leading-8 tracking-wide">
@@ -76,7 +77,7 @@ const stats = [
                         and who I am as a person. I hope you enjoy it as much as
                         I enjoyed making it.
                     </p>
-                    <p class="font-hand text-xl">— Noah</p>
+                    <p class="font-hand text-xl">— Noah :)</p>
                 </div>
             </section>
             <Widget
@@ -108,9 +109,7 @@ const stats = [
                 label="[tech stack label]"
                 class="xl:col-start-1 xl:row-start-2"
             >
-                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
-                    Tech stack
-                </p>
+                <TechStack />
                 <Fragment slot="below">[tech stack line]</Fragment>
             </Widget>
             <Widget label="[Steam label]" class="xl:col-start-3 xl:row-start-2">
