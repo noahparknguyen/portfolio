@@ -1,0 +1,141 @@
+---
+import Badge from "./Badge.astro";
+import astroLogo from "../assets/logos/astro.svg";
+import tailwindLogo from "../assets/logos/tailwind.svg";
+import viteLogo from "../assets/logos/vite.svg";
+import indiewebLogo from "../assets/logos/indieweb.svg";
+import kirby from "../assets/animations/kirby-cute.webp";
+import madeline from "../assets/animations/celeste-madeline.webp";
+import isaac from "../assets/animations/isaac-thumbs-up.webp";
+import hornet from "../assets/animations/silksong-hornet.webp";
+
+const links = [
+    { href: "mailto:noahparknguyen@gmail.com", label: "Email" },
+    { href: "https://www.linkedin.com/in/noahparknguyen", label: "LinkedIn" },
+    { href: "https://github.com/noahparknguyen", label: "GitHub" },
+    { href: "/colophon", label: "Colophon" },
+];
+---
+
+<footer class="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t-3 border-pen bg-paper px-6 py-10 sm:px-10">
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <li>
+            <Badge colour="purple" logo={astroLogo} href="https://astro.build/" swap>
+                Made with
+                <br />
+                Astro
+            </Badge>
+        </li>
+        <li>
+            <Badge
+                colour="blue"
+                logo={tailwindLogo}
+                href="https://tailwindcss.com/"
+                swap
+            >
+                Styled with
+                <br />
+                Tailwind
+            </Badge>
+        </li>
+        <li>
+            <Badge colour="orange" href="https://indieweb.org/" swap>
+                <img
+                    slot="art"
+                    src={indiewebLogo.src}
+                    alt=""
+                    width={indiewebLogo.width}
+                    height={indiewebLogo.height}
+                    class="h-4 w-auto shrink-0"
+                />
+                Part of the
+                <br />
+                IndieWeb
+            </Badge>
+        </li>
+        <li>
+            <Badge colour="pink" logo={viteLogo} href="https://vite.dev/" swap>
+                Bundled by
+                <br />
+                Vite
+            </Badge>
+        </li>
+        <li>
+            <Badge label="Kirby">
+                <span
+                    slot="art"
+                    class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
+                    style={`background-image: url(${kirby.src})`}
+                    aria-hidden="true"
+                />
+            </Badge>
+        </li>
+        <li>
+            <Badge colour="pink" label="Celeste">
+                <span
+                    slot="art"
+                    class="grid grid-cols-[repeat(3,10px)_22px_repeat(3,10px)] grid-rows-[repeat(2,12px)] place-items-center text-[9px] leading-none"
+                    aria-hidden="true"
+                >
+                    {Array.from({ length: 12 }, () => (
+                        <span>🍓</span>
+                    ))}
+                    <img
+                        src={madeline.src}
+                        alt=""
+                        width={madeline.width}
+                        height={madeline.height}
+                        class="col-start-4 row-span-2 row-start-1 h-5.75 w-auto"
+                    />
+                </span>
+            </Badge>
+        </li>
+        <li>
+            <Badge colour="mint" font="pixel">
+                <img
+                    slot="art"
+                    src={isaac.src}
+                    alt=""
+                    width={isaac.width}
+                    height={isaac.height}
+                    class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
+                />
+                We ❤️ You
+                <br />
+                Isaac
+            </Badge>
+        </li>
+        <li>
+            <Badge
+                font="pixel"
+                label="Silksong"
+                class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
+            >
+                <img
+                    slot="art"
+                    src={hornet.src}
+                    alt=""
+                    width={hornet.width}
+                    height={hornet.height}
+                    class="h-4.75 w-auto shrink-0"
+                />
+                oh yeah
+            </Badge>
+        </li>
+    </ul>
+    <div class="flex flex-col gap-3 font-hand text-lg xl:items-end">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {links.map(({ href, label }) => (
+                <li>
+                    <a
+                        href={href}
+                        class="underline decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                    >
+                        {label}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <p>© 2026 Noah Park-Nguyen</p>
+    </div>
+</footer>

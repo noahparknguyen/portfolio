@@ -1,0 +1,42 @@
+---
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/resume", label: "Resume" },
+    { href: "/extra", label: "Extra" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b-3 border-pen bg-paper px-6 py-6 sm:px-10">
+    <a
+        href="/"
+        class="font-hand text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen sm:text-3xl"
+    >
+        Noah Park-Nguyen
+    </a>
+    <nav aria-label="Main">
+        <ul class="flex flex-wrap gap-2 sm:gap-4">
+            {links.map(({ href, label }) => {
+                const current = path === href;
+                return (
+                    <li>
+                        <a
+                            href={current ? undefined : href}
+                            aria-current={current ? "page" : undefined}
+                            class:list={[
+                                "block border-3 border-pen px-2.5 py-1 font-hand text-base font-semibold shadow-ink sm:px-4 sm:text-lg",
+                                current
+                                    ? "cursor-default bg-highlight-purple select-none"
+                                    : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[3px_3px_0_var(--color-pen)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
+                            ]}
+                        >
+                            {label}
+                        </a>
+                    </li>
+                );
+            })}
+        </ul>
+    </nav>
+</header>

@@ -27,5 +27,14 @@ export default defineConfig({
             subsets: ["latin"],
             fallbacks: ["sans-serif"],
         },
+        {
+            name: "Silkscreen",
+            cssVariable: "--font-silkscreen",
+            provider: fontProviders.google(),
+            weights: [400],
+            styles: ["normal"],
+            subsets: ["latin"],
+            fallbacks: ["monospace"],
+        },
     ],
 });
