@@ -1,10 +1,22 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
+import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
+
+const secret = envField.string({ context: "server", access: "secret" });
 
 // https://astro.build/config
 export default defineConfig({
+    adapter: cloudflare({ imageService: "compile" }),
+    session: false,
+    env: {
+        schema: {
+            SPOTIFY_CLIENT_ID: secret,
+            SPOTIFY_CLIENT_SECRET: secret,
+            SPOTIFY_REFRESH_TOKEN: secret,
+        },
+    },
     vite: {
         plugins: [tailwindcss()],
     },
