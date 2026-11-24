@@ -1,0 +1,173 @@
+---
+import Sun from "../assets/icons/weather/sun.svg";
+import Moon from "../assets/icons/weather/moon.svg";
+import CloudSun from "../assets/icons/weather/cloud-sun.svg";
+import CloudMoon from "../assets/icons/weather/cloud-moon.svg";
+import Cloud from "../assets/icons/weather/cloud.svg";
+import CloudFog from "../assets/icons/weather/cloud-fog.svg";
+import CloudDrizzle from "../assets/icons/weather/cloud-drizzle.svg";
+import CloudRain from "../assets/icons/weather/cloud-rain.svg";
+import CloudSnow from "../assets/icons/weather/cloud-snow.svg";
+import CloudLightning from "../assets/icons/weather/cloud-lightning.svg";
+import CloudHail from "../assets/icons/weather/cloud-hail.svg";
+
+const latitude = 49.28;
+const longitude = -123.12;
+
+const icons = {
+    sun: Sun,
+    moon: Moon,
+    "cloud-sun": CloudSun,
+    "cloud-moon": CloudMoon,
+    cloud: Cloud,
+    "cloud-fog": CloudFog,
+    "cloud-drizzle": CloudDrizzle,
+    "cloud-rain": CloudRain,
+    "cloud-snow": CloudSnow,
+    "cloud-lightning": CloudLightning,
+    "cloud-hail": CloudHail,
+};
+---
+
+<div
+    class="flex h-full flex-col justify-between p-4"
+    data-time-weather
+    data-latitude={latitude}
+    data-longitude={longitude}
+>
+    <div>
+        <p class="font-pixel text-xs uppercase" data-date>
+            &nbsp;
+        </p>
+        <p class="text-4xl font-extrabold" data-time>
+            --:--
+        </p>
+    </div>
+    <div class="flex items-end justify-between">
+        <p class="flex flex-col">
+            <span class="text-3xl font-bold" data-temperature>
+                --°C
+            </span>
+            <span data-condition>Loading…</span>
+        </p>
+        <span
+            class="grid size-16 place-items-center rounded-full border-3 border-pen bg-highlight-mint shadow-[3px_3px_0_var(--color-pen)]"
+            aria-hidden="true"
+            hidden
+            data-sticker
+        >
+            {Object.entries(icons).map(([name, Icon]) => (
+                <span data-icon={name} hidden>
+                    <Icon class="block size-9.5 fill-paper" />
+                </span>
+            ))}
+        </span>
+    </div>
+</div>
+
+<script>
+    const zone = "America/Vancouver";
+
+    const conditions: Record<number, string> = {
+        0: "Clear sky",
+        1: "Mainly clear",
+        2: "Partly cloudy",
+        3: "Overcast",
+        45: "Fog",
+        48: "Depositing rime fog",
+        51: "Light drizzle",
+        53: "Moderate drizzle",
+        55: "Dense drizzle",
+        56: "Light freezing drizzle",
+        57: "Dense freezing drizzle",
+        61: "Slight rain",
+        63: "Moderate rain",
+        65: "Heavy rain",
+        66: "Light freezing rain",
+        67: "Heavy freezing rain",
+        71: "Slight snowfall",
+        73: "Moderate snowfall",
+        75: "Heavy snowfall",
+        77: "Snow grains",
+        80: "Slight rain showers",
+        81: "Moderate rain showers",
+        82: "Violent rain showers",
+        85: "Slight snow showers",
+        86: "Heavy snow showers",
+        95: "Thunderstorm",
+        96: "Thunderstorm with slight hail",
+        97: "Heavy thunderstorm",
+        99: "Thunderstorm with heavy hail",
+    };
+
+    const iconFor = (code: number, day: boolean) => {
+        if (code <= 1) return day ? "sun" : "moon";
+        if (code === 2) return day ? "cloud-sun" : "cloud-moon";
+        if (code === 3) return "cloud";
+        if (code <= 48) return "cloud-fog";
+        if (code <= 57) return "cloud-drizzle";
+        if (code <= 67 || (code >= 80 && code <= 82)) return "cloud-rain";
+        if (code <= 86) return "cloud-snow";
+        if (code === 96 || code === 99) return "cloud-hail";
+        return "cloud-lightning";
+    };
+
+    const widget = document.querySelector<HTMLElement>("[data-time-weather]");
+
+    if (widget) {
+        const time = widget.querySelector("[data-time]")!;
+        const date = widget.querySelector("[data-date]")!;
+        const temperature = widget.querySelector("[data-temperature]")!;
+        const condition = widget.querySelector("[data-condition]")!;
+
+        const timeFormat = new Intl.DateTimeFormat("en-CA", {
+            timeZone: zone,
+            hour: "numeric",
+            minute: "2-digit",
+        });
+        const dateFormat = new Intl.DateTimeFormat("en-CA", {
+            timeZone: zone,
+            weekday: "long",
+            month: "short",
+            day: "numeric",
+        });
+
+        const tick = () => {
+            const now = new Date();
+            time.textContent = timeFormat.format(now);
+            date.textContent = dateFormat.format(now);
+        };
+
+        tick();
+        setInterval(tick, 1000);
+
+        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        url.search = new URLSearchParams({
+            latitude: widget.dataset.latitude!,
+            longitude: widget.dataset.longitude!,
+            current: "temperature_2m,weather_code,is_day",
+            timezone: zone,
+        }).toString();
+
+        fetch(url)
+            .then((response) => response.json())
+            .then(({ current }) => {
+                temperature.textContent = `${Math.round(current.temperature_2m)}°C`;
+                condition.textContent = conditions[current.weather_code] ?? "";
+                const icon = iconFor(
+                    current.weather_code,
+                    current.is_day === 1,
+                );
+                widget
+                    .querySelector(`[data-icon="${icon}"]`)
+                    ?.removeAttribute("hidden");
+                widget
+                    .querySelector("[data-sticker]")
+                    ?.removeAttribute("hidden");
+            })
+            .catch(() => {
+                temperature.textContent = "";
+                condition.textContent = "Weather unavailable";
+            });
+    }
+</script>

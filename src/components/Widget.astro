@@ -1,0 +1,24 @@
+---
+interface Props {
+    label: string;
+    square?: boolean;
+    class?: string;
+}
+
+const { label, square = false, class: className } = Astro.props;
+---
+
+<section class:list={["flex flex-col gap-3", className]}>
+    <h2 class="font-hand text-lg leading-snug">{label}</h2>
+    <div
+        class:list={[
+            "border-3 border-pen bg-paper shadow-ink",
+            square ? "aspect-square" : "min-h-80 flex-1 xl:min-h-0",
+        ]}
+    >
+        <slot />
+    </div>
+    <p class="text-sm">
+        <slot name="below" />
+    </p>
+</section>

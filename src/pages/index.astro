@@ -1,29 +1,124 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Polaroid from "../components/Polaroid.astro";
+import Highlight from "../components/Highlight.astro";
+import Widget from "../components/Widget.astro";
+import TimeWeather from "../components/TimeWeather.astro";
+import type { Highlighter } from "../lib/colours";
 import candid from "../assets/images/candid.jpg";
+
+const highlighters: Highlighter[] = ["purple", "pink", "mint"];
+
+const stats = [
+    ["Class", "Software / Web Developer"],
+    ["Background", "Algonquin, Class of 2026"],
+    ["Home", "British Columbia, Canada"],
+    ["Pronouns", "He / Him / His"],
+    ["Sport", "Volleyball, OH"],
+    ["Favourite game", "The Binding of Isaac"],
+];
 ---
 
 <BaseLayout
     title="Noah Park-Nguyen"
     description="Welcome to my corner of the web."
 >
-    <main class="items-center justify-center flex">
-        <div class="relative">
-            <hgroup>
-                <h1 class="font-hand text-5xl font-bold">Noah Park-Nguyen</h1>
-                <p>Welcome!</p>
-            </hgroup>
-            <Polaroid
-                src={candid}
-                alt="Me smiling in a dark winter coat, with bare trees behind me"
-                position="top"
-                tilt={4}
-                priority
-                class="top-8 left-full ml-16"
+    <main class="flex flex-col items-center px-4 py-16">
+        <h1 class="sr-only">Noah Park-Nguyen</h1>
+        <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
+            <section class="col-span-full space-y-5 border-3 border-pen bg-paper p-5 shadow-ink xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+                <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+                    <dl class="grid gap-x-6 gap-y-3 min-[36rem]:grid-cols-2 md:grid-cols-[auto_1fr] md:gap-x-8">
+                        {stats.map(([label, value], i) => (
+                            <div class="md:contents">
+                                <dt class="self-center font-pixel text-sm uppercase">
+                                    {label}
+                                </dt>
+                                <dd class="text-lg font-bold">
+                                    <Highlight
+                                        colour={
+                                            highlighters[
+                                                i % highlighters.length
+                                            ]
+                                        }
+                                    >
+                                        {value}
+                                    </Highlight>
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                    <Image
+                        src={candid}
+                        alt="Me smiling in a dark winter coat, with bare trees behind me"
+                        width={480}
+                        priority
+                        class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-none"
+                    />
+                </div>
+                <div class="space-y-4 border-t border-pen pt-5 text-lg leading-8 tracking-wide">
+                    <p>
+                        Welcome to my website! I'm Noah, the guy who made the
+                        site, and I'll be your server tonight. I do internal
+                        tools for work and web development for fun. When I'm not
+                        at my computer, you can find me going on long late-night
+                        walks listening to my favourite albums in the moonlight.
+                    </p>
+                    <p>
+                        Many of my past portfolios were, how do I put this
+                        nicely... bad and stinky. They were very
+                        recruiter-focused, with pages full of buzzwords I
+                        thought would help land me a job. After many attempts, I
+                        realized something. Who cares? What's the point in
+                        making a website that's even more boring than a resume?
+                        So that's why I decided to move away from all the jargon
+                        and build up a site that's much more reflective of me
+                        and who I am as a person. I hope you enjoy it as much as
+                        I enjoyed making it.
+                    </p>
+                    <p class="font-hand text-xl">— Noah</p>
+                </div>
+            </section>
+            <Widget
+                label="[time label]"
+                square
+                class="xl:col-start-1 xl:row-start-1"
             >
-                That's me!
-            </Polaroid>
+                <TimeWeather />
+                <Fragment slot="below">
+                    Weather data by
+                    <a href="https://open-meteo.com/" class="underline">
+                        Open-Meteo.com
+                    </a>
+                </Fragment>
+            </Widget>
+            <Widget
+                label="Last played song"
+                square
+                class="xl:col-start-3 xl:row-start-1"
+            >
+                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
+                    Spotify
+                </p>
+                <Fragment slot="below">
+                    [artist, album and song, scrolling]
+                </Fragment>
+            </Widget>
+            <Widget
+                label="[tech stack label]"
+                class="xl:col-start-1 xl:row-start-2"
+            >
+                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
+                    Tech stack
+                </p>
+                <Fragment slot="below">[tech stack line]</Fragment>
+            </Widget>
+            <Widget label="[Steam label]" class="xl:col-start-3 xl:row-start-2">
+                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
+                    Steam
+                </p>
+                <Fragment slot="below">[Steam line]</Fragment>
+            </Widget>
         </div>
     </main>
 </BaseLayout>
