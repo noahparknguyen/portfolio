@@ -44,7 +44,7 @@ const Tag = href ? "a" : "span";
     class:list={[
         "relative h-7.75 w-22 shrink-0 overflow-hidden border-2 border-pen shadow-[2px_2px_0_var(--color-pen)] zoom-[1.5]",
         swap
-            ? "grid place-items-center *:col-start-1 *:row-start-1 *:animate-swap [&>:last-child]:[animation-delay:-2s]"
+            ? "grid place-items-center *:col-start-1 *:row-start-1 *:animate-swap *:last:[animation-delay:-2s]"
             : "flex items-center justify-evenly",
         href &&
             "transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_var(--color-pen)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",

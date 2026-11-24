@@ -83,7 +83,7 @@ const anchor = `--pen-${`${words} ${note}`
     }
 
     .underline,
-    .arrow {
+    .arrow::before {
         border-bottom: 1.5px solid currentColor;
     }
 
@@ -99,37 +99,57 @@ const anchor = `--pen-${`${words} ${note}`
     .arrow {
         top: calc(anchor(bottom) + 0.15rem - 1.5px);
         height: 0.45rem;
-        border-radius: 0 0 50% 50% / 0 0 100% 100%;
     }
 
     .arrow.right {
         left: anchor(center);
-        right: -4rem;
+        right: -4.375rem;
     }
 
     .arrow.left {
         right: anchor(center);
-        left: -4rem;
+        left: -4.375rem;
+    }
+
+    /* The end curve has a fixed size and is trimmed under the head, so every line meets its head the same way. */
+    .arrow::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .arrow.right::before {
+        border-right: 1.5px solid currentColor;
+        border-radius: 0 0 2rem 50% / 0 0 100% 100%;
+        clip-path: inset(0 0.5rem 0 0);
+    }
+
+    .arrow.left::before {
+        border-left: 1.5px solid currentColor;
+        border-radius: 0 0 50% 2rem / 0 0 100% 100%;
+        clip-path: inset(0 0 0 0.5rem);
     }
 
     .arrow::after {
         content: "";
         position: absolute;
-        bottom: 0.05rem;
+        top: 0.225rem;
         width: 0.45rem;
         height: 0.45rem;
         border-top: 1.5px solid currentColor;
     }
 
     .arrow.right::after {
-        right: 0.05rem;
+        right: 0.4375rem;
         border-right: 1.5px solid currentColor;
-        rotate: 30deg;
+        transform-origin: top right;
+        rotate: 31deg;
     }
 
     .arrow.left::after {
-        left: 0.05rem;
+        left: 0.4375rem;
         border-left: 1.5px solid currentColor;
-        rotate: -30deg;
+        transform-origin: top left;
+        rotate: -31deg;
     }
 </style>
