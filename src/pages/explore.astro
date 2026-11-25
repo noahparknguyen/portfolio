@@ -1,0 +1,466 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Highlight from "../components/Highlight.astro";
+
+type Point = [number, number];
+
+type Side = "above" | "below" | "left" | "right";
+
+interface Station {
+    name: string;
+    href?: string;
+    x: number;
+    y: number;
+    side: Side;
+    phoneSide: Side;
+}
+
+interface Line {
+    number: number;
+    name: string;
+    stroke: string;
+    segment: string;
+    badge: string;
+    hover: string;
+    route: Point[];
+    exploreAt: number;
+    stations: Station[];
+}
+
+const lines: Line[] = [
+    {
+        number: 1,
+        name: "Home to work",
+        stroke: "stroke-highlight-blue",
+        segment: "after:border-highlight-blue",
+        badge: "bg-highlight-blue",
+        hover: "group-hover:fill-highlight-blue",
+        route: [
+            [75, 450],
+            [240, 450],
+            [390, 300],
+            [660, 300],
+            [780, 180],
+            [840, 180],
+        ],
+        exploreAt: 3,
+        stations: [
+            {
+                name: "Home",
+                href: "/",
+                x: 75,
+                y: 450,
+                side: "below",
+                phoneSide: "right",
+            },
+            {
+                name: "About",
+                href: "/about",
+                x: 180,
+                y: 450,
+                side: "below",
+                phoneSide: "right",
+            },
+            {
+                name: "Now",
+                x: 315,
+                y: 375,
+                side: "right",
+                phoneSide: "right",
+            },
+            {
+                name: "Projects",
+                x: 600,
+                y: 300,
+                side: "below",
+                phoneSide: "left",
+            },
+            {
+                name: "Resume",
+                href: "/resume",
+                x: 840,
+                y: 180,
+                side: "below",
+                phoneSide: "right",
+            },
+        ],
+    },
+    {
+        number: 2,
+        name: "How it's made",
+        stroke: "stroke-highlight-orange",
+        segment: "after:border-highlight-orange",
+        badge: "bg-highlight-orange",
+        hover: "group-hover:fill-highlight-orange",
+        route: [
+            [330, 45],
+            [330, 150],
+            [630, 450],
+            [630, 540],
+        ],
+        exploreAt: 2,
+        stations: [
+            {
+                name: "Uses",
+                x: 330,
+                y: 45,
+                side: "right",
+                phoneSide: "below",
+            },
+            {
+                name: "AI",
+                x: 405,
+                y: 225,
+                side: "left",
+                phoneSide: "left",
+            },
+            {
+                name: "Style",
+                x: 555,
+                y: 375,
+                side: "left",
+                phoneSide: "right",
+            },
+            {
+                name: "Colophon",
+                x: 630,
+                y: 540,
+                side: "right",
+                phoneSide: "below",
+            },
+        ],
+    },
+];
+
+const explore = { x: 480, y: 300 };
+
+const toward = ([x, y]: Point, [tx, ty]: Point, distance: number) => {
+    const length = Math.hypot(tx - x, ty - y);
+    return `${x + ((tx - x) / length) * distance},${y + ((ty - y) / length) * distance}`;
+};
+
+const track = (route: Point[], radius = 45) => {
+    const bends = route.slice(1, -1).map((corner, i) => {
+        const before = toward(corner, route[i], radius);
+        const after = toward(corner, route[i + 2], radius);
+        return `L${before} Q${corner.join(",")} ${after}`;
+    });
+    return `M${route[0].join(",")} ${bends.join(" ")} L${route.at(-1)!.join(",")}`;
+};
+
+const stops = ({ stations, exploreAt }: Line) => [
+    ...stations.slice(0, exploreAt),
+    "explore" as const,
+    ...stations.slice(exploreAt),
+];
+
+const label = ([x, y]: Point, side: Side, scale: number) =>
+    ({
+        above: { x, y: y - 26 * scale, "text-anchor": "middle" },
+        below: { x, y: y + 42 * scale, "text-anchor": "middle" },
+        left: {
+            x: x - 30 * scale,
+            y,
+            "text-anchor": "end",
+            "dominant-baseline": "central",
+        },
+        right: { x: x + 30 * scale, y, "dominant-baseline": "central" },
+    })[side];
+
+const maps = [
+    {
+        phone: false,
+        viewBox: "0 0 900 580",
+        scale: 1,
+        place: (point: Point): Point => point,
+        visible: "max-lg:hidden",
+        text: "text-lg",
+        here: { title: "text-2xl", note: "text-base", x: 25, y: [-50, -28] },
+    },
+    {
+        phone: true,
+        viewBox: "0 0 610 880",
+        scale: 1.5,
+        place: ([x, y]: Point): Point => [y, x],
+        visible: "mx-auto max-w-md lg:hidden",
+        text: "text-[28px]",
+        here: {
+            title: "text-[40px]",
+            note: "text-[27px]",
+            x: 40,
+            y: [-25, 10],
+        },
+    },
+];
+---
+
+<BaseLayout
+    title="Explore – Noah Park-Nguyen"
+    description="[explore page description]"
+>
+    <main class="flex flex-col items-center px-4 py-16">
+        <h1 class="mb-4 w-full max-w-4xl text-4xl font-bold font-hand">
+            <Highlight colour="blue">All aboard!</Highlight>
+        </h1>
+        <p class="w-full max-w-4xl text-lg leading-8 tracking-wide">
+            Explore some of the more unique pages on my site, like /uses, which
+            shows off my tech stack, or /style to see my theme guide. Inspired
+            by{" "}
+            <a
+                href="https://kevquirk.com/sitemap"
+                class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+            >
+                Kev Quirk's interactive sitemap
+            </a>{" "}
+            and{" "}
+            <a
+                href="https://slashpages.net/"
+                class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+            >
+                slashpages.net
+            </a>{" "}
+            for the page ideas.
+        </p>
+        <div class="mt-8 w-full max-w-4xl">
+            {maps.map(
+                ({ phone, viewBox, scale, place, visible, text, here }) => {
+                    const [hx, hy] = place([explore.x, explore.y]);
+                    return (
+                        <svg
+                            viewBox={viewBox}
+                            class:list={["w-full", visible]}
+                            role="group"
+                            aria-label="Map of every page on this site"
+                        >
+                            {lines.map(({ route, stroke }) => (
+                                <path
+                                    d={track(route.map(place), 45 * scale)}
+                                    fill="none"
+                                    class={stroke}
+                                    stroke-width={12 * scale}
+                                    stroke-linecap="round"
+                                />
+                            ))}
+                            {lines.map((line) =>
+                                line.stations.map((station) => {
+                                    const [x, y] = place([
+                                        station.x,
+                                        station.y,
+                                    ]);
+                                    const side = phone
+                                        ? station.phoneSide
+                                        : station.side;
+                                    return station.href ? (
+                                        <a
+                                            href={station.href}
+                                            class="group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                                        >
+                                            <circle
+                                                cx={x}
+                                                cy={y}
+                                                r={11 * scale}
+                                                class:list={[
+                                                    "fill-paper stroke-pen",
+                                                    line.hover,
+                                                ]}
+                                                stroke-width={3 * scale}
+                                            />
+                                            <text
+                                                {...label([x, y], side, scale)}
+                                                class:list={[
+                                                    "fill-pen font-sans tracking-wide",
+                                                    text,
+                                                ]}
+                                            >
+                                                {station.name}
+                                            </text>
+                                        </a>
+                                    ) : (
+                                        <g aria-hidden="true">
+                                            <circle
+                                                cx={x}
+                                                cy={y}
+                                                r={11 * scale}
+                                                class="fill-paper stroke-pen"
+                                                stroke-width={3 * scale}
+                                                stroke-dasharray={`${5 * scale} ${4 * scale}`}
+                                            />
+                                            <text
+                                                {...label([x, y], side, scale)}
+                                                class:list={[
+                                                    "fill-pen font-sans tracking-wide",
+                                                    text,
+                                                ]}
+                                            >
+                                                {station.name}
+                                            </text>
+                                        </g>
+                                    );
+                                }),
+                            )}
+                            <g aria-hidden="true">
+                                <circle
+                                    cx={hx}
+                                    cy={hy}
+                                    r={20 * scale}
+                                    class="fill-paper stroke-pen"
+                                    stroke-width={3 * scale}
+                                />
+                                <circle
+                                    cx={hx}
+                                    cy={hy}
+                                    r={8 * scale}
+                                    class="fill-pen"
+                                />
+                                <text
+                                    x={hx + here.x}
+                                    y={hy + here.y[0]}
+                                    class:list={[
+                                        "fill-pen font-hand font-bold",
+                                        here.title,
+                                    ]}
+                                >
+                                    Explore
+                                </text>
+                                <text
+                                    x={hx + here.x}
+                                    y={hy + here.y[1]}
+                                    class:list={[
+                                        "fill-pen font-pixel uppercase",
+                                        here.note,
+                                    ]}
+                                >
+                                    You are here
+                                </text>
+                            </g>
+                        </svg>
+                    );
+                },
+            )}
+        </div>
+        <ul class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3">
+            {lines.map(({ number, name, badge }) => (
+                <li class="flex items-center gap-2">
+                    <span
+                        class:list={[
+                            "grid size-7 place-items-center rounded-full border-3 border-pen font-sans text-base font-extrabold",
+                            badge,
+                        ]}
+                        aria-hidden="true"
+                    >
+                        {number}
+                    </span>
+                    Line {number}: {name}
+                </li>
+            ))}
+            <li class="flex items-center gap-2">
+                <span
+                    class="size-6 rounded-full border-3 border-pen bg-paper"
+                    aria-hidden="true"
+                />
+                Open
+            </li>
+            <li class="flex items-center gap-2">
+                <span
+                    class="size-6 rounded-full border-3 border-dashed border-pen bg-paper"
+                    aria-hidden="true"
+                />
+                Under construction
+            </li>
+        </ul>
+        <div class="mt-10 grid w-full max-w-4xl gap-6 md:grid-cols-2">
+            {lines.map((line) => (
+                <section class="border-3 border-pen bg-paper shadow-ink">
+                    <h2 class="flex items-center gap-3 bg-pen px-5 py-3 font-pixel text-base text-paper uppercase">
+                        <span
+                            class:list={[
+                                "grid size-8 shrink-0 place-items-center rounded-full border-3 border-paper font-sans text-lg font-extrabold text-pen",
+                                line.badge,
+                            ]}
+                            aria-hidden="true"
+                        >
+                            {line.number}
+                        </span>
+                        <span>
+                            <span class="sr-only">Line {line.number}: </span>
+                            {line.name}
+                        </span>
+                    </h2>
+                    <ol class="space-y-4 p-5 text-lg tracking-wide">
+                        {stops(line).map((stop, i, all) => (
+                            <li
+                                class:list={[
+                                    "relative pl-9 after:absolute after:top-3.5 after:left-[7px] after:h-[calc(100%+1rem)] after:border-l-[6px] last:after:hidden",
+                                    line.segment,
+                                ]}
+                            >
+                                <span
+                                    class:list={[
+                                        "absolute top-1 left-0 z-10 size-5 rounded-full border-3 border-pen",
+                                        stop === "explore"
+                                            ? "bg-pen"
+                                            : "bg-paper",
+                                        stop !== "explore" &&
+                                            !stop.href &&
+                                            "border-dashed",
+                                    ]}
+                                    aria-hidden="true"
+                                />
+                                {stop === "explore" ? (
+                                    <p class="flex flex-wrap items-center gap-x-2 font-bold">
+                                        <span class="bg-pen px-2 text-paper">
+                                            Explore
+                                        </span>
+                                        {lines
+                                            .filter((other) => other !== line)
+                                            .map((other) => (
+                                                <span
+                                                    class:list={[
+                                                        "grid size-7 place-items-center rounded-full border-3 border-pen font-sans text-base font-extrabold",
+                                                        other.badge,
+                                                    ]}
+                                                >
+                                                    <span aria-hidden="true">
+                                                        {other.number}
+                                                    </span>
+                                                    <span class="sr-only">
+                                                        Transfer to Line{" "}
+                                                        {other.number}
+                                                    </span>
+                                                </span>
+                                            ))}
+                                        You are here
+                                    </p>
+                                ) : (
+                                    <p
+                                        class:list={[
+                                            i === 0 || i === all.length - 1
+                                                ? "font-black"
+                                                : "font-semibold",
+                                        ]}
+                                    >
+                                        {stop.href ? (
+                                            <a
+                                                href={stop.href}
+                                                class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                                            >
+                                                {stop.name}
+                                            </a>
+                                        ) : (
+                                            <>
+                                                {stop.name}{" "}
+                                                <span class="font-normal">
+                                                    (under construction)
+                                                </span>
+                                            </>
+                                        )}
+                                    </p>
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+            ))}
+        </div>
+    </main>
+</BaseLayout>
