@@ -22,6 +22,10 @@
     --animate-bulbs: bulbs 0.4s steps(1) infinite;
     --animate-swap: swap 4s steps(1) infinite;
     --animate-marquee: marquee 10s linear infinite;
+    --animate-reveal-quarter: reveal-quarter 4s steps(1) infinite;
+    --animate-reveal-half: reveal-half 4s steps(1) infinite;
+    --animate-shine: shine 3s ease-in-out infinite;
+    --animate-blink: blink 1s steps(1) infinite;
 
     @keyframes kirby-drift {
         to {
@@ -62,6 +66,40 @@
     @keyframes marquee {
         to {
             translate: -50%;
+        }
+    }
+
+    @keyframes reveal-quarter {
+        0% {
+            opacity: 0;
+        }
+        25% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes reveal-half {
+        0% {
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes shine {
+        0% {
+            background-position: 150% 0;
+        }
+        30%,
+        100% {
+            background-position: -50% 0;
+        }
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
         }
     }
 }

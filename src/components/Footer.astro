@@ -1,5 +1,4 @@
 ---
-import { Image, getImage } from "astro:assets";
 import Badge from "./Badge.astro";
 import astroLogo from "../assets/logos/astro.svg";
 import tailwindLogo from "../assets/logos/tailwind.svg";
@@ -9,8 +8,6 @@ import kirby from "../assets/animations/kirby-cute.webp";
 import madeline from "../assets/animations/celeste-madeline.webp";
 import isaac from "../assets/animations/isaac-thumbs-up.webp";
 import hornet from "../assets/animations/silksong-hornet.webp";
-
-const kirbyTile = await getImage({ src: kirby, width: 60 });
 
 const links = [
     { href: "mailto:noahparknguyen@gmail.com", label: "Email" },
@@ -23,15 +20,10 @@ const links = [
 <footer class="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t-3 border-pen bg-paper px-6 py-10 sm:px-10">
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <li>
-            <Badge
-                colour="purple"
-                logo={astroLogo}
-                href="https://astro.build/"
-                swap
-            >
-                Made with
+            <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
+                Made <span class="animate-reveal-quarter">with</span>
                 <br />
-                Astro
+                <span class="animate-reveal-half">Astro</span>
             </Badge>
         </li>
         <li>
@@ -39,8 +31,12 @@ const links = [
                 colour="blue"
                 logo={tailwindLogo}
                 href="https://tailwindcss.com/"
-                swap
             >
+                <span
+                    slot="art"
+                    class="pointer-events-none absolute inset-0 animate-shine bg-[linear-gradient(110deg,transparent_40%,rgb(255_255_255/0.85)_50%,transparent_60%)] bg-size-[250%_100%] bg-no-repeat"
+                    aria-hidden="true"
+                />
                 Styled with
                 <br />
                 Tailwind
@@ -62,9 +58,13 @@ const links = [
             </Badge>
         </li>
         <li>
-            <Badge colour="pink" logo={viteLogo} href="https://vite.dev/" swap>
+            <Badge colour="pink" logo={viteLogo} href="https://vite.dev/">
                 Bundled by
                 <br />
+                <span
+                    class="mr-0.5 inline-block animate-blink border-y-3 border-l-4 border-y-transparent border-l-current"
+                    aria-hidden="true"
+                />
                 Vite
             </Badge>
         </li>
@@ -73,7 +73,7 @@ const links = [
                 <span
                     slot="art"
                     class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
-                    style={`background-image: url(${kirbyTile.src})`}
+                    style={`background-image: url(${kirby.src})`}
                     aria-hidden="true"
                 />
             </Badge>
@@ -101,11 +101,13 @@ const links = [
         </li>
         <li>
             <Badge colour="mint" font="pixel">
-                <Image
+                <img
                     slot="art"
-                    src={isaac}
+                    src={isaac.src}
                     alt=""
-                    height={70}
+                    width={isaac.width}
+                    height={isaac.height}
+                    loading="lazy"
                     class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
                 />
                 We ❤️ You
@@ -119,11 +121,13 @@ const links = [
                 label="Silksong"
                 class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
             >
-                <Image
+                <img
                     slot="art"
-                    src={hornet}
+                    src={hornet.src}
                     alt=""
-                    height={58}
+                    width={hornet.width}
+                    height={hornet.height}
+                    loading="lazy"
                     class="h-4.75 w-auto shrink-0"
                 />
                 oh yeah
