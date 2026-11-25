@@ -15,7 +15,7 @@ const highlighters: Highlighter[] = ["purple", "pink", "mint"];
 
 const stats = [
     ["Class", "Software / Web Developer"],
-    ["Background", "Algonquin, Class of 2026"],
+    ["Background", "Algonquin College, 2026"],
     ["Home", "British Columbia, Canada"],
     ["Pronouns", "He / Him / His"],
 ];
@@ -27,9 +27,7 @@ const stats = [
 >
     <main class="flex flex-col items-center px-4 py-16">
         <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
-            <Highlight colour="purple">
-                Noah <span class="whitespace-nowrap">Park-Nguyen</span>
-            </Highlight>
+            <Highlight colour="purple">Welcome!</Highlight>
         </h1>
         <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
             <section class="col-span-full space-y-5 border-3 border-pen bg-paper p-5 shadow-ink xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
@@ -64,29 +62,34 @@ const stats = [
                 </div>
                 <div class="space-y-4 border-t border-pen pt-5 text-lg leading-8 tracking-wide">
                     <p>
-                        Welcome to my website! I'm Noah, the guy who made the
-                        site, and I'll be your server tonight. I do internal
-                        tools for work and web development for fun. When I'm not
-                        at my computer, you can find me going on long late-night
-                        walks listening to my favourite albums in the moonlight.
+                        I'm Noah, the guy who made this site, and I'll be your
+                        server tonight. I build internal tools for work and
+                        websites for fun. Outside of programming, you'll most
+                        likely find me gaming, playing volleyball, or out on a
+                        late-night walk listening to my favourite albums.
                     </p>
                     <p>
-                        Many of my past portfolios were, how do I put this
-                        nicely... bad and stinky. They were very
-                        recruiter-focused, with pages full of buzzwords I
-                        thought would help land me a job. After many attempts, I
-                        realized something. Who cares? What's the point in
-                        making a website that's even more boring than a resume?
-                        So that's why I decided to move away from all the jargon
-                        and build up a site that's much more reflective of me
-                        and who I am as a person. I hope you enjoy it as much as
-                        I enjoyed making it.
+                        My past portfolios were, how do I put this nicely… bad
+                        and stinky. They were written primarily for recruiters
+                        and packed with buzzwords I thought would land me a job.
+                        After a few tries, I realized something: who cares?
+                        What's the point of a website that's even more boring
+                        than a{" "}
+                        <a
+                            href="/resume"
+                            class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                        >
+                            resume
+                        </a>
+                        ? So I ditched the jargon and built something that
+                        actually feels like me. I hope you enjoy it as much as I
+                        enjoyed making it.
                     </p>
                     <p class="font-hand text-xl">— Noah :)</p>
                 </div>
             </section>
             <Widget
-                label="Local time & weather"
+                label="My local time & weather"
                 square
                 class="xl:col-start-1 xl:row-start-1"
             >
@@ -113,20 +116,18 @@ const stats = [
                                     height={spotify.height}
                                     class="w-20 shrink-0"
                                 />
-                                Needle dropping...
+                                Dropping needle...
                             </span>
                         </Fragment>
                     </Widget>
                 </LastPlayed>
             </div>
             <Widget
-                label="My current stack"
+                label="My current tools & stack"
                 class="xl:col-start-1 xl:row-start-2"
             >
                 <TechStack />
-                <Fragment slot="below">
-                    Everything I use in my workflow.
-                </Fragment>
+                <Fragment slot="below">Drag them around with a mouse</Fragment>
             </Widget>
             <div class="grid xl:col-start-3 xl:row-start-2">
                 <LastPlayedGame server:defer>

@@ -35,11 +35,11 @@ const getLastPlayed = async () => {
 
     const poster = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appid}/library_600x900.jpg`;
     const hasPoster = (await fetch(poster, { method: "HEAD" })).ok;
-    const hours = game.playtime_forever / 60;
+    const hours = Math.round(game.playtime_forever / 60);
 
     return {
         name: game.name,
-        hours: `${new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(hours)} ${hours === 1 ? "hour" : "hours"}`,
+        hours: `${new Intl.NumberFormat("en-CA").format(hours)} ${hours === 1 ? "hour" : "hours"}`,
         url: `https://store.steampowered.com/app/${game.appid}/`,
         poster: hasPoster ? poster : undefined,
     };
@@ -70,5 +70,7 @@ const game = await getLastPlayed().catch(() => undefined);
             Out of Steam.
         </p>
     )}
-    <Fragment slot="below">{game && `${game.name} · ${game.hours}`}</Fragment>
+    <Fragment slot="below">
+        {game && `${game.name} · ${game.hours} played`}
+    </Fragment>
 </Widget>

@@ -48,7 +48,7 @@ const icons = {
             <span class="text-3xl font-bold" data-temperature>
                 --°C
             </span>
-            <span data-condition>Checking outside</span>
+            <span data-condition>Checking outside...</span>
         </p>
         <span
             class="grid size-16 place-items-center rounded-full border-3 border-pen bg-highlight-mint shadow-[3px_3px_0_var(--color-pen)]"
@@ -167,7 +167,7 @@ const icons = {
             })
             .catch(() => {
                 temperature.textContent = "";
-                condition.textContent = "Weather unavailable";
+                condition.textContent = "Couldn't see outside.";
             });
     }
 </script>
