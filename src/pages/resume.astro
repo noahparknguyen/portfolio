@@ -1,0 +1,197 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Highlight from "../components/Highlight.astro";
+import headshot from "../assets/images/headshot.jpg";
+import MapPin from "../assets/icons/contact/map-pin.svg";
+import Mail from "../assets/icons/contact/mail.svg";
+import GitHub from "../assets/logos/github.svg";
+import linkedin from "../assets/logos/linkedin.png";
+
+const contact = [
+    { icon: MapPin, label: "British Columbia, Canada" },
+    {
+        icon: Mail,
+        label: "noahparknguyen@gmail.com",
+        href: "mailto:noahparknguyen@gmail.com",
+    },
+    {
+        logo: linkedin,
+        label: "linkedin.com/in/noahparknguyen",
+        href: "https://www.linkedin.com/in/noahparknguyen",
+    },
+    {
+        icon: GitHub,
+        label: "github.com/noahparknguyen",
+        href: "https://github.com/noahparknguyen",
+    },
+];
+
+const skills = [
+    {
+        heading: "Backend",
+        items: ["Java", "Spring Boot", "Node.js", "PostgreSQL"],
+    },
+    {
+        heading: "Frontend",
+        items: ["JavaScript", "React", "Astro", "Tailwind"],
+    },
+    { heading: "Workflow", items: ["Linux", "Maven", "Agile", "Scrum"] },
+    { heading: "Languages", items: ["English", "French (basic)"] },
+];
+
+const timeline = [
+    {
+        what: "Junior developer",
+        where: "DND",
+        when: "Feb 2025 – Dec 2025",
+        note: "Worked on a small team, using Microsoft Power Platform to build internal tools for other teams within DND.",
+    },
+    {
+        what: "Student tester",
+        where: "Algonquin College",
+        when: "Sep 2024 – Dec 2024",
+        note: "Helped create and run manual test cases for the school's new student information system.",
+    },
+    {
+        what: "Application developer",
+        where: "FINTRAC",
+        when: "Jan 2024 – Apr 2024",
+        note: "Fixed various bugs in the team's codebase and API.",
+    },
+];
+---
+
+<BaseLayout
+    title="Resume – Noah Park-Nguyen"
+    description="[resume page description]"
+>
+    <main class="flex flex-col items-center px-4 py-16">
+        <h1 class="mb-4 w-full max-w-4xl text-4xl font-bold font-hand">
+            <Highlight colour="pink">My history!</Highlight>
+        </h1>
+        <article class="grid w-full max-w-4xl border-3 border-pen bg-paper shadow-ink md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
+            <div class="grid place-items-center bg-highlight-pink p-6 md:row-span-2 md:border-r-3 md:border-pen">
+                <div class="size-56 overflow-hidden rounded-full border-3 border-pen shadow-ink">
+                    <Image
+                        src={headshot}
+                        alt="Me in a grey sweater, smiling slightly, with bare trees behind me"
+                        width={720}
+                        priority
+                        class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
+                    />
+                </div>
+            </div>
+            <header class="flex flex-col gap-1 bg-highlight-pink px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
+                <p class="font-hand text-4xl font-bold">
+                    Noah <span class="whitespace-nowrap">Park-Nguyen</span>
+                </p>
+                <p class="font-pixel text-base uppercase">
+                    Software / Web Developer
+                </p>
+            </header>
+            <aside class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+                <section class="space-y-2">
+                    <h2 class="font-pixel text-base uppercase">Contact</h2>
+                    <ul class="space-y-1">
+                        {contact.map(({ icon: Icon, logo, label, href }) => (
+                            <li class="flex items-center gap-2">
+                                {Icon && (
+                                    <Icon
+                                        class="size-4 shrink-0"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {logo && (
+                                    <Image
+                                        src={logo}
+                                        alt=""
+                                        width={32}
+                                        loading="eager"
+                                        class="w-4 shrink-0"
+                                    />
+                                )}
+                                {href ? (
+                                    <a
+                                        href={href}
+                                        class="underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                                    >
+                                        {label}
+                                    </a>
+                                ) : (
+                                    label
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+                {skills.map(({ heading, items }) => (
+                    <section class="space-y-2">
+                        <h2 class="font-pixel text-base uppercase">
+                            {heading}
+                        </h2>
+                        <ul class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide">
+                            {items.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    </section>
+                ))}
+            </aside>
+            <div class="space-y-8 p-6 text-lg leading-8 tracking-wide md:col-start-2 md:row-span-2 md:row-start-2">
+                <section class="space-y-2">
+                    <h2 class="font-pixel text-base tracking-normal uppercase">
+                        Summary
+                    </h2>
+                    <p>
+                        A developer whose primary work involves creating
+                        internal tools, and is a self-taught in web development.
+                        A 2026 CS graduate with experience in the federal
+                        governement, shipping real projects to various
+                        clientelle, and the ability to work within Agile
+                        environements.
+                    </p>
+                </section>
+                <section class="space-y-4">
+                    <h2 class="font-pixel text-base tracking-normal uppercase">
+                        Timeline
+                    </h2>
+                    <ol class="space-y-6 pl-6">
+                        {timeline.map(({ what, where, when, note }) => (
+                            <li class="relative space-y-1 after:absolute after:top-2 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:hidden">
+                                <span
+                                    class="absolute top-0 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
+                                    aria-hidden="true"
+                                />
+                                <p class="font-pixel text-xs tracking-normal uppercase">
+                                    {when}
+                                </p>
+                                <h3 class="font-bold">
+                                    {what}, {where}
+                                </h3>
+                                <p>{note}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+                <section class="space-y-2">
+                    <h2 class="font-pixel text-base tracking-normal uppercase">
+                        Education
+                    </h2>
+                    <div class="space-y-1">
+                        <p class="font-pixel text-xs tracking-normal uppercase">
+                            Jan 2023 – Apr 2026
+                        </p>
+                        <h3 class="font-bold">
+                            Computing science program, Algonquin College
+                        </h3>
+                        <p>
+                            Graduated with honours, a 3.8 GPA, and an advanced
+                            diploma for 3 years of full-time studies.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+</BaseLayout>
