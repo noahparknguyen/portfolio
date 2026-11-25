@@ -1,4 +1,5 @@
 ---
+import { Image, getImage } from "astro:assets";
 import Badge from "./Badge.astro";
 import astroLogo from "../assets/logos/astro.svg";
 import tailwindLogo from "../assets/logos/tailwind.svg";
@@ -8,6 +9,8 @@ import kirby from "../assets/animations/kirby-cute.webp";
 import madeline from "../assets/animations/celeste-madeline.webp";
 import isaac from "../assets/animations/isaac-thumbs-up.webp";
 import hornet from "../assets/animations/silksong-hornet.webp";
+
+const kirbyTile = await getImage({ src: kirby, width: 60 });
 
 const links = [
     { href: "mailto:noahparknguyen@gmail.com", label: "Email" },
@@ -70,7 +73,7 @@ const links = [
                 <span
                     slot="art"
                     class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
-                    style={`background-image: url(${kirby.src})`}
+                    style={`background-image: url(${kirbyTile.src})`}
                     aria-hidden="true"
                 />
             </Badge>
@@ -90,6 +93,7 @@ const links = [
                         alt=""
                         width={madeline.width}
                         height={madeline.height}
+                        loading="lazy"
                         class="col-start-4 row-span-2 row-start-1 h-5.75 w-auto"
                     />
                 </span>
@@ -97,12 +101,11 @@ const links = [
         </li>
         <li>
             <Badge colour="mint" font="pixel">
-                <img
+                <Image
                     slot="art"
-                    src={isaac.src}
+                    src={isaac}
                     alt=""
-                    width={isaac.width}
-                    height={isaac.height}
+                    height={70}
                     class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
                 />
                 We ❤️ You
@@ -116,12 +119,11 @@ const links = [
                 label="Silksong"
                 class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
             >
-                <img
+                <Image
                     slot="art"
-                    src={hornet.src}
+                    src={hornet}
                     alt=""
-                    width={hornet.width}
-                    height={hornet.height}
+                    height={58}
                     class="h-4.75 w-auto shrink-0"
                 />
                 oh yeah

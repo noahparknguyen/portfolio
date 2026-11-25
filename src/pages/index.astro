@@ -5,8 +5,11 @@ import Highlight from "../components/Highlight.astro";
 import Widget from "../components/Widget.astro";
 import TimeWeather from "../components/TimeWeather.astro";
 import TechStack from "../components/TechStack.astro";
+import LastPlayed from "../components/LastPlayed.astro";
+import LastPlayedGame from "../components/LastPlayedGame.astro";
 import type { Highlighter } from "../lib/colours";
 import candid from "../assets/images/candid.jpg";
+import spotify from "../assets/logos/spotify.svg";
 
 const highlighters: Highlighter[] = ["purple", "pink", "mint"];
 
@@ -15,8 +18,6 @@ const stats = [
     ["Background", "Algonquin, Class of 2026"],
     ["Home", "British Columbia, Canada"],
     ["Pronouns", "He / Him / His"],
-    ["Sport", "Volleyball, OH"],
-    ["Favourite game", "The Binding of Isaac"],
 ];
 ---
 
@@ -25,7 +26,11 @@ const stats = [
     description="Welcome to my corner of the web."
 >
     <main class="flex flex-col items-center px-4 py-16">
-        <h1 class="sr-only">Noah Park-Nguyen</h1>
+        <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
+            <Highlight colour="purple">
+                Noah <span class="whitespace-nowrap">Park-Nguyen</span>
+            </Highlight>
+        </h1>
         <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
             <section class="col-span-full space-y-5 border-3 border-pen bg-paper p-5 shadow-ink xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
                 <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
@@ -81,7 +86,7 @@ const stats = [
                 </div>
             </section>
             <Widget
-                label="[time label]"
+                label="Local time & weather"
                 square
                 class="xl:col-start-1 xl:row-start-1"
             >
@@ -93,31 +98,40 @@ const stats = [
                     </a>
                 </Fragment>
             </Widget>
+            <div class="xl:col-start-3 xl:row-start-1">
+                <LastPlayed server:defer>
+                    <Widget slot="fallback" label="Last played song" square>
+                        <Fragment slot="below">
+                            <span class="flex items-center gap-3">
+                                <img
+                                    src={spotify.src}
+                                    alt="Spotify"
+                                    width={spotify.width}
+                                    height={spotify.height}
+                                    class="w-20 shrink-0"
+                                />
+                                Needle dropping...
+                            </span>
+                        </Fragment>
+                    </Widget>
+                </LastPlayed>
+            </div>
             <Widget
-                label="Last played song"
-                square
-                class="xl:col-start-3 xl:row-start-1"
-            >
-                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
-                    Spotify
-                </p>
-                <Fragment slot="below">
-                    [artist, album and song, scrolling]
-                </Fragment>
-            </Widget>
-            <Widget
-                label="[tech stack label]"
+                label="My current stack"
                 class="xl:col-start-1 xl:row-start-2"
             >
                 <TechStack />
-                <Fragment slot="below">[tech stack line]</Fragment>
+                <Fragment slot="below">
+                    Everything I use in my workflow.
+                </Fragment>
             </Widget>
-            <Widget label="[Steam label]" class="xl:col-start-3 xl:row-start-2">
-                <p class="grid h-full place-items-center font-pixel text-sm uppercase">
-                    Steam
-                </p>
-                <Fragment slot="below">[Steam line]</Fragment>
-            </Widget>
+            <div class="grid xl:col-start-3 xl:row-start-2">
+                <LastPlayedGame server:defer>
+                    <Widget slot="fallback" label="Last played game">
+                        <Fragment slot="below">Raising Steam...</Fragment>
+                    </Widget>
+                </LastPlayedGame>
+            </div>
         </div>
     </main>
 </BaseLayout>

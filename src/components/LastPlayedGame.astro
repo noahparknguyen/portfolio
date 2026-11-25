@@ -1,0 +1,74 @@
+---
+import { STEAM_API_KEY, STEAM_ID } from "astro:env/server";
+import Widget from "./Widget.astro";
+
+interface Game {
+    appid: number;
+    name: string;
+    playtime_forever: number;
+    rtime_last_played?: number;
+}
+
+const getLastPlayed = async () => {
+    if (!STEAM_API_KEY || !STEAM_ID) return;
+
+    const owned = await fetch(
+        `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?${new URLSearchParams(
+            {
+                steamid: STEAM_ID,
+                include_appinfo: "true",
+                include_played_free_games: "true",
+            },
+        )}`,
+        { headers: { "x-webapi-key": STEAM_API_KEY } },
+    );
+    if (!owned.ok) return;
+    const { response } = (await owned.json()) as {
+        response: { games?: Game[] };
+    };
+    const game = (response.games ?? [])
+        .filter((game) => (game.rtime_last_played ?? 0) > 0)
+        .sort(
+            (a, b) => (b.rtime_last_played ?? 0) - (a.rtime_last_played ?? 0),
+        )[0];
+    if (!game) return;
+
+    const poster = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appid}/library_600x900.jpg`;
+    const hasPoster = (await fetch(poster, { method: "HEAD" })).ok;
+    const hours = game.playtime_forever / 60;
+
+    return {
+        name: game.name,
+        hours: `${new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(hours)} ${hours === 1 ? "hour" : "hours"}`,
+        url: `https://store.steampowered.com/app/${game.appid}/`,
+        poster: hasPoster ? poster : undefined,
+    };
+};
+
+const game = await getLastPlayed().catch(() => undefined);
+---
+
+<Widget label="Last played game">
+    {game ? (
+        <a
+            href={game.url}
+            class="block size-full p-4 contain-size focus-visible:outline-2 focus-visible:outline-offset-7 focus-visible:outline-pen"
+        >
+            <span class="sr-only">{game.name} on Steam</span>
+            {game.poster && (
+                <img
+                    src={game.poster}
+                    alt=""
+                    width="600"
+                    height="900"
+                    class="size-full object-contain"
+                />
+            )}
+        </a>
+    ) : (
+        <p class="grid h-full place-items-center p-4 text-center">
+            Out of Steam.
+        </p>
+    )}
+    <Fragment slot="below">{game && `${game.name} · ${game.hours}`}</Fragment>
+</Widget>

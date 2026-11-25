@@ -4,7 +4,11 @@ import { defineConfig, envField, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
-const secret = envField.string({ context: "server", access: "secret" });
+const secret = envField.string({
+    context: "server",
+    access: "secret",
+    optional: true,
+});
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,6 +19,8 @@ export default defineConfig({
             SPOTIFY_CLIENT_ID: secret,
             SPOTIFY_CLIENT_SECRET: secret,
             SPOTIFY_REFRESH_TOKEN: secret,
+            STEAM_API_KEY: secret,
+            STEAM_ID: secret,
         },
     },
     vite: {

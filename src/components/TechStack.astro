@@ -35,8 +35,8 @@ const fills = {
 };
 ---
 
-<div class="relative h-full overflow-hidden" data-tech-pit>
-    <ul class="flex h-full flex-wrap content-end justify-center gap-1 p-1">
+<div class="relative h-full overflow-hidden contain-size" data-tech-pit>
+    <ul class="flex h-full flex-wrap content-end justify-center gap-1 p-1 [@media(scripting:enabled)]:invisible">
         {techs.map(({ name, logo, colour }) => (
             <li
                 class:list={[
@@ -130,7 +130,7 @@ const fills = {
         placeWalls();
         Composite.add(engine.world, balls);
 
-        list.classList.remove("flex");
+        list.classList.remove("flex", "[@media(scripting:enabled)]:invisible");
         list.classList.add("block");
         items.forEach((item, i) => {
             item.classList.add("absolute", "top-0", "left-0");

@@ -1,0 +1,111 @@
+---
+import {
+    SPOTIFY_CLIENT_ID,
+    SPOTIFY_CLIENT_SECRET,
+    SPOTIFY_REFRESH_TOKEN,
+} from "astro:env/server";
+import Widget from "./Widget.astro";
+import spotify from "../assets/logos/spotify.svg";
+
+interface Image {
+    url: string;
+    width: number;
+    height: number;
+}
+
+const getLastPlayed = async () => {
+    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN)
+        return;
+
+    const auth = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: {
+            Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}`,
+        },
+        body: new URLSearchParams({
+            grant_type: "refresh_token",
+            refresh_token: SPOTIFY_REFRESH_TOKEN,
+        }),
+    });
+    if (!auth.ok) return;
+    const { access_token } = await auth.json();
+
+    const played = await fetch(
+        "https://api.spotify.com/v1/me/player/recently-played?limit=1",
+        { headers: { Authorization: `Bearer ${access_token}` } },
+    );
+    if (!played.ok) return;
+    const { items } = await played.json();
+    const track = items[0]?.track;
+    if (!track) return;
+
+    return {
+        title: track.name as string,
+        artists: track.artists
+            .map((artist: { name: string }) => artist.name)
+            .join(", ") as string,
+        url: track.external_urls.spotify as string,
+        art: track.album.images as Image[],
+    };
+};
+
+const track = await getLastPlayed().catch(() => undefined);
+const line = track && `${track.title} by ${track.artists}`;
+---
+
+<Widget label="Last played song" square>
+    {track ? (
+        <a
+            href={track.url}
+            class="block size-full focus-visible:outline-2 focus-visible:outline-offset-7 focus-visible:outline-pen"
+        >
+            <span class="sr-only">Listen to {track.title} on Spotify</span>
+            {track.art.length > 0 && (
+                <img
+                    src={track.art[0].url}
+                    srcset={track.art
+                        .map(({ url, width }) => `${url} ${width}w`)
+                        .join(", ")}
+                    sizes="(min-width: 80rem) 14rem, (min-width: 36rem) 20rem, 100vw"
+                    alt=""
+                    width={track.art[0].width}
+                    height={track.art[0].height}
+                    class="size-full rounded-sm object-contain lg:rounded-lg"
+                />
+            )}
+        </a>
+    ) : (
+        <p class="grid h-full place-items-center p-4 text-center">
+            Audio cut out.
+        </p>
+    )}
+    <Fragment slot="below">
+        <span class="flex items-center gap-3">
+            <img
+                src={spotify.src}
+                alt="Spotify"
+                width={spotify.width}
+                height={spotify.height}
+                class="w-20 shrink-0"
+            />
+            {line && (
+                <span class="@container flex min-w-0 flex-1 overflow-hidden mask-x-from-[calc(100%-1rem)]">
+                    <span
+                        class="flex shrink-0 animate-marquee"
+                        style={`animation-duration: ${Math.max(line.length, 24) * 0.3}s`}
+                    >
+                        <span class="min-w-[100cqw] pr-8 whitespace-nowrap">
+                            {line}
+                        </span>
+                        <span
+                            class="min-w-[100cqw] pr-8 whitespace-nowrap"
+                            aria-hidden="true"
+                        >
+                            {line}
+                        </span>
+                    </span>
+                </span>
+            )}
+        </span>
+    </Fragment>
+</Widget>

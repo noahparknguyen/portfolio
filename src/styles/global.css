@@ -21,6 +21,7 @@
     --animate-rave: rave 1.2s steps(1) infinite;
     --animate-bulbs: bulbs 0.4s steps(1) infinite;
     --animate-swap: swap 4s steps(1) infinite;
+    --animate-marquee: marquee 10s linear infinite;
 
     @keyframes kirby-drift {
         to {
@@ -55,6 +56,12 @@
     @keyframes swap {
         50% {
             opacity: 0;
+        }
+    }
+
+    @keyframes marquee {
+        to {
+            translate: -50%;
         }
     }
 }
