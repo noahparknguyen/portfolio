@@ -1,6 +1,5 @@
 ---
 import type { ImageMetadata } from "astro";
-import type { Pastel } from "../lib/colours";
 import zed from "../assets/logos/zed.svg";
 import obsidian from "../assets/logos/obsidian.svg";
 import ubuntu from "../assets/logos/ubuntu.svg";
@@ -12,38 +11,26 @@ import firefox from "../assets/logos/firefox.svg";
 import zsh from "../assets/logos/zsh.svg";
 import javascript from "../assets/logos/javascript.svg";
 
-const techs: { name: string; logo: ImageMetadata; colour: Pastel }[] = [
-    { name: "Zed", logo: zed, colour: "yellow" },
-    { name: "Obsidian", logo: obsidian, colour: "mint" },
-    { name: "Ubuntu", logo: ubuntu, colour: "blue" },
-    { name: "Astro", logo: astro, colour: "orange" },
-    { name: "Tailwind", logo: tailwind, colour: "pink" },
-    { name: "Vite", logo: vite, colour: "mint" },
-    { name: "Java", logo: java, colour: "purple" },
-    { name: "Firefox", logo: firefox, colour: "blue" },
-    { name: "Zsh", logo: zsh, colour: "yellow" },
-    { name: "JavaScript", logo: javascript, colour: "pink" },
+const techs: { name: string; logo: ImageMetadata }[] = [
+    { name: "Zed", logo: zed },
+    { name: "Obsidian", logo: obsidian },
+    { name: "Ubuntu", logo: ubuntu },
+    { name: "Astro", logo: astro },
+    { name: "Tailwind", logo: tailwind },
+    { name: "Vite", logo: vite },
+    { name: "Java", logo: java },
+    { name: "Firefox", logo: firefox },
+    { name: "Zsh", logo: zsh },
+    { name: "JavaScript", logo: javascript },
 ];
-
-const fills = {
-    purple: "bg-highlight-purple",
-    pink: "bg-highlight-pink",
-    mint: "bg-highlight-mint",
-    blue: "bg-highlight-blue",
-    orange: "bg-highlight-orange",
-    yellow: "bg-highlight-yellow",
-};
 ---
 
 <div class="relative h-full overflow-hidden contain-size" data-tech-pit>
     <ul class="flex h-full flex-wrap content-end justify-center gap-1 p-1 [@media(scripting:enabled)]:invisible">
-        {techs.map(({ name, logo, colour }) => (
+        {techs.map(({ name, logo }) => (
             <li
                 title={name}
-                class:list={[
-                    "grid size-18 place-items-center rounded-full border-3 border-pen select-none",
-                    fills[colour],
-                ]}
+                class="grid size-18 place-items-center rounded-full border-3 border-pen bg-highlight-mint select-none"
             >
                 <img
                     src={logo.src}
