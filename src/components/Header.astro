@@ -1,9 +1,9 @@
 ---
 const links = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/resume", label: "Resume" },
-    { href: "/extra", label: "Extra" },
+    { href: "/", label: "Home", fill: "bg-highlight-mint" },
+    { href: "/about", label: "About", fill: "bg-highlight-purple" },
+    { href: "/resume", label: "Resume", fill: "bg-highlight-pink" },
+    { href: "/extra", label: "Extra", fill: "bg-highlight-blue" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -18,7 +18,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     </a>
     <nav aria-label="Main">
         <ul class="flex flex-wrap gap-2 sm:gap-4">
-            {links.map(({ href, label }) => {
+            {links.map(({ href, label, fill }) => {
                 const current = path === href;
                 return (
                     <li>
@@ -28,7 +28,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
                             class:list={[
                                 "block border-3 border-pen px-2.5 py-1 font-hand text-base font-semibold shadow-ink sm:px-4 sm:text-lg",
                                 current
-                                    ? "cursor-default bg-highlight-purple select-none"
+                                    ? ["cursor-default select-none", fill]
                                     : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[3px_3px_0_var(--color-pen)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
                             ]}
                         >
