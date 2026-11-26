@@ -57,7 +57,7 @@ const line = track && `${track.title} by ${track.artists}`;
     {track ? (
         <a
             href={track.url}
-            class="block size-full focus-visible:outline-2 focus-visible:outline-offset-7 focus-visible:outline-pen"
+            class="block size-full focus-ring focus-visible:outline-offset-7"
         >
             <span class="sr-only">Listen to {track.title} on Spotify</span>
             {track.art.length > 0 && (

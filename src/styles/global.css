@@ -110,6 +110,13 @@
     --font-pixel: var(--font-silkscreen);
 }
 
+@utility focus-ring {
+    &:focus-visible {
+        outline: 2px solid var(--color-pen);
+        outline-offset: 4px;
+    }
+}
+
 @layer base {
     html {
         @apply min-h-svh bg-paper bg-[radial-gradient(circle,var(--color-grid)_1px,transparent_1px)]

@@ -52,7 +52,7 @@ const game = await getLastPlayed().catch(() => undefined);
     {game ? (
         <a
             href={game.url}
-            class="block size-full p-4 contain-size focus-visible:outline-2 focus-visible:outline-offset-7 focus-visible:outline-pen"
+            class="block size-full p-4 contain-size focus-ring focus-visible:outline-offset-7"
         >
             <span class="sr-only">{game.name} on Steam</span>
             {game.poster && (
