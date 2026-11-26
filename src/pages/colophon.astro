@@ -290,8 +290,7 @@ const credits: { heading: string; items: Credit[] }[] = [
     },
 ];
 
-const link =
-    "underline focus-ring";
+const link = "underline focus-ring";
 ---
 
 <BaseLayout
@@ -320,7 +319,10 @@ const link =
             {credits.map(({ heading, items }) => (
                 <section class="space-y-5">
                     <h2 class="font-pixel text-base uppercase">{heading}</h2>
-                    <ul role="list" class="space-y-3 text-lg leading-8 tracking-wide">
+                    <ul
+                        role="list"
+                        class="space-y-3 text-lg leading-8 tracking-wide"
+                    >
                         {items.map(({ what, name, href, by, licence }) => (
                             <li>
                                 {what && (
