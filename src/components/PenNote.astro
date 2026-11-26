@@ -16,7 +16,7 @@ const anchor = `--pen-${`${words} ${note}`
 <span class="phrase" style={`anchor-name: ${anchor}`} set:html={words} />
 <span
     aria-hidden="true"
-    class:list={["underline", side]}
+    class:list={["phrase-line", side]}
     style={`position-anchor: ${anchor}`}
 ></span>
 <span
@@ -40,7 +40,7 @@ const anchor = `--pen-${`${words} ${note}`
         white-space: nowrap;
     }
 
-    .underline,
+    .phrase-line,
     .arrow {
         display: none;
         position: absolute;
@@ -82,12 +82,12 @@ const anchor = `--pen-${`${words} ${note}`
         }
     }
 
-    .underline,
+    .phrase-line,
     .arrow::before {
         border-bottom: 1.5px solid currentColor;
     }
 
-    .underline {
+    .phrase-line {
         top: calc(anchor(bottom) - 0.1rem);
         left: calc(anchor(left) - 0.1rem);
         right: calc(anchor(right) - 0.3rem);
