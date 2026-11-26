@@ -4,10 +4,11 @@ import type { Highlighter } from "../lib/colours";
 interface Props {
     colour: Highlighter;
     tilt?: number;
+    inline?: boolean;
     class?: string;
 }
 
-const { colour, tilt = 0, class: className } = Astro.props;
+const { colour, tilt = 0, inline = false, class: className } = Astro.props;
 
 const colours = {
     purple: "bg-highlight-purple",
@@ -21,7 +22,8 @@ const colours = {
 <aside
     role="note"
     class:list={[
-        "absolute size-56 overflow-hidden border-3 border-pen px-4 py-3.5 font-hand text-base leading-snug tracking-normal shadow-ink max-xl:sr-only max-xl:inset-0",
+        "size-56 overflow-hidden border-3 border-pen px-4 py-3.5 font-hand text-base leading-snug tracking-normal shadow-ink",
+        !inline && "absolute max-xl:sr-only max-xl:inset-0",
         colours[colour],
         className,
     ]}
