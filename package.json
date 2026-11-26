@@ -15,6 +15,7 @@
     },
     "dependencies": {
         "@astrojs/cloudflare": "^14.4.9",
+        "@astrojs/sitemap": "^3.7.6",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.4.13",
         "matter-js": "0.20.0",

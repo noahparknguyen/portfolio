@@ -2,6 +2,7 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 
 import cloudflare from "@astrojs/cloudflare";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 const secret = envField.string({
@@ -12,7 +13,9 @@ const secret = envField.string({
 
 // https://astro.build/config
 export default defineConfig({
+    site: "https://noahpn.dev",
     adapter: cloudflare({ imageService: "compile" }),
+    integrations: [sitemap()],
     session: false,
     env: {
         schema: {
