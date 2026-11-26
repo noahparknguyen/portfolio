@@ -36,7 +36,7 @@ const icons = {
     data-longitude={longitude}
 >
     <div>
-        <p class="font-pixel text-xs uppercase" data-date>
+        <p class="font-pixel text-base uppercase" data-date>
             &nbsp;
         </p>
         <p class="text-4xl font-extrabold" data-time>
@@ -127,7 +127,7 @@ const icons = {
         });
         const dateFormat = new Intl.DateTimeFormat("en-CA", {
             timeZone: zone,
-            weekday: "long",
+            weekday: "short",
             month: "short",
             day: "numeric",
         });

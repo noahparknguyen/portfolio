@@ -112,10 +112,7 @@ const timeline = [
                                     />
                                 )}
                                 {href ? (
-                                    <a
-                                        href={href}
-                                        class="underline focus-ring"
-                                    >
+                                    <a href={href} class="underline focus-ring">
                                         {label}
                                     </a>
                                 ) : (
@@ -130,7 +127,10 @@ const timeline = [
                         <h2 class="font-pixel text-base uppercase">
                             {heading}
                         </h2>
-                        <ul role="list" class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide">
+                        <ul
+                            role="list"
+                            class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
+                        >
                             {items.map((item) => (
                                 <li>{item}</li>
                             ))}
@@ -158,12 +158,12 @@ const timeline = [
                     </h2>
                     <ol role="list" class="space-y-6 pl-6">
                         {timeline.map(({ what, where, when, note }) => (
-                            <li class="relative space-y-1 after:absolute after:top-2 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.5rem)]">
+                            <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
                                 <span
-                                    class="absolute top-0 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
+                                    class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
                                     aria-hidden="true"
                                 />
-                                <p class="font-pixel text-xs tracking-normal uppercase">
+                                <p class="font-pixel text-base tracking-normal uppercase">
                                     {when}
                                 </p>
                                 <h3 class="font-bold">
@@ -179,7 +179,7 @@ const timeline = [
                         Education
                     </h2>
                     <div class="space-y-1">
-                        <p class="font-pixel text-xs tracking-normal uppercase">
+                        <p class="font-pixel text-base tracking-normal uppercase">
                             Jan 2023 – Apr 2026
                         </p>
                         <h3 class="font-bold">
