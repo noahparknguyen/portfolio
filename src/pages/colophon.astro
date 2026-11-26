@@ -1,0 +1,349 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Highlight from "../components/Highlight.astro";
+import Mark from "../assets/mark.svg";
+
+interface Link {
+    name: string;
+    href: string;
+}
+
+interface Credit extends Link {
+    what?: string;
+    by?: string;
+    licence?: Link;
+}
+
+const ofl = { name: "SIL OFL 1.1", href: "https://openfontlicense.org" };
+const ccBy = {
+    name: "CC BY 4.0",
+    href: "https://creativecommons.org/licenses/by/4.0/",
+};
+const ccBySa = {
+    name: "CC BY-SA 4.0",
+    href: "https://creativecommons.org/licenses/by-sa/4.0/",
+};
+const cc0 = {
+    name: "CC0",
+    href: "https://creativecommons.org/publicdomain/zero/1.0/",
+};
+
+const credits: { heading: string; items: Credit[] }[] = [
+    {
+        heading: "Type",
+        items: [
+            {
+                what: "Headings and notes",
+                name: "Shantell Sans",
+                href: "https://fonts.google.com/specimen/Shantell+Sans",
+                by: "Shantell Martin, Arrow Type & Anya Danilova",
+                licence: ofl,
+            },
+            {
+                what: "Body text",
+                name: "Nunito",
+                href: "https://fonts.google.com/specimen/Nunito",
+                by: "Vernon Adams, Cyreal & Jacques Le Bailly",
+                licence: ofl,
+            },
+            {
+                what: "Labels",
+                name: "Silkscreen",
+                href: "https://fonts.google.com/specimen/Silkscreen",
+                by: "Jason Kottke",
+                licence: ofl,
+            },
+        ],
+    },
+    {
+        heading: "Colour",
+        items: [
+            {
+                name: "Pastel Dreams",
+                href: "https://coolors.co/palette/ff99c8-fcf6bd-d0f4de-a9def9-e4c1f9",
+                by: "Coolors",
+            },
+            {
+                name: "Soft Pastels",
+                href: "https://coolors.co/palette/ffd6ff-e7c6ff-c8b6ff-b8c0ff-bbd0ff",
+                by: "Coolors",
+            },
+        ],
+    },
+    {
+        heading: "Icons",
+        items: [
+            {
+                what: "Weather and contact icons",
+                name: "Lucide",
+                href: "https://lucide.dev",
+                licence: { name: "ISC", href: "https://lucide.dev/license" },
+            },
+        ],
+    },
+    {
+        heading: "Logos",
+        items: [
+            { name: "Astro", href: "https://astro.build/press" },
+            {
+                name: "Tailwind CSS",
+                href: "https://tailwindcss.com/brand",
+                by: "Tailwind Labs",
+            },
+            { name: "Vite", href: "https://vite.dev" },
+            {
+                name: "IndieWeb",
+                href: "https://github.com/indieweb/branding",
+                by: "IndieWebCamp",
+                licence: cc0,
+            },
+            {
+                name: "Zed",
+                href: "https://zed.dev/brand",
+                by: "Zed Industries",
+            },
+            { name: "Obsidian", href: "https://obsidian.md/brand" },
+            {
+                name: "Ubuntu",
+                href: "https://design.ubuntu.com/brand",
+                by: "Canonical",
+            },
+            { name: "Java", href: "https://www.java.com", by: "Oracle" },
+            {
+                name: "Firefox",
+                href: "https://brand.mozilla.com",
+                by: "Mozilla",
+            },
+            {
+                name: "Zsh",
+                href: "https://github.com/Zsh-art/logo",
+                by: "Justin Dorfman & Guist",
+                licence: ccBySa,
+            },
+            {
+                name: "JavaScript",
+                href: "https://github.com/voodootikigod/logo.js",
+                by: "Chris Williams",
+                licence: {
+                    name: "MIT",
+                    href: "https://github.com/voodootikigod/logo.js",
+                },
+            },
+            {
+                name: "Spotify",
+                href: "https://developer.spotify.com/documentation/design",
+            },
+            { name: "GitHub", href: "https://brand.github.com" },
+            { name: "LinkedIn", href: "https://brand.linkedin.com" },
+        ],
+    },
+    {
+        heading: "Art",
+        items: [
+            {
+                what: "Kirby badge",
+                name: "Kirby 64",
+                href: "https://www.hallab.co.jp/eng/",
+                by: "HAL Laboratory & Nintendo",
+            },
+            {
+                what: "Celeste badge",
+                name: "Celeste",
+                href: "https://www.celestegame.com",
+                by: "Maddy Makes Games",
+            },
+            {
+                what: "Isaac badge",
+                name: "The Binding of Isaac",
+                href: "https://bindingofisaac.com",
+                by: "Edmund McMillen",
+            },
+            {
+                what: "Silksong badge",
+                name: "Hollow Knight: Silksong",
+                href: "https://hollowknightsilksong.com",
+                by: "Team Cherry",
+            },
+            {
+                what: "Hornet animation",
+                name: "KTholeStudios",
+                href: "https://www.youtube.com/@KTholeStudios",
+            },
+        ],
+    },
+    {
+        heading: "Photos",
+        items: [
+            {
+                what: "Portraits",
+                name: "Sweet Dreams Photo Studio",
+                href: "https://www.sweetdreamsphotostudio.com",
+            },
+        ],
+    },
+    {
+        heading: "Data & code",
+        items: [
+            {
+                what: "Weather",
+                name: "Open-Meteo",
+                href: "https://open-meteo.com",
+                licence: ccBy,
+            },
+            {
+                what: "Last played song",
+                name: "Spotify Web API",
+                href: "https://developer.spotify.com/documentation/web-api",
+            },
+            {
+                what: "Last played game",
+                name: "Steam Web API",
+                href: "https://steamcommunity.com/dev",
+            },
+            {
+                what: "Ball pit physics",
+                name: "Matter.js",
+                href: "https://brm.io/matter-js/",
+                by: "Liam Brummitt",
+                licence: {
+                    name: "MIT",
+                    href: "https://github.com/liabru/matter-js",
+                },
+            },
+        ],
+    },
+    {
+        heading: "Inspiration",
+        items: [
+            {
+                what: "Notes on graph paper",
+                name: "marighoul.com",
+                href: "https://www.marighoul.com",
+                by: "Mari",
+            },
+            {
+                what: "Pastels and principles",
+                name: "meowni.ca",
+                href: "https://meowni.ca",
+                by: "Monica Dinculescu",
+            },
+            {
+                what: "Outlined pastel art",
+                name: "anhvn.com",
+                href: "https://anhvn.com",
+            },
+            {
+                what: "Home page",
+                name: "sive.rs",
+                href: "https://sive.rs",
+                by: "Derek Sivers",
+            },
+            {
+                what: "Margin notes",
+                name: "Making Little Handwritten Notes on My Website!",
+                href: "https://varun7654-github-io.pages.dev/2024/12/10/Making-Notes",
+                by: "Adalie",
+            },
+            {
+                what: "Asides",
+                name: "Crafting Interpreters",
+                href: "https://craftinginterpreters.com",
+                by: "Robert Nystrom",
+            },
+            {
+                what: "Highlighter effect",
+                name: "max.hn",
+                href: "https://max-hn.pages.dev/thoughts/how-to-create-a-highlighter-marker-effect-in-css",
+            },
+            {
+                what: "Polaroids",
+                name: "W3docs",
+                href: "https://www.w3docs.com/snippets/css/how-to-create-polaroid-image-with-css.html",
+            },
+            {
+                what: "Footer badges",
+                name: "The 88x31 GIF Collection",
+                href: "https://cyber.dabamos.de/88x31/",
+            },
+            {
+                what: "Explore map",
+                name: "Kev Quirk",
+                href: "https://kevquirk.com/sitemap",
+            },
+            {
+                what: "Slash pages",
+                name: "slashpages.net",
+                href: "https://slashpages.net",
+                by: "Robb Knight",
+            },
+            {
+                what: "Transit look",
+                name: "OC Transpo",
+                href: "https://www.octranspo.com/en/news/article/welcome-to-your-future-otrain-network/",
+            },
+            {
+                what: "This page",
+                name: "The Merrymount Press",
+                href: "https://commons.wikimedia.org/wiki/File:Merrymount_Press_-_Against_War_by_Erasmus_(colophon).jpg",
+            },
+        ],
+    },
+];
+
+const link =
+    "underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen";
+---
+
+<BaseLayout
+    title="Colophon – Noah Park-Nguyen"
+    description="[colophon page description]"
+>
+    <main class="flex flex-col items-center px-4 py-16">
+        <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
+            <Highlight colour="orange">Roll credits!</Highlight>
+        </h1>
+        <article class="w-full max-w-2xl space-y-14 border-3 border-pen bg-paper px-6 py-12 text-center shadow-ink sm:px-12">
+            <p class="text-lg leading-8 tracking-wide">
+                Thank you for checking out my website. It was built with Astro,
+                styled with Tailwind CSS, and set in Shantell Sans, Nunito and
+                Silkscreen. Everything here was made from scratch, with no
+                templates, themes or component libraries. Beyond Astro and its
+                build tools, the only dependency is Matter.js, which powers the
+                ball pit on the home page. The site is hosted on Cloudflare
+                Workers.
+            </p>
+            <Mark class="mx-auto size-28" aria-hidden="true" />
+            <p class="text-lg leading-8 tracking-wide">
+                Made by Noah Park-Nguyen in British Columbia, Canada, in the
+                month of November MMXXVI.
+            </p>
+            {credits.map(({ heading, items }) => (
+                <section class="space-y-5">
+                    <h2 class="font-pixel text-base uppercase">{heading}</h2>
+                    <ul class="space-y-3 text-lg leading-8 tracking-wide">
+                        {items.map(({ what, name, href, by, licence }) => (
+                            <li>
+                                {what && (
+                                    <span class="font-semibold">{what} </span>
+                                )}
+                                <a href={href} class={link}>
+                                    {name}
+                                </a>
+                                {by && ` by ${by}`}
+                                {licence && (
+                                    <>
+                                        {" ("}
+                                        <a href={licence.href} class={link}>
+                                            {licence.name}
+                                        </a>
+                                        {")"}
+                                    </>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </article>
+    </main>
+</BaseLayout>
