@@ -18,7 +18,7 @@ const links = [
 ---
 
 <footer class="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t-3 border-pen bg-paper px-6 py-10 sm:px-10">
-    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <ul role="list" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <li>
             <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
                 Made <span class="animate-reveal-quarter">with</span>
@@ -135,7 +135,7 @@ const links = [
         </li>
     </ul>
     <div class="flex flex-col gap-3 font-hand text-lg xl:items-end">
-        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
             {links.map(({ href, label }) => (
                 <li>
                     <a

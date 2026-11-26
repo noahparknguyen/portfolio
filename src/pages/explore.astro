@@ -338,7 +338,7 @@ const maps = [
                 },
             )}
         </div>
-        <ul class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3">
+        <ul role="list" class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3">
             {lines.map(({ number, name, badge }) => (
                 <li class="flex items-center gap-2">
                     <span
@@ -386,7 +386,7 @@ const maps = [
                             {line.name}
                         </span>
                     </h2>
-                    <ol class="space-y-4 p-5 text-lg tracking-wide">
+                    <ol role="list" class="space-y-4 p-5 text-lg tracking-wide">
                         {stops(line).map((stop, i, all) => (
                             <li
                                 class:list={[
