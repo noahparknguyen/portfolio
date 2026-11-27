@@ -1,9 +1,9 @@
 ---
 const links = [
     { href: "/", label: "Home", fill: "bg-highlight-mint" },
-    { href: "/about", label: "About", fill: "bg-highlight-purple" },
-    { href: "/resume", label: "Resume", fill: "bg-highlight-pink" },
-    { href: "/explore", label: "Explore", fill: "bg-highlight-blue" },
+    { href: "/about/", label: "About", fill: "bg-highlight-purple" },
+    { href: "/resume/", label: "Resume", fill: "bg-highlight-pink" },
+    { href: "/explore/", label: "Explore", fill: "bg-highlight-blue" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -16,7 +16,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <nav aria-label="Main">
         <ul role="list" class="flex flex-wrap gap-1.5 sm:gap-4">
             {links.map(({ href, label, fill }) => {
-                const current = path === href;
+                const current = path === (href.replace(/\/$/, "") || "/");
                 return (
                     <li>
                         <a
