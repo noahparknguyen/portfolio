@@ -10,6 +10,8 @@
     --color-highlight-orange: oklch(87.3% 0.085 53.4);
     --color-highlight-yellow: oklch(93% 0.13 100);
 
+    --color-page: var(--color-highlight-mint);
+
     --color-pen: oklch(29% 0.016 290);
 
     --color-paper: oklch(100% 0 0);

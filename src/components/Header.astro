@@ -1,11 +1,9 @@
 ---
-import { fills } from "../lib/colours";
-
 const links = [
-    { href: "/", label: "Home", fill: fills.mint },
-    { href: "/about/", label: "About", fill: fills.purple },
-    { href: "/resume/", label: "Resume", fill: fills.pink },
-    { href: "/explore/", label: "Explore", fill: fills.blue },
+    { href: "/", label: "Home" },
+    { href: "/about/", label: "About" },
+    { href: "/resume/", label: "Resume" },
+    { href: "/explore/", label: "Explore" },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, "/");
@@ -17,7 +15,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     </a>
     <nav aria-label="Main">
         <ul role="list" class="flex flex-wrap gap-x-2.5 gap-y-3 sm:gap-4">
-            {links.map(({ href, label, fill }) => {
+            {links.map(({ href, label }) => {
                 const current = path === href;
                 return (
                     <li>
@@ -27,7 +25,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
                             class:list={[
                                 "block ink-box px-2 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
                                 current
-                                    ? ["cursor-default select-none", fill]
+                                    ? "cursor-default bg-page select-none"
                                     : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
                             ]}
                         >

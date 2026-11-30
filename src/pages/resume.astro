@@ -65,12 +65,13 @@ const timeline = [
 <BaseLayout
     title="Resume – Noah Park-Nguyen"
     description="Holds the more traditional portfolio content for the site: work, education, and skills in a typical resume format."
+    colour="pink"
 >
-    <PageHeading colour="pink" wide>
+    <PageHeading wide>
         My journey!
     </PageHeading>
     <article class="grid w-full max-w-4xl grid-cols-1 ink-box bg-paper md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
-        <div class="grid place-items-center bg-highlight-pink p-6 md:row-span-2 md:border-r-3 md:border-pen">
+        <div class="grid place-items-center bg-page p-6 md:row-span-2 md:border-r-3 md:border-pen">
             <div class="size-56 overflow-hidden rounded-full ink-box">
                 <Image
                     src={headshot}
@@ -81,13 +82,13 @@ const timeline = [
                 />
             </div>
         </div>
-        <header class="flex flex-col gap-1 bg-highlight-pink px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
+        <header class="flex flex-col gap-1 bg-page px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
             <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
                 Noah <span class="whitespace-nowrap">Park-Nguyen</span>
             </p>
             <p class="pixel-label">Software / Web Developer</p>
         </header>
-        <div class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+        <div class="space-y-6 border-y-3 border-pen bg-page p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
             <section class="space-y-2">
                 <h2 class="pixel-label">Contact</h2>
                 <ul role="list" class="space-y-1">
@@ -149,7 +150,7 @@ const timeline = [
                     {timeline.map(({ what, where, when, note }) => (
                         <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
                             <span
-                                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
+                                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-page"
                                 aria-hidden="true"
                             />
                             <p class="pixel-label">{when}</p>

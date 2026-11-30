@@ -1,24 +1,20 @@
 ---
-import { fills, type Highlighter } from "../lib/colours";
-
 interface Props {
-    colour: Highlighter;
     tilt?: number;
     inline?: boolean;
     class?: string;
 }
 
-const { colour, tilt = 0, inline = false, class: className } = Astro.props;
+const { tilt = 0, inline = false, class: className } = Astro.props;
 ---
 
 <aside
     role="note"
     class:list={[
-        "w-56 ink-box px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
+        "w-56 ink-box bg-page px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
         inline
             ? "min-h-56"
             : "absolute max-xl:sr-only max-xl:inset-0 xl:min-h-56",
-        fills[colour],
         className,
     ]}
     style={`rotate: ${tilt}deg`}

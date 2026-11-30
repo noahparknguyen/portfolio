@@ -1,26 +1,5 @@
----
-import type { Highlighter } from "../lib/colours";
-
-interface Props {
-    colour: Highlighter;
-}
-
-const { colour } = Astro.props;
-
-const colours = {
-    purple: "from-highlight-purple to-highlight-purple/45",
-    pink: "from-highlight-pink to-highlight-pink/45",
-    mint: "from-highlight-mint to-highlight-mint/45",
-    blue: "from-highlight-blue to-highlight-blue/45",
-    orange: "from-highlight-orange to-highlight-orange/45",
-};
----
-
 <mark
-    class:list={[
-        "mr-[-0.25em] ml-[-0.15em] rounded-[0.8em_0.3em] bg-transparent bg-linear-to-r py-[0.1em] pr-[0.25em] pl-[0.15em] text-inherit box-decoration-clone",
-        colours[colour],
-    ]}
+    class="mr-[-0.25em] ml-[-0.15em] rounded-[0.8em_0.3em] bg-transparent bg-linear-to-r from-page to-page/45 py-[0.1em] pr-[0.25em] pl-[0.15em] text-inherit box-decoration-clone"
 >
     <slot />
 </mark>

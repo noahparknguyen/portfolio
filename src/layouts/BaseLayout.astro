@@ -3,14 +3,16 @@ import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import mark from "../assets/mark.svg";
+import type { Highlighter } from "../lib/colours";
 import "../styles/global.css";
 
 interface Props {
     title: string;
     description?: string;
+    colour: Highlighter;
 }
 
-const { title, description } = Astro.props;
+const { title, description, colour } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -48,7 +50,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <title>{title}</title>
     </head>
 
-    <body class="flex min-h-svh flex-col">
+    <body
+        class="flex min-h-svh flex-col"
+        style={`--color-page: var(--color-highlight-${colour})`}
+    >
         <Header />
         <main class="flex flex-col items-center px-4 py-16">
             <slot />
