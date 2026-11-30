@@ -2,10 +2,11 @@
 interface Props {
     label: string;
     square?: boolean;
+    short?: boolean;
     class?: string;
 }
 
-const { label, square = false, class: className } = Astro.props;
+const { label, square = false, short = false, class: className } = Astro.props;
 ---
 
 <section class:list={["flex flex-col gap-3", className]}>
@@ -14,6 +15,8 @@ const { label, square = false, class: className } = Astro.props;
         class:list={[
             "ink-box bg-paper",
             square ? "aspect-square" : "min-h-80 flex-1 xl:min-h-0",
+            short &&
+                "max-[36rem]:grid max-[36rem]:aspect-auto max-[36rem]:min-h-45",
         ]}
     >
         <slot />

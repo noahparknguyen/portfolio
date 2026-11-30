@@ -16,7 +16,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         Noah Park-Nguyen
     </a>
     <nav aria-label="Main">
-        <ul role="list" class="flex flex-wrap gap-1.5 sm:gap-4">
+        <ul role="list" class="flex flex-wrap gap-x-2.5 gap-y-3 sm:gap-4">
             {links.map(({ href, label, fill }) => {
                 const current = path === href;
                 return (
@@ -25,7 +25,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
                             href={current ? undefined : href}
                             aria-current={current ? "page" : undefined}
                             class:list={[
-                                "block ink-box px-2.5 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
+                                "block ink-box px-2 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
                                 current
                                     ? ["cursor-default select-none", fill]
                                     : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",

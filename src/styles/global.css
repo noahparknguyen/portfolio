@@ -111,6 +111,8 @@
     --font-pixel: var(--font-silkscreen);
 }
 
+@custom-variant no-mouse (@media not ((hover: hover) and (pointer: fine)));
+
 @utility focus-ring {
     &:focus-visible {
         outline: 2px solid var(--color-pen);

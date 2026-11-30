@@ -71,6 +71,7 @@ const stats = [
         <Widget
             label="My local time & weather"
             square
+            short
             class="xl:col-start-1 xl:row-start-1"
         >
             <TimeWeather />
@@ -104,7 +105,11 @@ const stats = [
             class="xl:col-start-1 xl:row-start-2"
         >
             <TechStack />
-            <Fragment slot="below">Drag them around with a mouse</Fragment>
+            <Fragment slot="below">
+                <span class="no-mouse:invisible max-[36rem]:no-mouse:hidden">
+                    Drag them around with a mouse
+                </span>
+            </Fragment>
         </Widget>
         <div class="grid xl:col-start-3 xl:row-start-2">
             <LastPlayedGame server:defer>
