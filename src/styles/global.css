@@ -119,7 +119,7 @@
 }
 
 @utility link {
-    @apply underline focus-ring;
+    @apply underline decoration-2 underline-offset-4 focus-ring;
 }
 
 @utility ink-box {

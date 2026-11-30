@@ -137,7 +137,7 @@ const lines: Line[] = [
 const explore = { x: 480, y: 300 };
 
 const lineBadge =
-    "grid size-7 place-items-center rounded-full border-3 border-pen font-sans text-base font-extrabold";
+    "grid size-7 shrink-0 place-items-center rounded-full border-3 font-sans text-base font-extrabold tracking-normal text-pen";
 
 const toward = ([x, y]: Point, [tx, ty]: Point, distance: number) => {
     const length = Math.hypot(tx - x, ty - y);
@@ -322,12 +322,12 @@ const maps = [
     </div>
     <ul
         role="list"
-        class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3"
+        class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3 text-lg tracking-wide"
     >
         {lines.map(({ number, name, badge }) => (
             <li class="flex items-center gap-2">
                 <span
-                    class:list={[lineBadge, badge]}
+                    class:list={[lineBadge, "border-pen", badge]}
                     aria-hidden="true"
                 >
                     {number}
@@ -337,14 +337,14 @@ const maps = [
         ))}
         <li class="flex items-center gap-2">
             <span
-                class="size-6 rounded-full border-3 border-pen bg-paper"
+                class="size-7 rounded-full border-3 border-pen bg-paper"
                 aria-hidden="true"
             />
             Open
         </li>
         <li class="flex items-center gap-2">
             <span
-                class="size-6 rounded-full border-3 border-dashed border-pen bg-paper"
+                class="size-7 rounded-full border-3 border-dashed border-pen bg-paper"
                 aria-hidden="true"
             />
             Under construction
@@ -353,12 +353,9 @@ const maps = [
     <div class="mt-10 grid w-full max-w-4xl gap-6 md:grid-cols-2">
         {lines.map((line) => (
             <section class="ink-box bg-paper">
-                <h2 class="flex items-center gap-3 bg-pen px-5 py-3 pixel-label text-paper">
+                <h2 class="flex items-center gap-3 bg-pen px-6 py-3 pixel-label text-paper">
                     <span
-                        class:list={[
-                            "grid size-8 shrink-0 place-items-center rounded-full border-3 border-paper font-sans text-lg font-extrabold text-pen",
-                            line.badge,
-                        ]}
+                        class:list={[lineBadge, "border-paper", line.badge]}
                         aria-hidden="true"
                     >
                         {line.number}
@@ -368,7 +365,7 @@ const maps = [
                         {line.name}
                     </span>
                 </h2>
-                <ol role="list" class="space-y-4 p-5 text-lg tracking-wide">
+                <ol role="list" class="space-y-4 p-6 text-lg tracking-wide">
                     {stops(line).map((stop, i, all) => (
                         <li
                             class:list={[
@@ -397,6 +394,7 @@ const maps = [
                                             <span
                                                 class:list={[
                                                     lineBadge,
+                                                    "border-pen",
                                                     other.badge,
                                                 ]}
                                             >
