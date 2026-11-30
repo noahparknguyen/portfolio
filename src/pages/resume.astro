@@ -87,7 +87,7 @@ const timeline = [
             </p>
             <p class="pixel-label">Software / Web Developer</p>
         </header>
-        <aside class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+        <div class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
             <section class="space-y-2">
                 <h2 class="pixel-label">Contact</h2>
                 <ul role="list" class="space-y-1">
@@ -109,7 +109,7 @@ const timeline = [
                                 />
                             )}
                             {href ? (
-                                <a href={href} class="link">
+                                <a href={href} class="link wrap-anywhere">
                                     {label}
                                 </a>
                             ) : (
@@ -132,7 +132,7 @@ const timeline = [
                     </ul>
                 </section>
             ))}
-        </aside>
+        </div>
         <div class="space-y-8 p-6 body-text md:col-start-2 md:row-span-2 md:row-start-2">
             <section class="space-y-2">
                 <h2 class="pixel-label">Summary</h2>

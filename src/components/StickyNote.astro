@@ -14,8 +14,10 @@ const { colour, tilt = 0, inline = false, class: className } = Astro.props;
 <aside
     role="note"
     class:list={[
-        "size-56 overflow-hidden ink-box px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
-        !inline && "absolute max-xl:sr-only max-xl:inset-0",
+        "w-56 ink-box px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
+        inline
+            ? "min-h-56"
+            : "absolute max-xl:sr-only max-xl:inset-0 xl:min-h-56",
         fills[colour],
         className,
     ]}
