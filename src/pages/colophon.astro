@@ -12,6 +12,7 @@ interface Credit extends Link {
     what?: string;
     by?: string;
     licence?: Link;
+    note?: string;
 }
 
 const ofl = { name: "SIL OFL 1.1", href: "https://openfontlicense.org" };
@@ -132,6 +133,12 @@ const credits: { heading: string; items: Credit[] }[] = [
             {
                 name: "Spotify",
                 href: "https://developer.spotify.com/documentation/design",
+            },
+            {
+                name: "Steam",
+                href: "https://partner.steamgames.com/doc/marketing/branding",
+                by: "Valve",
+                note: "©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
             },
             { name: "GitHub", href: "https://brand.github.com" },
             { name: "LinkedIn", href: "https://brand.linkedin.com" },
@@ -345,7 +352,7 @@ const credits: { heading: string; items: Credit[] }[] = [
             <section class="space-y-5">
                 <h2 class="pixel-label">{heading}</h2>
                 <ul role="list" class="space-y-3 body-text">
-                    {items.map(({ what, name, href, by, licence }) => (
+                    {items.map(({ what, name, href, by, licence, note }) => (
                         <li>
                             {what && <span class="font-semibold">{what} </span>}
                             <a href={href} class="link">
@@ -361,6 +368,7 @@ const credits: { heading: string; items: Credit[] }[] = [
                                     {")"}
                                 </>
                             )}
+                            {note && <p class="text-sm">{note}</p>}
                         </li>
                     ))}
                 </ul>

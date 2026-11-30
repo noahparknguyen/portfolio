@@ -1,6 +1,7 @@
 ---
 import { STEAM_API_KEY, STEAM_ID } from "astro:env/server";
 import Widget from "./Widget.astro";
+import steam from "../assets/logos/steam.svg";
 
 interface Game {
     appid: number;
@@ -60,13 +61,21 @@ if (game) Astro.response.headers.set("Cache-Control", "public, max-age=60");
             class="block size-full p-4 contain-size focus-ring focus-visible:outline-offset-7"
         >
             <span class="sr-only">{game.name} on Steam</span>
-            {game.poster && (
+            {game.poster ? (
                 <img
                     src={game.poster}
                     alt=""
                     width="600"
                     height="900"
                     class="size-full object-contain"
+                />
+            ) : (
+                <img
+                    src={steam.src}
+                    alt=""
+                    width={steam.width}
+                    height={steam.height}
+                    class="mx-auto h-full w-3/4 object-contain"
                 />
             )}
         </a>
