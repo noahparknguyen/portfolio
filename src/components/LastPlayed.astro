@@ -54,6 +54,7 @@ const getLastPlayed = async () => {
 const track = await getLastPlayed().catch((error) => {
     console.error(error);
 });
+if (track) Astro.response.headers.set("Cache-Control", "public, max-age=60");
 const line = track && `${track.title} by ${track.artists}`;
 ---
 

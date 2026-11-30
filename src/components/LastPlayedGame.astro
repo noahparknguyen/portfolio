@@ -50,6 +50,7 @@ const getLastPlayed = async () => {
 const game = await getLastPlayed().catch((error) => {
     console.error(error);
 });
+if (game) Astro.response.headers.set("Cache-Control", "public, max-age=60");
 ---
 
 <Widget label="Last played game">
