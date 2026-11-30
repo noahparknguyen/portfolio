@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Highlight from "../components/Highlight.astro";
 import Widget from "../components/Widget.astro";
 import TimeWeather from "../components/TimeWeather.astro";
@@ -22,106 +23,95 @@ const stats = [
     title="Noah Park-Nguyen"
     description="Welcome to my corner of the web."
 >
-    <main class="flex flex-col items-center px-4 py-16">
-        <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
-            <Highlight colour="mint">Welcome!</Highlight>
-        </h1>
-        <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
-            <section class="col-span-full space-y-5 border-3 border-pen bg-paper p-5 shadow-ink xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
-                <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-                    <dl class="grid gap-x-6 gap-y-3 min-[36rem]:grid-cols-2 md:grid-cols-[auto_1fr] md:gap-x-8">
-                        {stats.map(([label, value]) => (
-                            <div class="md:contents">
-                                <dt class="self-center font-pixel text-base uppercase">
-                                    {label}
-                                </dt>
-                                <dd class="text-lg font-bold">
-                                    <Highlight colour="mint">{value}</Highlight>
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                    <Image
-                        src={candid}
-                        alt="Me smiling in a dark winter coat, with bare trees behind me"
-                        width={480}
-                        priority
-                        class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-0"
-                    />
-                </div>
-                <div class="space-y-4 border-t border-pen pt-5 text-lg leading-8 tracking-wide">
-                    <p>
-                        I'm Noah, the guy who made this site. I build internal
-                        tools for work and websites for fun. Outside of
-                        programming, you'll most likely find me gaming, playing
-                        volleyball, or out on a late-night walk listening to my
-                        favourite albums.
-                    </p>
-                    <p>
-                        My past portfolios were… how do I put this nicely… bad
-                        and stinky. They were written mostly for recruiters and
-                        packed with buzzwords I thought would land me a job.
-                        After a few tries, I realized something: who cares?
-                        What's the point of a website that's even more boring
-                        than a{" "}
-                        <a href="/resume/" class="underline focus-ring">
-                            resume
-                        </a>
-                        ? So I ditched the jargon and built something that
-                        actually feels like me. Hope you have as much fun poking
-                        around as I had making it.
-                    </p>
-                    <p class="font-hand text-xl">— Noah :)</p>
-                </div>
-            </section>
-            <Widget
-                label="My local time & weather"
-                square
-                class="xl:col-start-1 xl:row-start-1"
-            >
-                <TimeWeather />
-                <Fragment slot="below">
-                    Weather data by
-                    <a
-                        href="https://open-meteo.com/"
-                        class="underline focus-ring"
-                    >
-                        Open-Meteo.com
+    <PageHeading colour="mint">Welcome!</PageHeading>
+    <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
+        <section class="col-span-full space-y-5 ink-box bg-paper p-5 xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+            <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+                <dl class="grid gap-x-6 gap-y-3 min-[36rem]:grid-cols-2 md:grid-cols-[auto_1fr] md:gap-x-8">
+                    {stats.map(([label, value]) => (
+                        <div class="md:contents">
+                            <dt class="self-center pixel-label">{label}</dt>
+                            <dd class="text-lg font-bold">
+                                <Highlight colour="mint">{value}</Highlight>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+                <Image
+                    src={candid}
+                    alt="Me smiling in a dark winter coat, with bare trees behind me"
+                    width={480}
+                    priority
+                    class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-0"
+                />
+            </div>
+            <div class="space-y-4 border-t border-pen pt-5 body-text">
+                <p>
+                    I'm Noah, the guy who made this site. I build internal tools
+                    for work and websites for fun. Outside of programming,
+                    you'll most likely find me gaming, playing volleyball, or
+                    out on a late-night walk listening to my favourite albums.
+                </p>
+                <p>
+                    My past portfolios were… how do I put this nicely… bad and
+                    stinky. They were written mostly for recruiters and packed
+                    with buzzwords I thought would land me a job. After a few
+                    tries, I realized something: who cares? What's the point of
+                    a website that's even more boring than a{" "}
+                    <a href="/resume/" class="link">
+                        resume
                     </a>
-                </Fragment>
-            </Widget>
-            <div class="xl:col-start-3 xl:row-start-1">
-                <LastPlayed server:defer>
-                    <Widget slot="fallback" label="Last played song" square>
-                        <Fragment slot="below">
-                            <span class="flex items-center gap-3">
-                                <img
-                                    src={spotify.src}
-                                    alt="Spotify"
-                                    width={spotify.width}
-                                    height={spotify.height}
-                                    class="w-20 shrink-0"
-                                />
-                                Dropping needle...
-                            </span>
-                        </Fragment>
-                    </Widget>
-                </LastPlayed>
+                    ? So I ditched the jargon and built something that actually
+                    feels like me. Hope you have as much fun poking around as I
+                    had making it.
+                </p>
+                <p class="font-hand text-xl">— Noah :)</p>
             </div>
-            <Widget
-                label="My current tools & stack"
-                class="xl:col-start-1 xl:row-start-2"
-            >
-                <TechStack />
-                <Fragment slot="below">Drag them around with a mouse</Fragment>
-            </Widget>
-            <div class="grid xl:col-start-3 xl:row-start-2">
-                <LastPlayedGame server:defer>
-                    <Widget slot="fallback" label="Last played game">
-                        <Fragment slot="below">Raising Steam...</Fragment>
-                    </Widget>
-                </LastPlayedGame>
-            </div>
+        </section>
+        <Widget
+            label="My local time & weather"
+            square
+            class="xl:col-start-1 xl:row-start-1"
+        >
+            <TimeWeather />
+            <Fragment slot="below">
+                Weather data by
+                <a href="https://open-meteo.com/" class="link">
+                    Open-Meteo.com
+                </a>
+            </Fragment>
+        </Widget>
+        <div class="xl:col-start-3 xl:row-start-1">
+            <LastPlayed server:defer>
+                <Widget slot="fallback" label="Last played song" square>
+                    <Fragment slot="below">
+                        <span class="flex items-center gap-3">
+                            <img
+                                src={spotify.src}
+                                alt="Spotify"
+                                width={spotify.width}
+                                height={spotify.height}
+                                class="w-20 shrink-0"
+                            />
+                            Dropping needle...
+                        </span>
+                    </Fragment>
+                </Widget>
+            </LastPlayed>
         </div>
-    </main>
+        <Widget
+            label="My current tools & stack"
+            class="xl:col-start-1 xl:row-start-2"
+        >
+            <TechStack />
+            <Fragment slot="below">Drag them around with a mouse</Fragment>
+        </Widget>
+        <div class="grid xl:col-start-3 xl:row-start-2">
+            <LastPlayedGame server:defer>
+                <Widget slot="fallback" label="Last played game">
+                    <Fragment slot="below">Raising Steam...</Fragment>
+                </Widget>
+            </LastPlayedGame>
+        </div>
+    </div>
 </BaseLayout>

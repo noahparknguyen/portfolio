@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Highlight from "../components/Highlight.astro";
+import PageHeading from "../components/PageHeading.astro";
 import headshot from "../assets/images/headshot.jpg";
 import MapPin from "../assets/icons/contact/map-pin.svg";
 import Mail from "../assets/icons/contact/mail.svg";
@@ -66,134 +66,117 @@ const timeline = [
     title="Resume – Noah Park-Nguyen"
     description="Holds the more traditional portfolio content for the site. Work, education, and skills in a typical resume format."
 >
-    <main class="flex flex-col items-center px-4 py-16">
-        <h1 class="mb-4 w-full max-w-4xl text-4xl font-bold font-hand">
-            <Highlight colour="pink">My journey!</Highlight>
-        </h1>
-        <article class="grid w-full max-w-4xl grid-cols-1 border-3 border-pen bg-paper shadow-ink md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
-            <div class="grid place-items-center bg-highlight-pink p-6 md:row-span-2 md:border-r-3 md:border-pen">
-                <div class="size-56 overflow-hidden rounded-full border-3 border-pen shadow-ink">
-                    <Image
-                        src={headshot}
-                        alt="Me in a grey sweater, smiling slightly, with bare trees behind me"
-                        width={720}
-                        priority
-                        class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
-                    />
-                </div>
+    <PageHeading colour="pink" wide>
+        My journey!
+    </PageHeading>
+    <article class="grid w-full max-w-4xl grid-cols-1 ink-box bg-paper md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
+        <div class="grid place-items-center bg-highlight-pink p-6 md:row-span-2 md:border-r-3 md:border-pen">
+            <div class="size-56 overflow-hidden rounded-full ink-box">
+                <Image
+                    src={headshot}
+                    alt="Me in a grey sweater, smiling slightly, with bare trees behind me"
+                    width={720}
+                    priority
+                    class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
+                />
             </div>
-            <header class="flex flex-col gap-1 bg-highlight-pink px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
-                <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
-                    Noah <span class="whitespace-nowrap">Park-Nguyen</span>
-                </p>
-                <p class="font-pixel text-base uppercase">
-                    Software / Web Developer
-                </p>
-            </header>
-            <aside class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+        </div>
+        <header class="flex flex-col gap-1 bg-highlight-pink px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
+            <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
+                Noah <span class="whitespace-nowrap">Park-Nguyen</span>
+            </p>
+            <p class="pixel-label">Software / Web Developer</p>
+        </header>
+        <aside class="space-y-6 border-y-3 border-pen bg-highlight-pink p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+            <section class="space-y-2">
+                <h2 class="pixel-label">Contact</h2>
+                <ul role="list" class="space-y-1">
+                    {contact.map(({ icon: Icon, logo, label, href }) => (
+                        <li class="flex items-center gap-2">
+                            {Icon && (
+                                <Icon
+                                    class="size-4 shrink-0"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {logo && (
+                                <Image
+                                    src={logo}
+                                    alt=""
+                                    width={32}
+                                    loading="eager"
+                                    class="w-4 shrink-0"
+                                />
+                            )}
+                            {href ? (
+                                <a href={href} class="link">
+                                    {label}
+                                </a>
+                            ) : (
+                                label
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            {skills.map(({ heading, items }) => (
                 <section class="space-y-2">
-                    <h2 class="font-pixel text-base uppercase">Contact</h2>
-                    <ul role="list" class="space-y-1">
-                        {contact.map(({ icon: Icon, logo, label, href }) => (
-                            <li class="flex items-center gap-2">
-                                {Icon && (
-                                    <Icon
-                                        class="size-4 shrink-0"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {logo && (
-                                    <Image
-                                        src={logo}
-                                        alt=""
-                                        width={32}
-                                        loading="eager"
-                                        class="w-4 shrink-0"
-                                    />
-                                )}
-                                {href ? (
-                                    <a href={href} class="underline focus-ring">
-                                        {label}
-                                    </a>
-                                ) : (
-                                    label
-                                )}
-                            </li>
+                    <h2 class="pixel-label">{heading}</h2>
+                    <ul
+                        role="list"
+                        class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
+                    >
+                        {items.map((item) => (
+                            <li>{item}</li>
                         ))}
                     </ul>
                 </section>
-                {skills.map(({ heading, items }) => (
-                    <section class="space-y-2">
-                        <h2 class="font-pixel text-base uppercase">
-                            {heading}
-                        </h2>
-                        <ul
-                            role="list"
-                            class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
+            ))}
+        </aside>
+        <div class="space-y-8 p-6 body-text md:col-start-2 md:row-span-2 md:row-start-2">
+            <section class="space-y-2">
+                <h2 class="pixel-label">Summary</h2>
+                <p>
+                    I'm a 2026 CS graduate and developer who builds internal
+                    tools at work and websites for fun. With experience in the
+                    federal government, I've worked across various Agile
+                    environments to build and ship products for several teams.
+                </p>
+            </section>
+            <section class="space-y-4">
+                <h2 class="pixel-label">Timeline</h2>
+                <ol role="list" class="space-y-6 pl-6">
+                    {timeline.map(({ what, where, when, note }) => (
+                        <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
+                            <span
+                                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
+                                aria-hidden="true"
+                            />
+                            <p class="pixel-label">{when}</p>
+                            <h3 class="font-bold">
+                                {what}, {where}
+                            </h3>
+                            <p>{note}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+            <section class="space-y-2">
+                <h2 class="pixel-label">Education</h2>
+                <div class="space-y-1">
+                    <p class="pixel-label">Jan 2023 – Apr 2026</p>
+                    <h3 class="font-bold">
+                        <a
+                            href="https://www.algonquincollege.com/sat/program/computer-engineering-technology-computing-science/"
+                            class="link"
                         >
-                            {items.map((item) => (
-                                <li>{item}</li>
-                            ))}
-                        </ul>
-                    </section>
-                ))}
-            </aside>
-            <div class="space-y-8 p-6 text-lg leading-8 tracking-wide md:col-start-2 md:row-span-2 md:row-start-2">
-                <section class="space-y-2">
-                    <h2 class="font-pixel text-base tracking-normal uppercase">
-                        Summary
-                    </h2>
-                    <p>
-                        I'm a 2026 CS graduate and developer who builds internal
-                        tools at work and websites for fun. With experience in
-                        the federal government, I've worked across various Agile
-                        environments to build and ship products for several
-                        teams.
-                    </p>
-                </section>
-                <section class="space-y-4">
-                    <h2 class="font-pixel text-base tracking-normal uppercase">
-                        Timeline
-                    </h2>
-                    <ol role="list" class="space-y-6 pl-6">
-                        {timeline.map(({ what, where, when, note }) => (
-                            <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
-                                <span
-                                    class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-highlight-pink"
-                                    aria-hidden="true"
-                                />
-                                <p class="font-pixel text-base tracking-normal uppercase">
-                                    {when}
-                                </p>
-                                <h3 class="font-bold">
-                                    {what}, {where}
-                                </h3>
-                                <p>{note}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </section>
-                <section class="space-y-2">
-                    <h2 class="font-pixel text-base tracking-normal uppercase">
-                        Education
-                    </h2>
-                    <div class="space-y-1">
-                        <p class="font-pixel text-base tracking-normal uppercase">
-                            Jan 2023 – Apr 2026
-                        </p>
-                        <h3 class="font-bold">
-                            <a
-                                href="https://www.algonquincollege.com/sat/program/computer-engineering-technology-computing-science/"
-                                class="underline focus-ring"
-                            >
-                                Computing science program
-                            </a>
-                            , Algonquin College
-                        </h3>
-                        <p>Graduated with Honours and a 3.8 GPA.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
-    </main>
+                            Computing science program
+                        </a>
+                        , Algonquin College
+                    </h3>
+                    <p>Graduated with Honours and a 3.8 GPA.</p>
+                </div>
+            </section>
+        </div>
+    </article>
 </BaseLayout>

@@ -16,6 +16,7 @@
     --color-grid: oklch(87.3% 0.066 230.6);
 
     --shadow-ink: 6px 6px 0 var(--color-pen);
+    --shadow-ink-sm: 3px 3px 0 var(--color-pen);
 
     --animate-kirby-drift: kirby-drift 1s linear infinite;
     --animate-rave: rave 1.2s steps(1) infinite;
@@ -115,6 +116,22 @@
         outline: 2px solid var(--color-pen);
         outline-offset: 4px;
     }
+}
+
+@utility link {
+    @apply underline focus-ring;
+}
+
+@utility ink-box {
+    @apply border-3 border-pen shadow-ink;
+}
+
+@utility body-text {
+    @apply text-lg leading-8 tracking-wide;
+}
+
+@utility pixel-label {
+    @apply font-pixel text-base tracking-normal uppercase;
 }
 
 @layer base {

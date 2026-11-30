@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Highlight from "../components/Highlight.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Mark from "../assets/mark.svg";
 
 interface Link {
@@ -289,63 +289,51 @@ const credits: { heading: string; items: Credit[] }[] = [
         ],
     },
 ];
-
-const link = "underline focus-ring";
 ---
 
 <BaseLayout
     title="Colophon – Noah Park-Nguyen"
     description="Credit to everyone and everything that helped make the site, including inspirations, assets, and ideas."
 >
-    <main class="flex flex-col items-center px-4 py-16">
-        <h1 class="mb-4 w-full max-w-2xl text-4xl font-bold font-hand">
-            <Highlight colour="orange">Roll credits!</Highlight>
-        </h1>
-        <article class="w-full max-w-2xl space-y-14 border-3 border-pen bg-paper px-6 py-12 text-center shadow-ink sm:px-12">
-            <p class="text-lg leading-8 tracking-wide">
-                Thank you for checking out my website. It was built with Astro,
-                styled with Tailwind CSS, and set in Shantell Sans, Nunito, and
-                Silkscreen. Everything here was made from scratch, with no
-                templates, themes, or component libraries. Beyond Astro and its
-                build tools, the only dependency is Matter.js, which powers the
-                ball pit on the home page. The site is hosted on Cloudflare
-                Workers.
-            </p>
-            <Mark class="mx-auto size-28" aria-hidden="true" />
-            <p class="text-lg leading-8 tracking-wide">
-                Made by Noah Park-Nguyen in British Columbia, Canada, in the
-                month of November MMXXVI.
-            </p>
-            {credits.map(({ heading, items }) => (
-                <section class="space-y-5">
-                    <h2 class="font-pixel text-base uppercase">{heading}</h2>
-                    <ul
-                        role="list"
-                        class="space-y-3 text-lg leading-8 tracking-wide"
-                    >
-                        {items.map(({ what, name, href, by, licence }) => (
-                            <li>
-                                {what && (
-                                    <span class="font-semibold">{what} </span>
-                                )}
-                                <a href={href} class={link}>
-                                    {name}
-                                </a>
-                                {by && ` by ${by}`}
-                                {licence && (
-                                    <>
-                                        {" ("}
-                                        <a href={licence.href} class={link}>
-                                            {licence.name}
-                                        </a>
-                                        {")"}
-                                    </>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ))}
-        </article>
-    </main>
+    <PageHeading colour="orange">Roll credits!</PageHeading>
+    <article class="w-full max-w-2xl space-y-14 ink-box bg-paper px-6 py-12 text-center sm:px-12">
+        <p class="body-text">
+            Thank you for checking out my website. It was built with Astro,
+            styled with Tailwind CSS, and set in Shantell Sans, Nunito, and
+            Silkscreen. Everything here was made from scratch, with no
+            templates, themes, or component libraries. Beyond Astro and its
+            build tools, the only dependency is Matter.js, which powers the ball
+            pit on the home page. The site is hosted on Cloudflare Workers.
+        </p>
+        <Mark class="mx-auto size-28" aria-hidden="true" />
+        <p class="body-text">
+            Made by Noah Park-Nguyen in British Columbia, Canada, in the month
+            of November MMXXVI.
+        </p>
+        {credits.map(({ heading, items }) => (
+            <section class="space-y-5">
+                <h2 class="pixel-label">{heading}</h2>
+                <ul role="list" class="space-y-3 body-text">
+                    {items.map(({ what, name, href, by, licence }) => (
+                        <li>
+                            {what && <span class="font-semibold">{what} </span>}
+                            <a href={href} class="link">
+                                {name}
+                            </a>
+                            {by && ` by ${by}`}
+                            {licence && (
+                                <>
+                                    {" ("}
+                                    <a href={licence.href} class="link">
+                                        {licence.name}
+                                    </a>
+                                    {")"}
+                                </>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+    </article>
 </BaseLayout>

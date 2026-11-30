@@ -1,0 +1,24 @@
+---
+import type { Highlighter } from "../lib/colours";
+import Highlight from "./Highlight.astro";
+
+interface Props {
+    colour: Highlighter;
+    wide?: boolean;
+    class?: string;
+}
+
+const { colour, wide = false, class: className } = Astro.props;
+---
+
+<h1
+    class:list={[
+        "mb-4 w-full font-hand text-4xl font-bold",
+        wide ? "max-w-4xl" : "max-w-2xl",
+        className,
+    ]}
+>
+    <Highlight colour={colour}>
+        <slot />
+    </Highlight>
+</h1>

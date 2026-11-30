@@ -1,12 +1,14 @@
 ---
+import { fills } from "../lib/colours";
+
 const links = [
-    { href: "/", label: "Home", fill: "bg-highlight-mint" },
-    { href: "/about/", label: "About", fill: "bg-highlight-purple" },
-    { href: "/resume/", label: "Resume", fill: "bg-highlight-pink" },
-    { href: "/explore/", label: "Explore", fill: "bg-highlight-blue" },
+    { href: "/", label: "Home", fill: fills.mint },
+    { href: "/about/", label: "About", fill: fills.purple },
+    { href: "/resume/", label: "Resume", fill: fills.pink },
+    { href: "/explore/", label: "Explore", fill: fills.blue },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b-3 border-pen bg-paper px-4 pt-3 pb-4.5 sm:px-10">
@@ -16,17 +18,17 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <nav aria-label="Main">
         <ul role="list" class="flex flex-wrap gap-1.5 sm:gap-4">
             {links.map(({ href, label, fill }) => {
-                const current = path === (href.replace(/\/$/, "") || "/");
+                const current = path === href;
                 return (
                     <li>
                         <a
                             href={current ? undefined : href}
                             aria-current={current ? "page" : undefined}
                             class:list={[
-                                "block border-3 border-pen px-2.5 py-1 font-hand text-base font-semibold shadow-ink sm:px-4 sm:text-lg",
+                                "block ink-box px-2.5 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
                                 current
                                     ? ["cursor-default select-none", fill]
-                                    : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[3px_3px_0_var(--color-pen)] focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
+                                    : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
                             ]}
                         >
                             {label}
