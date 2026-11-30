@@ -126,9 +126,9 @@ const techs: { name: string; logo: ImageMetadata }[] = [
         items.forEach((item, i) => {
             item.classList.add("absolute", "top-0", "left-0");
             item.style.width = item.style.height = `${radii[i] * 2}px`;
-            item.querySelector("img")!.style.width = item.querySelector(
-                "img",
-            )!.style.height = `${Math.round(radii[i] * 1.1)}px`;
+            const logo = item.querySelector("img")!;
+            logo.style.width =
+                logo.style.height = `${Math.round(radii[i] * 1.1)}px`;
         });
 
         const draw = () => {
@@ -141,8 +141,11 @@ const techs: { name: string; logo: ImageMetadata }[] = [
 
         draw();
 
-        if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            const mouse = Mouse.create(pit);
+        const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches
+            ? Mouse.create(pit)
+            : undefined;
+
+        if (mouse) {
             const handlers = mouse as unknown as MouseHandlers;
             pit.removeEventListener("wheel", handlers.mousewheel);
             pit.removeEventListener("touchmove", handlers.mousemove);
@@ -151,6 +154,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
             pit.addEventListener("mouseleave", () => {
                 mouse.button = -1;
             });
+            pit.addEventListener("mousedown", () => start());
 
             Composite.add(
                 engine.world,
@@ -182,7 +186,9 @@ const techs: { name: string; logo: ImageMetadata }[] = [
                 }
             });
             draw();
-            frame = requestAnimationFrame(tick);
+            if (mouse?.button !== 0 && balls.every((ball) => ball.isSleeping))
+                stop();
+            else frame = requestAnimationFrame(tick);
         };
 
         const start = () => {
@@ -199,8 +205,8 @@ const techs: { name: string; logo: ImageMetadata }[] = [
         let inView = false;
 
         new IntersectionObserver(
-            ([entry]) => {
-                inView = entry.isIntersecting;
+            (entries) => {
+                inView = entries.at(-1)!.isIntersecting;
                 if (inView) start();
                 else stop();
             },
@@ -226,6 +232,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
                     y: Math.min(ball.position.y, height - radii[i]),
                 });
             });
+            if (inView) start();
         }).observe(pit);
     }
 </script>
