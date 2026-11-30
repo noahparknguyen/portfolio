@@ -12,6 +12,8 @@ interface Game {
 const getLastPlayed = async () => {
     if (!STEAM_API_KEY || !STEAM_ID) return;
 
+    const signal = AbortSignal.timeout(5_000);
+
     const owned = await fetch(
         `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?${new URLSearchParams(
             {
@@ -20,9 +22,9 @@ const getLastPlayed = async () => {
                 include_played_free_games: "true",
             },
         )}`,
-        { headers: { "x-webapi-key": STEAM_API_KEY } },
+        { headers: { "x-webapi-key": STEAM_API_KEY }, signal },
     );
-    if (!owned.ok) return;
+    if (!owned.ok) throw new Error(`Steam: ${owned.status}`);
     const { response } = (await owned.json()) as {
         response: { games?: Game[] };
     };
@@ -34,7 +36,7 @@ const getLastPlayed = async () => {
     if (!game) return;
 
     const poster = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appid}/library_600x900.jpg`;
-    const hasPoster = (await fetch(poster, { method: "HEAD" })).ok;
+    const hasPoster = (await fetch(poster, { method: "HEAD", signal })).ok;
     const hours = Math.round(game.playtime_forever / 60);
 
     return {
@@ -45,7 +47,9 @@ const getLastPlayed = async () => {
     };
 };
 
-const game = await getLastPlayed().catch(() => undefined);
+const game = await getLastPlayed().catch((error) => {
+    console.error(error);
+});
 ---
 
 <Widget label="Last played game">

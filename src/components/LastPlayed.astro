@@ -7,15 +7,18 @@ import {
 import Widget from "./Widget.astro";
 import spotify from "../assets/logos/spotify.svg";
 
-interface Image {
-    url: string;
-    width: number;
-    height: number;
+interface Track {
+    name: string;
+    artists: { name: string }[];
+    external_urls: { spotify: string };
+    album: { images: { url: string; width: number; height: number }[] };
 }
 
 const getLastPlayed = async () => {
     if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN)
         return;
+
+    const signal = AbortSignal.timeout(5_000);
 
     const auth = await fetch("https://accounts.spotify.com/api/token", {
         method: "POST",
@@ -26,30 +29,31 @@ const getLastPlayed = async () => {
             grant_type: "refresh_token",
             refresh_token: SPOTIFY_REFRESH_TOKEN,
         }),
+        signal,
     });
-    if (!auth.ok) return;
-    const { access_token } = await auth.json();
+    if (!auth.ok) throw new Error(`Spotify token: ${auth.status}`);
+    const { access_token } = (await auth.json()) as { access_token: string };
 
     const played = await fetch(
         "https://api.spotify.com/v1/me/player/recently-played?limit=1",
-        { headers: { Authorization: `Bearer ${access_token}` } },
+        { headers: { Authorization: `Bearer ${access_token}` }, signal },
     );
-    if (!played.ok) return;
-    const { items } = await played.json();
+    if (!played.ok) throw new Error(`Spotify: ${played.status}`);
+    const { items } = (await played.json()) as { items: { track: Track }[] };
     const track = items[0]?.track;
     if (!track) return;
 
     return {
-        title: track.name as string,
-        artists: track.artists
-            .map((artist: { name: string }) => artist.name)
-            .join(", ") as string,
-        url: track.external_urls.spotify as string,
-        art: track.album.images as Image[],
+        title: track.name,
+        artists: track.artists.map(({ name }) => name).join(", "),
+        url: track.external_urls.spotify,
+        art: track.album.images,
     };
 };
 
-const track = await getLastPlayed().catch(() => undefined);
+const track = await getLastPlayed().catch((error) => {
+    console.error(error);
+});
 const line = track && `${track.title} by ${track.artists}`;
 ---
 
