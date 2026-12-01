@@ -121,13 +121,13 @@ const anchor = `--pen-${`${words} ${note}`
     .arrow.right::before {
         border-right: 1.5px solid currentColor;
         border-radius: 0 0 2rem 50% / 0 0 100% 100%;
-        clip-path: inset(0 0.5rem 0 0);
+        clip-path: inset(0 0.5rem -2px 0);
     }
 
     .arrow.left::before {
         border-left: 1.5px solid currentColor;
         border-radius: 0 0 50% 2rem / 0 0 100% 100%;
-        clip-path: inset(0 0 0 0.5rem);
+        clip-path: inset(0 0 -2px 0.5rem);
     }
 
     .arrow::after {
