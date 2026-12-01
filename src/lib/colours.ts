@@ -1,8 +1,7 @@
-export type Highlighter = "purple" | "pink" | "mint" | "blue" | "orange";
+export type Highlighter =
+    "purple" | "pink" | "mint" | "blue" | "orange" | "yellow";
 
-export type Pastel = Highlighter | "yellow";
-
-export const fills: Record<Pastel, string> = {
+export const fills: Record<Highlighter, string> = {
     purple: "bg-highlight-purple",
     pink: "bg-highlight-pink",
     mint: "bg-highlight-mint",

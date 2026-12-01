@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import StyleCard from "../components/StyleCard.astro";
+import Highlight from "../components/Highlight.astro";
+import StickyNote from "../components/StickyNote.astro";
+import Polaroid from "../components/Polaroid.astro";
+import PenNote from "../components/PenNote.astro";
+import Scribble from "../components/Scribble.astro";
+import cassie from "../assets/images/cassie-sweater.jpg";
+import { fills } from "../lib/colours";
+
+const swatches = [
+    { name: "Mint", fill: fills.mint, label: "Home" },
+    { name: "Purple", fill: fills.purple, label: "About" },
+    { name: "Pink", fill: fills.pink, label: "Resume" },
+    { name: "Blue", fill: fills.blue, label: "Explore" },
+    { name: "Orange", fill: fills.orange, label: "Uses" },
+    { name: "Yellow", fill: fills.yellow, label: "Style" },
+];
+---
+
+<BaseLayout
+    title="Style – Noah Park-Nguyen"
+    description="Shows off the paper, ink, colours, fonts, and notes that make up the site."
+    colour="yellow"
+>
+    <PageHeading wide>Stylish move!</PageHeading>
+    <p class="w-full max-w-4xl body-text">
+        The main design choices and components, explained. Inspired by the{" "}
+        <a href="https://indieweb.org/style-guide" class="link">
+            IndieWeb's style guides
+        </a>
+        . A lot of these designs were directly influenced by various people, so
+        please check out the{" "}
+        <a href="/colophon/" class="link">
+            colophon
+        </a>{" "}
+        for the full set of credits.
+    </p>
+    <div class="mt-8 grid w-full max-w-4xl items-start gap-6 md:grid-cols-2 md:gap-8">
+        <div class="space-y-6 md:space-y-8">
+            <StyleCard title="Graph paper" class="h-40 [--graph-scale:2]">
+                The graph paper background was made so that every line of text
+                would look like handwritten notes. I went with dots over lines
+                so there was more white space, which made the text easier to
+                read.
+            </StyleCard>
+            <StyleCard title="Ink" class="gap-8 py-12">
+                <Fragment slot="sample">
+                    <div class="size-28 ink-box bg-page" />
+                    <div class="size-16 border-3 border-pen bg-page shadow-ink-sm" />
+                </Fragment>
+                Thick outlines and big shadows, like a cartoon. Heavily inspired
+                by the neobrutalist style.
+            </StyleCard>
+            <StyleCard title="Page colours">
+                <ul
+                    role="list"
+                    slot="sample"
+                    class="grid w-full grid-cols-3 gap-4"
+                >
+                    {swatches.map(({ name, fill, label }) => (
+                        <li class="flex flex-col items-center gap-2 text-center font-hand text-sm">
+                            <span
+                                class:list={[
+                                    "size-16 border-3 border-pen shadow-ink-sm",
+                                    fill,
+                                ]}
+                            />
+                            <span class="sr-only">{name}:</span> {label}
+                        </li>
+                    ))}
+                </ul>
+                A palette of pastel colours. I just think they look neat.
+            </StyleCard>
+            <StyleCard title="Fonts" class="flex-col gap-2 py-8">
+                <Fragment slot="sample">
+                    <p class="font-hand text-4xl font-bold">Shantell Sans</p>
+                    <p class="text-3xl">Nunito</p>
+                    <p class="font-pixel text-2xl uppercase">Silkscreen</p>
+                </Fragment>
+                A handwritten look for my headings, a more readable font for my
+                writing, and a retro-looking one for labels.
+            </StyleCard>
+        </div>
+        <div class="space-y-6 md:space-y-8">
+            <StyleCard title="Highlights" class="py-10">
+                <p slot="sample" class="font-hand text-4xl font-bold">
+                    <Highlight>Important!</Highlight>
+                </p>
+                A marker that starts strong and fades as it goes. It helps make
+                certain text more colourful and fun.
+            </StyleCard>
+            <StyleCard title="Sticky notes" class="py-8">
+                <StickyNote slot="sample" inline tilt={-3}>
+                    I've been here the whole time!
+                </StickyNote>
+                A way to add context without disrupting the flow.
+            </StyleCard>
+            <StyleCard title="Polaroids" class="py-10">
+                <Polaroid
+                    slot="sample"
+                    inline
+                    src={cassie}
+                    alt="Our family cat, Cassie, looking quite angry in his sweater."
+                    position="top"
+                    tilt={2}
+                >
+                    Merry Christmas :)
+                </Polaroid>
+                A more interesting way to display some of the photos on my site.
+            </StyleCard>
+            <StyleCard
+                title="Pen notes & scribbles"
+                class="flex-col items-stretch gap-6"
+            >
+                <Fragment slot="sample">
+                    <div class="relative w-fit body-text max-xl:self-center">
+                        <PenNote note="not really">A serious phrase</PenNote>
+                    </div>
+                    <Scribble>Insert joke here.</Scribble>
+                </Fragment>
+                These are for little comments here and there to keep things
+                light-hearted.
+            </StyleCard>
+        </div>
+    </div>
+</BaseLayout>

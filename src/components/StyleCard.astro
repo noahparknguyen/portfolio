@@ -1,0 +1,25 @@
+---
+interface Props {
+    title: string;
+    class?: string;
+}
+
+const { title, class: className } = Astro.props;
+---
+
+<section class="flex flex-col ink-box bg-paper">
+    <div class="space-y-1 p-6">
+        <h2 class="pixel-label">{title}</h2>
+        <p class="body-text">
+            <slot />
+        </p>
+    </div>
+    <div
+        class:list={[
+            "order-first flex items-center justify-center overflow-hidden border-b-3 border-pen graph-paper p-6",
+            className,
+        ]}
+    >
+        <slot name="sample" />
+    </div>
+</section>

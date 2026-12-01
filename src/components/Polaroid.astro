@@ -7,6 +7,7 @@ interface Props {
     alt: string;
     position?: string;
     tilt?: number;
+    inline?: boolean;
     class?: string;
 }
 
@@ -15,13 +16,15 @@ const {
     alt,
     position = "center",
     tilt = 0,
+    inline = false,
     class: className,
 } = Astro.props;
 ---
 
 <figure
     class:list={[
-        "absolute w-56 ink-box bg-paper p-4 pb-12 max-xl:sr-only max-xl:inset-0",
+        "w-56 ink-box bg-paper p-4 pb-12",
+        inline ? "relative" : "absolute max-xl:sr-only max-xl:inset-0",
         className,
     ]}
     style={`rotate: ${tilt}deg`}

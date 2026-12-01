@@ -1,11 +1,11 @@
 ---
 import type { ImageMetadata } from "astro";
-import { fills, type Pastel } from "../lib/colours";
+import { fills, type Highlighter } from "../lib/colours";
 
 interface Props {
     href?: string;
     logo?: ImageMetadata;
-    colour?: Pastel | "paper";
+    colour?: Highlighter | "paper";
     font?: "bold" | "pixel";
     label?: string;
     swap?: boolean;
