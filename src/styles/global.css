@@ -138,9 +138,19 @@
     @apply font-pixel text-base tracking-normal uppercase;
 }
 
+@utility graph-paper {
+    --dot: calc(var(--graph-scale, 1) * 1px);
+    background-image: radial-gradient(
+        circle,
+        var(--color-grid) var(--dot),
+        transparent var(--dot)
+    );
+    background-size: calc(var(--graph-scale, 1) * 15px)
+        calc(var(--graph-scale, 1) * 15px);
+}
+
 @layer base {
     html {
-        @apply min-h-svh bg-paper bg-[radial-gradient(circle,var(--color-grid)_1px,transparent_1px)]
-                 bg-size-[15px_15px] text-pen;
+        @apply min-h-svh bg-paper graph-paper text-pen;
     }
 }
