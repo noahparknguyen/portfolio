@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from "astro";
+import SideLogo from "./SideLogo.astro";
+
+export interface Item {
+    name: string;
+    href?: string;
+    why: string;
+    logo?: { src: ImageMetadata; side: "left" | "right"; class: string };
+}
+
+interface Props {
+    items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="space-y-3">
+    {items.map(({ name, href, why, logo }) => (
+        <div class="relative sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-6">
+            <dt class="font-bold">
+                {href ? (
+                    <a href={href} class="link">
+                        {name}
+                    </a>
+                ) : (
+                    name
+                )}
+            </dt>
+            <dd>
+                {why}
+                {logo && (
+                    <SideLogo
+                        src={logo.src}
+                        class={`${logo.side === "left" ? "right-full" : "left-full"} ${logo.class}`}
+                    />
+                )}
+            </dd>
+        </div>
+    ))}
+</dl>

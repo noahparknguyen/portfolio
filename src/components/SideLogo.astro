@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    src: ImageMetadata;
+    class?: string;
+}
+
+const { src, class: className } = Astro.props;
+---
+
+<Image
+    src={src}
+    alt=""
+    width={224}
+    class:list={[
+        "absolute size-28 object-contain opacity-60 max-xl:hidden",
+        className,
+    ]}
+/>

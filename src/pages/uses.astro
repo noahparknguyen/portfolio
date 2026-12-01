@@ -1,0 +1,294 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Highlight from "../components/Highlight.astro";
+import Scribble from "../components/Scribble.astro";
+import UsesList, { type Item } from "../components/UsesList.astro";
+import zed from "../assets/logos/zed.svg";
+import obsidian from "../assets/logos/obsidian.svg";
+import firefox from "../assets/logos/firefox.svg";
+import bruno from "../assets/logos/bruno.png";
+import thorium from "../assets/logos/thorium.png";
+import openTabletDriver from "../assets/logos/opentabletdriver.png";
+import scoop from "../assets/logos/scoop.svg";
+import ubuntu from "../assets/logos/ubuntu.svg";
+import git from "../assets/logos/git.svg";
+import java from "../assets/logos/java.svg";
+import javascript from "../assets/logos/javascript.svg";
+import astro from "../assets/logos/astro.svg";
+import tailwind from "../assets/logos/tailwind.svg";
+import rust from "../assets/logos/rust.svg";
+
+const software: { heading: string; items: Item[] }[] = [
+    {
+        heading: "Apps",
+        items: [
+            {
+                name: "Zed",
+                href: "https://zed.dev",
+                why: "My code editor of choice. Very fast, very simple, and very clean.",
+                logo: { src: zed, side: "right", class: "-top-10 mx-36" },
+            },
+            {
+                name: "IntelliJ IDEA",
+                href: "https://www.jetbrains.com/idea/",
+                why: "Honestly, the best way to code in Java.",
+            },
+            {
+                name: "Obsidian",
+                href: "https://obsidian.md",
+                why: "My main note-taking app. All the plugins make it super customizable.",
+                logo: { src: obsidian, side: "left", class: "-top-12 mx-20" },
+            },
+            {
+                name: "Firefox",
+                href: "https://www.mozilla.org/firefox/",
+                why: "My go-to browser.",
+                logo: { src: firefox, side: "right", class: "top-4 mx-18" },
+            },
+            {
+                name: "ONLYOFFICE",
+                href: "https://www.onlyoffice.com",
+                why: "I needed an alternative to Microsoft 365 that wasn't a million dollars a year.",
+            },
+            {
+                name: "Bruno",
+                href: "https://www.usebruno.com",
+                why: "For testing APIs. I love how everything is stored locally in plain text.",
+                logo: { src: bruno, side: "left", class: "-top-2 mx-40" },
+            },
+            {
+                name: "Thorium Reader",
+                href: "https://thorium.edrlab.org/en/",
+                why: "For e-books, on the rare occasion I actually read something.",
+                logo: { src: thorium, side: "right", class: "top-2 mx-44" },
+            },
+            {
+                name: "OpenTabletDriver",
+                href: "https://opentabletdriver.net",
+                why: "I'm not a huge fan of the official drivers for drawing tablets. This one is easy to set up and use.",
+                logo: {
+                    src: openTabletDriver,
+                    side: "left",
+                    class: "top-2 mx-16",
+                },
+            },
+            {
+                name: "7-Zip",
+                href: "https://www.7-zip.org",
+                why: "Sorry, WinRAR. It's nothing personal.",
+            },
+            {
+                name: "Steam",
+                href: "https://store.steampowered.com",
+                why: "Obviously.",
+            },
+        ],
+    },
+    {
+        heading: "System",
+        items: [
+            {
+                name: "Scoop",
+                href: "https://scoop.sh",
+                why: "How I install, update, and remove most of my apps. It's easy to manage and keeps everything nice and clean.",
+                logo: { src: scoop, side: "right", class: "-top-14 mx-24" },
+            },
+            {
+                name: "WinGet",
+                href: "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
+                why: "For everything that needs a proper installer.",
+            },
+            {
+                name: "JetBrains Toolbox",
+                href: "https://www.jetbrains.com/toolbox-app/",
+                why: "Installs all my JetBrains stuff without the mess.",
+            },
+            {
+                name: "Ubuntu",
+                href: "https://ubuntu.com",
+                why: "A gateway Linux OS for a Windows head like me.",
+                logo: { src: ubuntu, side: "left", class: "-top-32 mx-40" },
+            },
+            {
+                name: "apt",
+                href: "https://wiki.debian.org/Apt",
+                why: "Same reason as Scoop, just for Ubuntu.",
+            },
+            {
+                name: "Git",
+                href: "https://git-scm.com",
+                why: "Self-explanatory.",
+                logo: { src: git, side: "right", class: "-top-24 mx-40" },
+            },
+            {
+                name: "Zsh",
+                href: "https://www.zsh.org",
+                why: "Chosen for its auto-completion and customizability.",
+            },
+            {
+                name: "Starship",
+                href: "https://starship.rs",
+                why: "For its speed.",
+            },
+            {
+                name: "fzf",
+                href: "https://github.com/junegunn/fzf",
+                why: "Ctrl+R to search my command history.",
+            },
+            {
+                name: "jq",
+                href: "https://jqlang.org",
+                why: "For reading JSON from APIs.",
+            },
+        ],
+    },
+    {
+        heading: "Languages & tools",
+        items: [
+            {
+                name: "Java",
+                href: "https://openjdk.org",
+                why: "My main programming language, and the first one I ever learned. You never forget your first.",
+                logo: { src: java, side: "left", class: "-top-4 mx-24" },
+            },
+            {
+                name: "Maven",
+                href: "https://maven.apache.org",
+                why: "My build tool. I like to keep things simple.",
+            },
+            {
+                name: "Spring Boot",
+                href: "https://spring.io/projects/spring-boot",
+                why: "My backend framework of choice.",
+            },
+            {
+                name: "JavaScript",
+                href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+                why: "Handles all my web development.",
+                logo: { src: javascript, side: "right", class: "-top-6 mx-36" },
+            },
+            {
+                name: "Node.js",
+                href: "https://nodejs.org",
+                why: "Runs my JavaScript outside the browser.",
+            },
+            {
+                name: "fnm",
+                href: "https://github.com/Schniz/fnm",
+                why: "Keeps Node.js up to date.",
+            },
+            {
+                name: "pnpm",
+                href: "https://pnpm.io",
+                why: "Keeps things clean.",
+            },
+            {
+                name: "Astro",
+                href: "https://astro.build",
+                why: "What this site is built with.",
+                logo: { src: astro, side: "left", class: "-top-8 mx-40" },
+            },
+            {
+                name: "Tailwind CSS",
+                href: "https://tailwindcss.com",
+                why: "What this site is styled with.",
+                logo: { src: tailwind, side: "right", class: "top-0 mx-20" },
+            },
+            {
+                name: "PostgreSQL",
+                href: "https://www.postgresql.org",
+                why: "My preferred database. Pairs nicely with Spring Boot.",
+            },
+            {
+                name: "C/C++",
+                href: "https://isocpp.org",
+                why: "Fun to learn whenever I have some free time.",
+            },
+            {
+                name: "GCC, clangd, CMake, and GDB",
+                why: "Standard procedure.",
+            },
+            {
+                name: "Python",
+                href: "https://www.python.org",
+                why: "I feel like it's become an essential language to know.",
+            },
+            {
+                name: "Rust",
+                href: "https://www.rust-lang.org",
+                why: "Installed for competitive programming, but I mainly want to use it with JavaScript.",
+                logo: { src: rust, side: "left", class: "-top-2 mx-32" },
+            },
+        ],
+    },
+];
+
+const hardware: Item[] = [
+    { name: "Lenovo ThinkPad", why: "The laptop in question." },
+    { name: "Varmilo VA108M", why: "My full-size keyboard." },
+    { name: "Logitech G PRO Wireless", why: "My gaming mouse." },
+    { name: "Wacom Intuos Pen & Touch", why: "My drawing tablet." },
+];
+---
+
+<BaseLayout
+    title="Uses – Noah Park-Nguyen"
+    description="Shows off the software and hardware I use, and why I picked them."
+    colour="orange"
+>
+    <PageHeading>Tools of the trade!</PageHeading>
+    <p class="w-full max-w-2xl body-text">
+        What I use, and why I use it. Inspired by{" "}
+        <a href="https://wesbos.com/uses" class="link">
+            Wes Bos's uses page
+        </a>
+        .
+    </p>
+    <div class="mt-8 w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
+        <section class="space-y-4">
+            <h2 class="pixel-label">House rules</h2>
+            <p>
+                <Highlight>Free is king.</Highlight> I'm not against folks
+                trying to make some money. I just don't like managing
+                subscriptions, especially when I take a break from one and it
+                feels like I'm wasting money.
+            </p>
+            <p>
+                <Highlight>Open source when possible.</Highlight> It's nice
+                being able to see exactly what you're downloading. It's also a
+                great feeling when you get to use something and actually own it.
+            </p>
+            <p>
+                <Highlight>Don't leave any mess.</Highlight> I like to play
+                around with new software a lot, and all that installing and
+                uninstalling tends to pile up. Deleting something should remove
+                everything, without a trace.
+            </p>
+            <Scribble>This is how I pick out friends as well.</Scribble>
+        </section>
+        {software.map(({ heading, items }) => (
+            <section class="space-y-4">
+                <h2 class="pixel-label">{heading}</h2>
+                <UsesList items={items} />
+            </section>
+        ))}
+        <section class="space-y-4">
+            <h2 class="pixel-label">Desk</h2>
+            <p>
+                I used to be a big accessory person: three monitors, a huge
+                mechanical keyboard, and all these other gadgets I thought made
+                me more efficient.
+            </p>
+            <p>
+                Now I barely have anything at my desk. I do everything on my
+                laptop, which means I can work the exact same way at home, at a
+                cafe, or while visiting family.
+            </p>
+            <Scribble>
+                That leaves room for more important things, like my Wii U.
+            </Scribble>
+            <UsesList items={hardware} />
+        </section>
+    </div>
+</BaseLayout>
