@@ -265,10 +265,9 @@ const maps = [
                                             open && line.hover,
                                         ]}
                                         stroke-width={3 * scale}
+                                        pathLength={open ? undefined : 72}
                                         stroke-dasharray={
-                                            open
-                                                ? undefined
-                                                : `${5 * scale} ${4 * scale}`
+                                            open ? undefined : "5 4"
                                         }
                                     />
                                     <text
