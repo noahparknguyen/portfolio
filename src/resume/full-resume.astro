@@ -1,0 +1,252 @@
+---
+import { Font } from "astro:assets";
+
+const contact = [
+    {
+        label: "noahparknguyen@gmail.com",
+        href: "mailto:noahparknguyen@gmail.com",
+    },
+    { label: "noahpn.dev", href: "https://noahpn.dev" },
+    {
+        label: "github.com/noahparknguyen",
+        href: "https://github.com/noahparknguyen",
+    },
+    {
+        label: "linkedin.com/in/noahparknguyen",
+        href: "https://www.linkedin.com/in/noahparknguyen",
+    },
+];
+
+const jobs = [
+    {
+        title: "Junior Developer (FSWEP)",
+        where: "Department of National Defence · Hybrid",
+        when: "Feb 2025 – Dec 2025",
+        bullets: [
+            "Built most of a Power Apps tool that replaced the team lead’s manual tracking, keeping every initiative’s client, budget, assigned staff, and status in one place. Still in use.",
+            "Turned the business analyst’s flow charts into a staged form, where later sections stayed locked until an initiative was approved or launched, and fields opened only when others had the right status.",
+            "Automated the setup that followed each approval with Power Automate, creating Teams channels, group chats, and SharePoint folders, and notifying staff of new assignments with details and links.",
+            "Cleaned over 12,000 course completion records for another team so that each course’s English and French versions counted as one, then built a Power BI report with Power Query and DAX to show totals by fiscal year, quarter, participant type, and language.",
+            "Designed and built the front end for a proof-of-concept AI chatbot in React, Tailwind CSS, and Vite, connecting it to a teammate’s AI service to answer questions about a policy manual of over 400 pages, with page references.",
+        ],
+    },
+    {
+        title: "Student Tester (Co-op)",
+        where: "Algonquin College · Remote",
+        when: "Sep 2024 – Dec 2024",
+        bullets: [
+            "Wrote about 100 manual test cases for newly finished features and ran over 200, regression tests included, for R3, the college’s project to replace its student information system.",
+            "Tested each user role with its own login and checked page layouts on a phone, logging bugs in Azure DevOps with steps to reproduce them and setting up meetings with developers to discuss them.",
+        ],
+    },
+    {
+        title: "Application Developer (Co-op)",
+        where: "FINTRAC · Hybrid",
+        when: "Jan 2024 – Apr 2024",
+        bullets: [
+            "Wrote a Java tool, alone and from scratch, that updated API documentation from live data, cutting a job that took about 8 hours by hand to minutes.",
+            "Set up a JSON file listing each endpoint, so that data could be added, removed, or commented on in the YAML documentation without changing the tool’s code.",
+            "Added JUnit tests for the regex patterns that checked incoming forms, fixed bugs such as missing French translations, and built small features.",
+        ],
+    },
+];
+
+const skills = [
+    { heading: "Languages", items: "Java, JavaScript, HTML, CSS, DAX" },
+    { heading: "Frontend", items: "React, Astro, Tailwind CSS, Vite" },
+    {
+        heading: "Backend",
+        items: "Spring Boot, Node.js, PostgreSQL, REST APIs",
+    },
+    { heading: "Tools", items: "Git, Maven, Azure DevOps, Linux, JSON, YAML" },
+    {
+        heading: "Testing",
+        items: "JUnit, manual testing, regression testing, test case design",
+    },
+    {
+        heading: "Power Platform",
+        items: "Power Apps, Power Automate, Power BI, Power Query, SharePoint",
+    },
+    { heading: "Practices", items: "Agile, Scrum, CI/CD" },
+    { heading: "Spoken", items: "English, French (basic)" },
+];
+---
+
+<html lang="en-CA">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Font cssVariable="--font-nunito" preload />
+        <title>Resume – Noah Park-Nguyen</title>
+    </head>
+
+    <body>
+        <header>
+            <h1>Noah Park-Nguyen</h1>
+            <p class="headline">
+                Software / Web Developer · British Columbia, Canada
+            </p>
+            <ul class="contact">
+                {contact.map(({ label, href }) => (
+                    <li>
+                        <a href={href}>{label}</a>
+                    </li>
+                ))}
+            </ul>
+        </header>
+        <main>
+            <section>
+                <h2>SUMMARY</h2>
+                <p>
+                    Software developer with an advanced diploma in computing
+                    science and experience in the federal government. At the
+                    Department of National Defence, built most of a Power Apps
+                    tool that replaced the team lead’s manual project tracking
+                    and is still in use. At FINTRAC, independently wrote a Java
+                    program that cut an API documentation update from about 8
+                    hours to minutes.
+                </p>
+            </section>
+            <section>
+                <h2>EXPERIENCE</h2>
+                {jobs.map(({ title, where, when, bullets }) => (
+                    <article>
+                        <div class="row">
+                            <h3>{title}</h3>
+                            <p>{when}</p>
+                        </div>
+                        <p class="where">{where}</p>
+                        <ul class="bullets">
+                            {bullets.map((bullet) => (
+                                <li>{bullet}</li>
+                            ))}
+                        </ul>
+                    </article>
+                ))}
+            </section>
+            <section>
+                <h2>SKILLS</h2>
+                <ul class="skills">
+                    {skills.map(({ heading, items }) => (
+                        <li>
+                            <strong>{heading}:</strong> {items}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <section>
+                <h2>EDUCATION</h2>
+                <div class="row">
+                    <h3>
+                        Advanced Diploma, Computer Engineering Technology –
+                        Computing Science
+                    </h3>
+                    <p>Jan 2023 – Apr 2026</p>
+                </div>
+                <p class="where">Algonquin College · Ottawa, ON</p>
+                <p>
+                    GPA 3.78 / 4.0 · Dean’s Honours List, all six terms ·
+                    Graduated with honours
+                </p>
+            </section>
+        </main>
+    </body>
+</html>
+
+<style is:global>
+    @page {
+        size: letter;
+        margin: 0.5in 0.58in;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        max-width: 7.34in;
+        margin: 0 auto;
+        font-family: var(--font-nunito);
+        font-size: 10pt;
+        line-height: 1.3;
+        color: oklch(29% 0.016 290);
+        print-color-adjust: exact;
+    }
+
+    h1 {
+        font-size: 20pt;
+        line-height: 1.1;
+    }
+
+    h2 {
+        margin: 13px 0 5px;
+        border-bottom: 1px solid;
+        font-size: 10pt;
+        letter-spacing: 0.08em;
+    }
+
+    h3 {
+        font-size: 10pt;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    article + article {
+        margin-top: 10px;
+    }
+
+    article {
+        break-inside: avoid;
+    }
+
+    .headline {
+        margin-top: 2px;
+        font-weight: 600;
+    }
+
+    .contact {
+        display: flex;
+        margin-top: 1px;
+        font-size: 9pt;
+        list-style: none;
+    }
+
+    .contact li + li::before {
+        content: "·";
+        margin: 0 0.3em;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .row p {
+        white-space: nowrap;
+    }
+
+    .where {
+        color: oklch(40% 0.016 290);
+    }
+
+    .bullets {
+        padding-left: 16px;
+    }
+
+    .bullets li + li {
+        margin-top: 2px;
+    }
+
+    .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 20px;
+        list-style: none;
+    }
+</style>
