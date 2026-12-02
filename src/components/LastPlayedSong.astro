@@ -64,7 +64,7 @@ const line = track && `${track.title} by ${track.artists}`;
             href={track.url}
             class="block size-full p-4 focus-ring focus-visible:outline-offset-7"
         >
-            <span class="sr-only">Listen to {track.title} on Spotify</span>
+            <span class="sr-only">{track.title} on Spotify</span>
             {track.art.length > 0 && (
                 <img
                     src={track.art[0].url}
