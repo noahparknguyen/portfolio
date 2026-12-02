@@ -1,6 +1,6 @@
 ---
+import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import SideLogo from "./SideLogo.astro";
 
 export interface Item {
     name: string;
@@ -31,9 +31,15 @@ const { items } = Astro.props;
             <dd>
                 {why}
                 {logo && (
-                    <SideLogo
+                    <Image
                         src={logo.src}
-                        class={`${logo.side === "left" ? "right-full" : "left-full"} ${logo.class}`}
+                        alt=""
+                        width={224}
+                        class:list={[
+                            "absolute size-28 object-contain opacity-60 max-xl:hidden",
+                            logo.side === "left" ? "right-full" : "left-full",
+                            logo.class,
+                        ]}
                     />
                 )}
             </dd>
