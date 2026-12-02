@@ -6,7 +6,7 @@ import Highlight from "../components/Highlight.astro";
 import Widget from "../components/Widget.astro";
 import TimeWeather from "../components/TimeWeather.astro";
 import TechStack from "../components/TechStack.astro";
-import LastPlayed from "../components/LastPlayed.astro";
+import LastPlayedSong from "../components/LastPlayedSong.astro";
 import LastPlayedGame from "../components/LastPlayedGame.astro";
 import candid from "../assets/images/candid.jpg";
 import spotify from "../assets/logos/spotify.svg";
@@ -84,7 +84,7 @@ const stats = [
             </Fragment>
         </Widget>
         <div class="xl:col-start-3 xl:row-start-1">
-            <LastPlayed server:defer>
+            <LastPlayedSong server:defer>
                 <Widget slot="fallback" label="Last played song" square>
                     <Fragment slot="below">
                         <span class="flex items-center gap-3">
@@ -99,7 +99,7 @@ const stats = [
                         </span>
                     </Fragment>
                 </Widget>
-            </LastPlayed>
+            </LastPlayedSong>
         </div>
         <Widget
             label="My current tools & stack"
