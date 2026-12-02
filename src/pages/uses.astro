@@ -17,6 +17,7 @@ import java from "../assets/logos/java.svg";
 import javascript from "../assets/logos/javascript.svg";
 import astro from "../assets/logos/astro.svg";
 import tailwind from "../assets/logos/tailwind.svg";
+import vite from "../assets/logos/vite.svg";
 import rust from "../assets/logos/rust.svg";
 
 const software: { heading: string; items: Item[] }[] = [
@@ -149,7 +150,7 @@ const software: { heading: string; items: Item[] }[] = [
             {
                 name: "Java",
                 href: "https://openjdk.org",
-                why: "My main programming language, and the first one I ever learned. You never forget your first.",
+                why: "My main programming language, and the first one I really learned. You never forget your first.",
                 logo: { src: java, side: "left", class: "-top-4 mx-24" },
             },
             {
@@ -196,6 +197,12 @@ const software: { heading: string; items: Item[] }[] = [
                 logo: { src: tailwind, side: "right", class: "top-0 mx-20" },
             },
             {
+                name: "Vite",
+                href: "https://vite.dev",
+                why: "What this site is bundled with.",
+                logo: { src: vite, side: "left", class: "top-8 mx-16" },
+            },
+            {
                 name: "PostgreSQL",
                 href: "https://www.postgresql.org",
                 why: "My preferred database. Pairs nicely with Spring Boot.",
@@ -226,7 +233,7 @@ const software: { heading: string; items: Item[] }[] = [
 
 const hardware: Item[] = [
     { name: "Lenovo ThinkPad", why: "The laptop in question." },
-    { name: "Varmilo VA108M", why: "My full-size keyboard." },
+    { name: "Varmilo VA108M", why: "My gaming keyboard." },
     { name: "Logitech G PRO Wireless", why: "My gaming mouse." },
     { name: "Wacom Intuos Pen & Touch", why: "My drawing tablet." },
 ];
