@@ -152,6 +152,30 @@
         calc(var(--graph-scale, 1) * 15px);
 }
 
+@utility ruled-paper {
+    --margin: var(--ruled-margin, 2.5rem);
+    background-image:
+        linear-gradient(
+            to right,
+            transparent calc(var(--margin) - 1px),
+            var(--color-page) calc(var(--margin) - 1px)
+                calc(var(--margin) + 1px),
+            transparent calc(var(--margin) + 1px)
+        ),
+        linear-gradient(
+            to bottom,
+            transparent calc(--spacing(8) - 1px),
+            var(--color-grid) calc(--spacing(8) - 1px)
+        );
+    background-size:
+        100% 100%,
+        100% --spacing(8);
+    background-repeat: no-repeat, repeat-y;
+    background-position:
+        0 0,
+        0 -5px;
+}
+
 @layer base {
     html {
         @apply min-h-svh bg-paper graph-paper text-pen;
