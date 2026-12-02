@@ -268,7 +268,7 @@ const maps = [
                                         r={11 * scale}
                                         class:list={[
                                             "fill-paper stroke-pen",
-                                            open && line.hover,
+                                            open && ["scroll-m-12", line.hover],
                                         ]}
                                         stroke-width={3 * scale}
                                         pathLength={open ? undefined : 72}
@@ -446,3 +446,13 @@ const maps = [
         ))}
     </div>
 </BaseLayout>
+
+<script>
+    // Firefox scrolls to the map, not the focused station, so scroll the station into view.
+    document.addEventListener("focusin", ({ target }) => {
+        if (target instanceof SVGAElement)
+            target
+                .querySelector("circle")
+                ?.scrollIntoView({ block: "nearest" });
+    });
+</script>
