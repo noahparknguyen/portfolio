@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import StickyNote from "../components/StickyNote.astro";
+import Highlight from "../components/Highlight.astro";
+---
+
+<BaseLayout
+    title="AI – Noah Park-Nguyen"
+    description="My personal stance on AI and its place within my workflow."
+    colour="red"
+>
+    <PageHeading>Artificial incompetence?</PageHeading>
+    <p class="w-full max-w-2xl body-text">
+        Inspired by{" "}
+        <a href="https://www.bydamo.la/p/ai-manifesto" class="link">
+            Damola Morenikeji's /ai manifesto
+        </a>
+        .
+    </p>
+    <div class="mt-8 w-full max-w-2xl space-y-4 ink-box bg-paper p-6 body-text">
+        <p>
+            Over the past year or so, as I've become more acclimated to AI's
+            rise in software development, I've actually felt less inclined to
+            use it. Which I know sounds backwards. If AI is just going to get
+            better over time, and more industries start to use it, why limit
+            yourself? I think the best way to answer that question is to explain
+            where I do and don't use AI in my workflow.
+        </p>
+        <div class="relative">
+            <p>
+                When it comes to writing, I find that AI is quite limited. To be
+                fair, it can be pretty good at writing documentation and is
+                alright at taking notes. That's probably why every app in
+                existence has an AI summary feature. I mostly use it for simple
+                things like writing <Highlight>commit messages</Highlight>. But
+                for creative writing, it still has a long way to go. Take a look
+                at TikTok or YouTube Shorts. It doesn't take an AI expert to
+                know when a video's script was written by AI. In fact, I bet you
+                could list a bunch of patterns and writing tropes AI is known to
+                use off the top of your head. It's not just about ability, it's
+                about personality as well (see what I did there). AI takes away
+                any human aspect of the writing. If I'm reading something and I
+                figure out it was AI-generated, I immediately lose interest.
+            </p>
+            <StickyNote tilt={2} class="top-16 left-full ml-18">
+                A Git commit is a saved snapshot of your project files, and the
+                commit message is a short note attached to it that explains what
+                you changed.
+            </StickyNote>
+        </div>
+        <p>
+            Take this site, for example. If you found out that all of the
+            content here was written by AI, would you be impressed or betrayed?
+            The entire point of this site is to show off more of my personality.
+            If an AI wrote out everything for me, you wouldn't actually be
+            getting to know me, you'd be getting to know an AI's impression of
+            me. That's why I made it a rule to leave the writing to me, not to
+            the AI.
+        </p>
+        <div class="relative">
+            <p>
+                When it comes to coding, this is where AI can shine, but only in
+                specific contexts. I love the{" "}
+                <Highlight>AI auto-complete</Highlight> feature most editors
+                include. That's a convenience I'd say legitimately enhances the
+                developer experience. AI is great for answering questions and
+                providing insight regarding coding principles and practices.
+            </p>
+            <StickyNote tilt={3} class="-top-4 left-full ml-17">
+                Like the name implies, an AI model can predict the text you're
+                about to write and suggest code snippets for you to add, saving
+                a ton of time.
+            </StickyNote>
+        </div>
+        <p>
+            It's also a handy aggregator. Its ability to parse multiple
+            resources and explain what it found in plain English is very useful
+            when coming up with design ideas. But I'm totally against
+            AI-generated artwork. For one, it just doesn't look good, and for
+            another, it's most likely taking its designs from someone without
+            permission. So when I ask for ideas, I always have it link to its
+            source. Then I try to implement the design myself. You can probably
+            tell, I love giving credit to all the inspirations I get for a
+            project.
+        </p>
+        <div class="relative">
+            <p>
+                Other than that, I try to limit AI-generated code when I can.
+                Not because the AI codes badly. I'll admit, sometimes it spits
+                out something pretty good. It's because I can feel myself losing
+                cognitive abilities when deferring all the work to AI. With any
+                skill, if you're not actively exercising that muscle, you can
+                lose a lot of your strength. Not everything is like riding a
+                bike. Sometimes there are things you can only remember by
+                consistently practising. In my own experience, I've had to stop
+                constantly asking AI to fix bugs in my code because I could
+                sense my <Highlight>debugging</Highlight> abilities
+                deteriorating every time I did so.
+            </p>
+            <StickyNote tilt={-3} class="top-24 right-full mr-19">
+                When I say debugging, I'm talking about tracing where a problem
+                came from, reading error messages, logging, and stepping through
+                the code line by line.
+            </StickyNote>
+        </div>
+        <div class="relative">
+            <p>
+                That said, I do sometimes leave AI to do a lot of the tedious
+                work. If it's <Highlight>boilerplate</Highlight>, repetitive, or
+                something I've done a million times, I don't mind letting it
+                take over. But I always make sure that I'm a part of the
+                process. I tell it exactly what I want. My rule of thumb is: if
+                I can explain what the code does, and how it fits into the
+                overall picture, generating some code is fine.
+            </p>
+            <StickyNote tilt={2} class="-top-2 left-full ml-18">
+                Boilerplate is code that's repeated across many places with
+                little or no change, to set up basic structure or routine
+                functionality.
+            </StickyNote>
+        </div>
+        <p>
+            And of course, the main reason I limit my AI usage is that I do find
+            coding fun. It's just fun. What more do you want me to say? It's
+            like a game. If you want to have an AI play the game for you and
+            reach the end because you only care about completing it, you do you.
+            But for me, I still love doing things myself. And I guarantee you
+            that sense of accomplishment will feel much more fulfilling when you
+            keep the AI to a minimum.
+        </p>
+        <p>
+            So that should answer why I tend to limit how much I use AI. AI's
+            creative writing falls short, constant use may reduce your skills,
+            and it takes away a lot of the fun. But that's where I'm at today.
+            Who knows how AI will turn out 10, even 5 years down the line?
+            Hopefully I still find coding as much fun as I do now.
+        </p>
+    </div>
+</BaseLayout>
