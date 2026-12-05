@@ -446,14 +446,14 @@ const maps = [
             </section>
         ))}
     </div>
-</BaseLayout>
 
-<script>
-    // Firefox scrolls to the map, not the focused station, so scroll the station into view.
-    document.addEventListener("focusin", ({ target }) => {
-        if (target instanceof SVGAElement)
-            target
-                .querySelector("circle")
-                ?.scrollIntoView({ block: "nearest" });
-    });
-</script>
+    <script>
+        // Firefox scrolls to the map, not the focused station, so scroll the station into view.
+        document.addEventListener("focusin", ({ target }) => {
+            if (target instanceof SVGAElement)
+                target
+                    .querySelector("circle")
+                    ?.scrollIntoView({ block: "nearest" });
+        });
+    </script>
+</BaseLayout>
