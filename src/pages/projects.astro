@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import chip8 from "../assets/images/chip8.png";
+import chip8LogoTest from "../assets/images/chip8-logo-test.png";
+
+const projects = [
+    {
+        name: "CHIP-8",
+        image: chip8LogoTest,
+        alt: "The CHIP-8 emulator running its logo test, with panels for the CPU, stack, keypad, instructions, and memory around the display.",
+        sideImage: chip8,
+        sideAlt: "Br8kout, a brick-breaking game, running in the emulator.",
+        made: "A CHIP-8 emulator playable in the browser, with debug panels to view the memory, CPU, registers, and more.",
+        why: "I wanted a project to get more familiar with C. Challenging, but not frustrating.",
+        steps: [
+            "Coded in C, tested in the terminal.",
+            "Compiled to WebAssembly.",
+            "Built the page in plain HTML and CSS, with retro themes.",
+        ],
+        tools: ["C", "Emscripten", "WebAssembly", "JavaScript", "Cloudflare"],
+        play: "https://chip8.noahpn.dev",
+        source: "https://github.com/noahparknguyen/chip8",
+    },
+];
+
+const button =
+    "inline-block ink-box bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none";
+const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
+---
+
+<BaseLayout
+    title="Projects – Noah Park-Nguyen"
+    description="A science-fair-inspired showcase displaying all of my different projects."
+    colour="lime"
+>
+    <PageHeading wide>Showtime!</PageHeading>
+    <div class="w-full max-w-4xl space-y-16">
+        {projects.map(
+            ({
+                name,
+                image,
+                alt,
+                sideImage,
+                sideAlt,
+                made,
+                why,
+                steps,
+                tools,
+                play,
+                source,
+            }) => (
+                <article class="grid ink-box bg-page lg:grid-cols-[1fr_1.6fr_1fr]">
+                    <div class="space-y-5 border-pen p-4 max-lg:border-b-3 lg:order-2 lg:border-x-3">
+                        <h2 class="bg-paper px-4 py-3 text-center font-hand text-4xl font-bold shadow-ink-sm">
+                            {name}
+                        </h2>
+                        <Image
+                            src={image}
+                            alt={alt}
+                            class="w-full border-3 border-pen shadow-ink-sm"
+                        />
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a href={play} class={button}>
+                                Play it
+                            </a>
+                            <a href={source} class={button}>
+                                Source code
+                            </a>
+                        </div>
+                        <ul
+                            role="list"
+                            class="flex flex-wrap justify-center gap-2"
+                        >
+                            {tools.map((tool) => (
+                                <li class="border-3 border-pen bg-paper px-2 py-0.5 pixel-label">
+                                    {tool}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div class="space-y-5 p-4 lg:order-1">
+                        <section class={sheet}>
+                            <h3 class="pixel-label">What I made</h3>
+                            <p class="body-text">{made}</p>
+                        </section>
+                        <section class={sheet}>
+                            <h3 class="pixel-label">Why I made it</h3>
+                            <p class="body-text">{why}</p>
+                        </section>
+                    </div>
+                    <div class="space-y-5 p-4 max-lg:pt-0 lg:order-3">
+                        <section class={sheet}>
+                            <h3 class="pixel-label">How I made it</h3>
+                            <ol class="list-decimal space-y-2 pl-6 body-text">
+                                {steps.map((step) => (
+                                    <li>{step}</li>
+                                ))}
+                            </ol>
+                        </section>
+                        <Image
+                            src={sideImage}
+                            alt={sideAlt}
+                            class="w-full border-3 border-pen shadow-ink-sm"
+                        />
+                    </div>
+                </article>
+            ),
+        )}
+    </div>
+</BaseLayout>
