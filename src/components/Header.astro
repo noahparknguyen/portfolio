@@ -25,7 +25,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
                             class:list={[
                                 "block ink-box px-2 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
                                 current
-                                    ? "cursor-default bg-page select-none"
+                                    ? "cursor-default bg-page select-none forced-colors:underline forced-colors:decoration-2 forced-colors:underline-offset-4"
                                     : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none",
                             ]}
                         >
