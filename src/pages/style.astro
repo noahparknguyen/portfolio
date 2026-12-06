@@ -24,6 +24,9 @@ const swatches = [
     { name: "Turquoise", fill: fills.turquoise, label: "Now" },
     { name: "Lime", fill: fills.lime, label: "Projects" },
 ];
+
+const miniSheet =
+    "h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-ink-xs";
 ---
 
 <BaseLayout
@@ -102,15 +105,15 @@ const swatches = [
                     aria-hidden="true"
                 >
                     <div class="space-y-2 p-2">
-                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                        <div class={miniSheet}>
                             What
                         </div>
-                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                        <div class={miniSheet}>
                             Why
                         </div>
                     </div>
                     <div class="space-y-2 border-x-3 border-pen p-2">
-                        <div class="bg-paper py-1 text-center font-hand text-sm font-bold shadow-[2px_2px_0_var(--color-pen)]">
+                        <div class="bg-paper py-1 text-center font-hand text-sm font-bold shadow-ink-xs">
                             Project
                         </div>
                         <Image
@@ -125,10 +128,10 @@ const swatches = [
                         </div>
                     </div>
                     <div class="space-y-2 p-2">
-                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                        <div class={miniSheet}>
                             How
                         </div>
-                        <div class="h-14 bg-paper shadow-[2px_2px_0_var(--color-pen)]" />
+                        <div class={miniSheet} />
                     </div>
                 </div>
                 Forces me to summarize all my projects down to the essentials.

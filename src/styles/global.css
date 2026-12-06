@@ -22,6 +22,7 @@
 
     --shadow-ink: 6px 6px 0 var(--color-pen);
     --shadow-ink-sm: 3px 3px 0 var(--color-pen);
+    --shadow-ink-xs: 2px 2px 0 var(--color-pen);
 
     --animate-kirby-drift: kirby-drift 1s linear infinite;
     --animate-rave: rave 1.2s steps(1) infinite;
