@@ -8,6 +8,7 @@ interface Props {
     position?: string;
     tilt?: number;
     inline?: boolean;
+    nested?: boolean;
     class?: string;
 }
 
@@ -17,13 +18,15 @@ const {
     position = "center",
     tilt = 0,
     inline = false,
+    nested = false,
     class: className,
 } = Astro.props;
 ---
 
 <figure
     class:list={[
-        "w-56 ink-box bg-paper p-4 pb-12",
+        "w-56 bg-paper p-4 pb-12",
+        nested ? "ink-box-sm" : "ink-box",
         inline ? "relative" : "absolute max-xl:sr-only max-xl:inset-0",
         className,
     ]}

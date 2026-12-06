@@ -2,16 +2,23 @@
 interface Props {
     tilt?: number;
     inline?: boolean;
+    nested?: boolean;
     class?: string;
 }
 
-const { tilt = 0, inline = false, class: className } = Astro.props;
+const {
+    tilt = 0,
+    inline = false,
+    nested = false,
+    class: className,
+} = Astro.props;
 ---
 
 <aside
     role="note"
     class:list={[
-        "w-56 ink-box bg-page px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
+        "w-56 bg-page px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
+        nested ? "ink-box-sm" : "ink-box",
         inline
             ? "min-h-56"
             : "absolute max-xl:sr-only max-xl:inset-0 xl:min-h-56",

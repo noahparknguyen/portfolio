@@ -134,6 +134,11 @@
     @apply border-3 border-pen shadow-ink;
 }
 
+/* For a box that sits on another box rather than on the graph paper. */
+@utility ink-box-sm {
+    @apply border-3 border-pen shadow-ink-sm;
+}
+
 @utility body-text {
     @apply text-lg leading-8 tracking-wide;
 }

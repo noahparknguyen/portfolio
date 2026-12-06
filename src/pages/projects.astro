@@ -41,7 +41,7 @@ const projects: Project[] = [
 ];
 
 const button =
-    "inline-block ink-box bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm focus-ring active:translate-x-1.5 active:translate-y-1.5 active:shadow-none";
+    "inline-block ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs focus-ring active:translate-x-0.75 active:translate-y-0.75 active:shadow-none";
 const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
 ---
 
@@ -78,7 +78,7 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
                             src={image}
                             alt={alt}
                             priority={index === 0}
-                            class="w-full border-3 border-pen shadow-ink-sm"
+                            class="w-full ink-box-sm"
                         />
                         <div class="flex flex-wrap justify-center gap-4">
                             <a href={play} class={button}>
@@ -123,7 +123,7 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
                         <Image
                             src={sideImage}
                             alt={sideAlt}
-                            class="w-full border-3 border-pen shadow-ink-sm"
+                            class="w-full ink-box-sm"
                         />
                     </div>
                 </article>

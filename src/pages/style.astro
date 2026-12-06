@@ -58,7 +58,7 @@ const miniSheet =
             <StyleCard title="Ink" class="gap-8 py-12">
                 <Fragment slot="sample">
                     <div class="size-28 ink-box bg-page" />
-                    <div class="size-16 border-3 border-pen bg-page shadow-ink-sm" />
+                    <div class="size-16 ink-box-sm bg-page" />
                 </Fragment>
                 Thick outlines and big shadows, like a cartoon. Heavily inspired
                 by the neobrutalist style.
@@ -71,12 +71,7 @@ const miniSheet =
                 >
                     {swatches.map(({ name, fill, label }) => (
                         <li class="flex flex-col items-center gap-2 text-center font-hand text-sm">
-                            <span
-                                class:list={[
-                                    "size-16 border-3 border-pen shadow-ink-sm",
-                                    fill,
-                                ]}
-                            />
+                            <span class:list={["size-16 ink-box-sm", fill]} />
                             <span class="sr-only">{name}:</span> {label}
                         </li>
                     ))}
@@ -93,7 +88,7 @@ const miniSheet =
                 writing, and a retro-looking one for labels.
             </StyleCard>
             <StyleCard title="Sticky notes" class="py-8">
-                <StickyNote slot="sample" inline tilt={-3}>
+                <StickyNote slot="sample" inline nested tilt={-3}>
                     I've been here the whole time!
                 </StickyNote>
                 A way to add context without disrupting the flow.
@@ -101,7 +96,7 @@ const miniSheet =
             <StyleCard title="Science fair board" class="py-8">
                 <div
                     slot="sample"
-                    class="grid w-full grid-cols-[1fr_1.6fr_1fr] border-3 border-pen bg-page shadow-ink-sm"
+                    class="grid w-full grid-cols-[1fr_1.6fr_1fr] ink-box-sm bg-page"
                     aria-hidden="true"
                 >
                     <div class="space-y-2 p-2">
@@ -143,6 +138,7 @@ const miniSheet =
                 <Polaroid
                     slot="sample"
                     inline
+                    nested
                     src={cassie}
                     alt="Cassie the cat looking quite angry in his sweater."
                     position="top"
@@ -168,7 +164,7 @@ const miniSheet =
             <StyleCard title="Ruled paper" class="py-8">
                 <div
                     slot="sample"
-                    class="w-full ink-box bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text"
+                    class="w-full ink-box-sm bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text"
                 >
                     <p>Noah Park-Nguyen</p>
                     <p>English 404</p>
@@ -180,7 +176,7 @@ const miniSheet =
             <StyleCard title="Bullet journal" class="py-8">
                 <div
                     slot="sample"
-                    class="w-full space-y-4 ink-box bg-paper p-6 body-text"
+                    class="w-full space-y-4 ink-box-sm bg-paper p-6 body-text"
                 >
                     <p class="border-b-3 border-pen pb-3 font-hand text-3xl font-bold">
                         Updated December 2026
@@ -195,10 +191,10 @@ const miniSheet =
             </StyleCard>
             <StyleCard title="Buttons" class="gap-4 py-10">
                 <Fragment slot="sample">
-                    <span class="ink-box bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm">
+                    <span class="ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs">
                         Press me
                     </span>
-                    <span class="ink-box bg-page px-4 py-1 font-hand text-lg font-semibold">
+                    <span class="ink-box-sm bg-page px-4 py-1 font-hand text-lg font-semibold">
                         You are here
                     </span>
                 </Fragment>
