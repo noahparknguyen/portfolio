@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import StyleCard from "../components/StyleCard.astro";
@@ -7,7 +8,9 @@ import StickyNote from "../components/StickyNote.astro";
 import Polaroid from "../components/Polaroid.astro";
 import PenNote from "../components/PenNote.astro";
 import Scribble from "../components/Scribble.astro";
+import Badge from "../components/Badge.astro";
 import cassie from "../assets/images/cassie-sweater.jpg";
+import chip8 from "../assets/images/chip8.png";
 import { fills } from "../lib/colours";
 
 const swatches = [
@@ -25,7 +28,7 @@ const swatches = [
 
 <BaseLayout
     title="Style – Noah Park-Nguyen"
-    description="The paper, ink, colours, fonts, and notes that make up the site."
+    description="The paper, ink, colours, fonts, notes, and other components that make up the site."
     colour="yellow"
 >
     <PageHeading wide>Stylish move!</PageHeading>
@@ -86,6 +89,50 @@ const swatches = [
                 A handwritten look for my headings, a more readable font for my
                 writing, and a retro-looking one for labels.
             </StyleCard>
+            <StyleCard title="Sticky notes" class="py-8">
+                <StickyNote slot="sample" inline tilt={-3}>
+                    I've been here the whole time!
+                </StickyNote>
+                A way to add context without disrupting the flow.
+            </StyleCard>
+            <StyleCard title="Science fair board" class="py-8">
+                <div
+                    slot="sample"
+                    class="grid w-full grid-cols-[1fr_1.6fr_1fr] border-3 border-pen bg-page shadow-ink-sm"
+                    aria-hidden="true"
+                >
+                    <div class="space-y-2 p-2">
+                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                            What
+                        </div>
+                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                            Why
+                        </div>
+                    </div>
+                    <div class="space-y-2 border-x-3 border-pen p-2">
+                        <div class="bg-paper py-1 text-center font-hand text-sm font-bold shadow-[2px_2px_0_var(--color-pen)]">
+                            Project
+                        </div>
+                        <Image
+                            src={chip8}
+                            alt=""
+                            width={300}
+                            class="w-full border-2 border-pen"
+                        />
+                        <div class="flex justify-center gap-1.5">
+                            <span class="h-3 w-8 border-2 border-pen bg-paper" />
+                            <span class="h-3 w-8 border-2 border-pen bg-paper" />
+                        </div>
+                    </div>
+                    <div class="space-y-2 p-2">
+                        <div class="h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-[2px_2px_0_var(--color-pen)]">
+                            How
+                        </div>
+                        <div class="h-14 bg-paper shadow-[2px_2px_0_var(--color-pen)]" />
+                    </div>
+                </div>
+                Forces me to summarize all my projects down to the essentials.
+            </StyleCard>
         </div>
         <div class="space-y-6 md:space-y-8">
             <StyleCard title="Highlights" class="py-10">
@@ -94,12 +141,6 @@ const swatches = [
                 </p>
                 A marker that starts strong and fades as it goes. It helps make
                 certain text more colourful and fun.
-            </StyleCard>
-            <StyleCard title="Sticky notes" class="py-8">
-                <StickyNote slot="sample" inline tilt={-3}>
-                    I've been here the whole time!
-                </StickyNote>
-                A way to add context without disrupting the flow.
             </StyleCard>
             <StyleCard title="Polaroids" class="py-10">
                 <Polaroid
@@ -126,6 +167,56 @@ const swatches = [
                 </Fragment>
                 These are for little comments here and there to keep things
                 light-hearted.
+            </StyleCard>
+            <StyleCard title="Ruled paper" class="py-8">
+                <div
+                    slot="sample"
+                    class="w-full ink-box bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text"
+                >
+                    <p>Noah Park-Nguyen</p>
+                    <p>English 404</p>
+                    <p>December 1st, 2026</p>
+                </div>
+                A more fun way to display pages that are all text. Makes it feel
+                like I'm writing an essay.
+            </StyleCard>
+            <StyleCard title="Bullet journal" class="py-8">
+                <div
+                    slot="sample"
+                    class="w-full space-y-4 ink-box bg-paper p-6 body-text"
+                >
+                    <p class="border-b-3 border-pen pb-3 font-hand text-3xl font-bold">
+                        Updated December 2026
+                    </p>
+                    <p class="pixel-label">Building</p>
+                    <ul class="list-['•_'] space-y-2 pl-7 marker:font-hand marker:text-xl marker:font-bold">
+                        <li>Something new</li>
+                        <li>Something else</li>
+                    </ul>
+                </div>
+                A nice way to organize different ideas in one place.
+            </StyleCard>
+            <StyleCard title="Buttons" class="gap-4 py-10">
+                <Fragment slot="sample">
+                    <span class="ink-box bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-ink-sm">
+                        Press me
+                    </span>
+                    <span class="ink-box bg-page px-4 py-1 font-hand text-lg font-semibold">
+                        You are here
+                    </span>
+                </Fragment>
+                Those are buttons alright.
+            </StyleCard>
+            <StyleCard title="Badges" class="flex-wrap gap-4 py-10">
+                <Fragment slot="sample">
+                    <Badge colour="yellow">
+                        Made with
+                        <br />
+                        pastels
+                    </Badge>
+                    <Badge font="pixel">88x31</Badge>
+                </Fragment>
+                Remember when websites were fun?
             </StyleCard>
         </div>
     </div>
