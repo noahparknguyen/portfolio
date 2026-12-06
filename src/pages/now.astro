@@ -2,6 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Highlight from "../components/Highlight.astro";
+import StickyNote from "../components/StickyNote.astro";
+import Bullet from "../components/Bullet.astro";
+import { bullets } from "../lib/bullets";
 ---
 
 <BaseLayout
@@ -10,94 +13,123 @@ import Highlight from "../components/Highlight.astro";
     colour="turquoise"
 >
     <PageHeading>What's going on?</PageHeading>
-    <p class="w-full max-w-2xl body-text">
-        Everything I'm up to at this very moment. Inspired by{" "}
-        <a href="https://nownownow.com" class="link">
-            Derek Sivers's nownownow.com
-        </a>
-        .
-    </p>
-    <div class="mt-8 w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
-        <p class="border-b-3 border-pen pb-3 font-hand text-3xl font-bold">
-            Updated December 2026
-        </p>
+    <div class="w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
+        <div class="flex flex-col gap-6 border-b-3 border-pen pb-3 md:flex-row md:items-start md:justify-between">
+            <div class="space-y-2">
+                <p class="font-hand text-3xl font-bold">
+                    Updated Dec&nbsp;2026
+                </p>
+                <p>
+                    Everything I'm up to at this very moment. Inspired by{" "}
+                    <a href="https://nownownow.com" class="link">
+                        Derek Sivers's nownownow.com
+                    </a>
+                    .
+                </p>
+            </div>
+            <StickyNote
+                tilt={2}
+                inline
+                nested
+                class="mb-3 min-h-0! max-md:mx-auto"
+            >
+                <p class="font-bold">Key</p>
+                <ul
+                    role="list"
+                    class="mt-2 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1"
+                >
+                    {Object.values(bullets).map(({ symbol, label }) => (
+                        <li class="flex items-baseline">
+                            <span
+                                class="w-6 shrink-0 text-xl font-bold"
+                                aria-hidden="true"
+                            >
+                                {symbol}
+                            </span>
+                            {label}
+                        </li>
+                    ))}
+                </ul>
+            </StickyNote>
+        </div>
         <section class="space-y-4">
             <h2 class="pixel-label">Building</h2>
-            <ul class="bullet-list space-y-4">
-                <li>
+            <ul role="list" class="space-y-4 pl-7">
+                <Bullet type="task">
                     I'm currently working on a website that visualizes{" "}
                     <Highlight>Pokémon stats and type matchups</Highlight>. I'm
                     hoping that it helps me improve my team-building skills.
-                </li>
-                <li>
+                </Bullet>
+                <Bullet type="scheduled">
                     I plan on making a{" "}
                     <Highlight>beginner programming course on Java</Highlight>.
                     It'll go a little more in depth into the platform and API
                     compared to other tutorials that tend to skim over that
                     part.
-                </li>
+                </Bullet>
             </ul>
         </section>
         <section class="space-y-4">
             <h2 class="pixel-label">Learning</h2>
-            <ul class="bullet-list space-y-4">
-                <li>
+            <ul role="list" class="space-y-4 pl-7">
+                <Bullet type="task">
                     Right now I'm learning about{" "}
                     <Highlight>competitive programming</Highlight>. I was
                     inspired by all these YouTube videos of people blazing
                     through problems, and I want to try it out for myself.
-                </li>
-                <li>
+                </Bullet>
+                <Bullet type="task">
                     To compete, I'm learning <Highlight>Rust</Highlight>. I
                     decided on Rust over C++ because, outside of competitive
                     environments, it fits more naturally into my day-to-day
                     workflow.
-                </li>
-                <li>
+                </Bullet>
+                <Bullet type="note">
                     I'm also learning more about{" "}
                     <Highlight>open source</Highlight> and would love to
                     consistently contribute. The thing that's holding me back is
                     a little bit of imposter syndrome, and thinking that the
                     code I write isn't good enough to be pushed (relatable,
                     amirite?).
-                </li>
+                </Bullet>
             </ul>
         </section>
         <section class="space-y-4">
             <h2 class="pixel-label">Consuming</h2>
-            <ul class="bullet-list space-y-4">
-                <li>
-                    I'm rewatching Haikyuu for like the 10th time because a new
-                    movie is coming out soon. I got two words for you: Shōyō
-                    Hinata and Kōrai Hoshiumi, must-see TV.
-                </li>
-                <li>
+            <ul role="list" class="space-y-4 pl-7">
+                <Bullet type="event">
+                    I'm rewatching <Highlight>Haikyuu</Highlight> for like the
+                    10th time because a new movie is coming out soon. I got two
+                    words for you: Shōyō Hinata and Kōrai Hoshiumi, must-see TV.
+                </Bullet>
+                <Bullet type="note">
                     I've been addicted to <Highlight>jazz fusion</Highlight>.
                     You get recommended one song on YouTube, and all of a sudden
                     it's all you listen to.
-                </li>
-                <li>
-                    Adding to my roguelite addiction, I've been playing Slay the
-                    Spire non-stop. I'm terrible at deck building and have no
-                    clue what half the relics do, but I'm having a blast.
-                </li>
+                </Bullet>
+                <Bullet type="note">
+                    Adding to my roguelite addiction, I've been playing{" "}
+                    <Highlight>Slay the Spire</Highlight> non-stop. I'm terrible
+                    at deck building and have no clue what half the relics do,
+                    but I'm having a blast.
+                </Bullet>
             </ul>
         </section>
         <section class="space-y-4">
             <h2 class="pixel-label">Living</h2>
-            <ul class="bullet-list space-y-4">
-                <li>
+            <ul role="list" class="space-y-4 pl-7">
+                <Bullet type="note">
                     I've been trying to move a lot more recently. Whenever I sit
                     down at my desk for too long, I do some stretches or{" "}
                     <Highlight>go on a walk</Highlight> in an attempt to break
                     my sedentary lifestyle habits.
-                </li>
-                <li>
+                </Bullet>
+                <Bullet type="note">
                     Once or twice a week I play some{" "}
                     <Highlight>volleyball</Highlight>. I was on a team in high
                     school back in the day, and re-fell in love with the game
                     after going to some drop-ins.
-                </li>
+                </Bullet>
             </ul>
         </section>
     </div>
