@@ -82,10 +82,11 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
                         />
                         <div class="flex flex-wrap justify-center gap-4">
                             <a href={play} class={button}>
-                                Play it
+                                Play it <span class="sr-only">({name})</span>
                             </a>
                             <a href={source} class={button}>
-                                Source code
+                                Source code{" "}
+                                <span class="sr-only">({name})</span>
                             </a>
                         </div>
                         <ul
