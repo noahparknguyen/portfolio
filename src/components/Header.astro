@@ -1,8 +1,8 @@
 ---
 const links = [
-    { href: "/", label: "Home" },
     { href: "/about/", label: "About" },
-    { href: "/resume/", label: "Resume" },
+    { href: "/now/", label: "Now" },
+    { href: "/projects/", label: "Projects" },
     { href: "/explore/", label: "Explore" },
 ];
 
@@ -10,11 +10,15 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b-3 border-pen bg-paper px-4 pt-3 pb-4.5 sm:px-10">
-    <a href="/" class="font-hand text-2xl font-bold focus-ring sm:text-3xl">
+    <a
+        href="/"
+        aria-current={path === "/" ? "page" : undefined}
+        class="font-hand text-2xl font-bold focus-ring sm:text-3xl"
+    >
         Noah Park-Nguyen
     </a>
     <nav aria-label="Main">
-        <ul role="list" class="flex flex-wrap gap-x-2.5 gap-y-3 sm:gap-4">
+        <ul role="list" class="flex flex-wrap gap-x-2 gap-y-3 sm:gap-4">
             {links.map(({ href, label }) => {
                 const current = path === href;
                 return (
