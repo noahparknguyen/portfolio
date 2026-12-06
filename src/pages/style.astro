@@ -9,6 +9,7 @@ import Polaroid from "../components/Polaroid.astro";
 import PenNote from "../components/PenNote.astro";
 import Scribble from "../components/Scribble.astro";
 import Badge from "../components/Badge.astro";
+import Bullet from "../components/Bullet.astro";
 import cassie from "../assets/images/cassie-sweater.jpg";
 import chip8 from "../assets/images/chip8.png";
 import { fills } from "../lib/colours";
@@ -179,12 +180,12 @@ const miniSheet =
                     class="w-full space-y-4 ink-box-sm bg-paper p-6 body-text"
                 >
                     <p class="border-b-3 border-pen pb-3 font-hand text-3xl font-bold">
-                        Updated December 2026
+                        Updated Dec&nbsp;2026
                     </p>
                     <p class="pixel-label">Building</p>
-                    <ul class="bullet-list space-y-2">
-                        <li>Something new</li>
-                        <li>Something else</li>
+                    <ul role="list" class="space-y-2 pl-7">
+                        <Bullet type="task">Something new</Bullet>
+                        <Bullet type="done">Something else</Bullet>
                     </ul>
                 </div>
                 A nice way to organize different ideas in one place.
