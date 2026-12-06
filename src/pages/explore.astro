@@ -141,6 +141,10 @@ const lines: Line[] = [
 
 const explore = { x: 480, y: 300 };
 
+const underConstruction = lines.some(({ stations }) =>
+    stations.some(({ href }) => !href),
+);
+
 const lineBadge =
     "grid size-7 shrink-0 place-items-center rounded-full border-3 font-sans text-base font-extrabold tracking-normal text-pen";
 
@@ -351,13 +355,15 @@ const maps = [
             />
             Open
         </li>
-        <li class="flex items-center gap-2">
-            <span
-                class="size-7 rounded-full border-3 border-dashed border-pen bg-paper"
-                aria-hidden="true"
-            />
-            Under construction
-        </li>
+        {underConstruction && (
+            <li class="flex items-center gap-2">
+                <span
+                    class="size-7 rounded-full border-3 border-dashed border-pen bg-paper"
+                    aria-hidden="true"
+                />
+                Under construction
+            </li>
+        )}
     </ul>
     <div class="mt-10 grid w-full max-w-4xl gap-6 md:grid-cols-2">
         {lines.map((line) => (
