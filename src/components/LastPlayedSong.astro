@@ -5,6 +5,7 @@ import {
     SPOTIFY_REFRESH_TOKEN,
 } from "astro:env/server";
 import Widget from "./Widget.astro";
+import Marquee from "./Marquee.astro";
 import spotify from "../assets/logos/spotify.svg";
 
 interface Track {
@@ -93,24 +94,7 @@ const line = track && `${track.title} by ${track.artists}`;
                 height={spotify.height}
                 class="w-20 shrink-0"
             />
-            {line && (
-                <span class="@container flex min-w-0 flex-1 overflow-hidden mask-x-from-[calc(100%-1rem)]">
-                    <span
-                        class="flex shrink-0 animate-marquee"
-                        style={`animation-duration: ${Math.max(line.length, 24) * 0.3}s`}
-                    >
-                        <span class="min-w-[100cqw] pr-8 whitespace-nowrap">
-                            {line}
-                        </span>
-                        <span
-                            class="min-w-[100cqw] pr-8 whitespace-nowrap"
-                            aria-hidden="true"
-                        >
-                            {line}
-                        </span>
-                    </span>
-                </span>
-            )}
+            {line && <Marquee text={line} />}
         </span>
     </Fragment>
 </Widget>

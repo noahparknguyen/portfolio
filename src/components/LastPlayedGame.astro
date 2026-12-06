@@ -1,6 +1,7 @@
 ---
 import { STEAM_API_KEY, STEAM_ID } from "astro:env/server";
 import Widget from "./Widget.astro";
+import Marquee from "./Marquee.astro";
 import steam from "../assets/logos/steam.svg";
 
 interface Game {
@@ -85,6 +86,6 @@ if (game) Astro.response.headers.set("Cache-Control", "public, max-age=60");
         </p>
     )}
     <Fragment slot="below">
-        {game && `${game.name} · ${game.hours} played`}
+        {game && <Marquee text={`${game.name} · ${game.hours} played`} />}
     </Fragment>
 </Widget>

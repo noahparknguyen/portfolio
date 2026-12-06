@@ -1,0 +1,19 @@
+---
+interface Props {
+    text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="@container flex min-w-0 flex-1 overflow-hidden mask-x-from-[calc(100%-1rem)]">
+    <span
+        class="flex shrink-0 animate-marquee"
+        style={`animation-duration: ${Math.max(text.length, 24) * 0.3}s`}
+    >
+        <span class="min-w-[100cqw] pr-8 whitespace-nowrap">{text}</span>
+        <span class="min-w-[100cqw] pr-8 whitespace-nowrap" aria-hidden="true">
+            {text}
+        </span>
+    </span>
+</span>
