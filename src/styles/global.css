@@ -141,6 +141,10 @@
     @apply font-pixel text-base tracking-normal uppercase;
 }
 
+@utility bullet-list {
+    @apply list-['•_'] pl-7 marker:font-hand marker:text-xl marker:font-bold;
+}
+
 @utility graph-paper {
     --dot: calc(var(--graph-scale, 1) * 1px);
     background-image: radial-gradient(
