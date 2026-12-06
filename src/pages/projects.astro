@@ -1,11 +1,26 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import chip8 from "../assets/images/chip8.png";
 import chip8LogoTest from "../assets/images/chip8-logo-test.png";
 
-const projects = [
+interface Project {
+    name: string;
+    image: ImageMetadata;
+    alt: string;
+    sideImage: ImageMetadata;
+    sideAlt: string;
+    made: string;
+    why: string;
+    steps: string[];
+    tools: string[];
+    play: string;
+    source: string;
+}
+
+const projects: Project[] = [
     {
         name: "CHIP-8",
         image: chip8LogoTest,
