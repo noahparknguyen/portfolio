@@ -5,6 +5,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import chip8 from "../assets/images/chip8.png";
 import chip8LogoTest from "../assets/images/chip8-logo-test.png";
+import tallgrassHeader from "../assets/images/tallgrass-header.png";
+import tallgrassCompare from "../assets/images/tallgrass-compare.png";
 
 interface Project {
     name: string;
@@ -16,7 +18,8 @@ interface Project {
     why: string;
     steps: string[];
     tools: string[];
-    play: string;
+    live: string;
+    liveLabel: string;
     source: string;
 }
 
@@ -35,8 +38,28 @@ const projects: Project[] = [
             "Built the page in plain HTML, CSS, and JavaScript, with retro themes.",
         ],
         tools: ["C", "Emscripten", "WebAssembly", "JavaScript", "Cloudflare"],
-        play: "https://chip8.noahpn.dev",
+        live: "https://chip8.noahpn.dev",
+        liveLabel: "Play it",
         source: "https://github.com/noahparknguyen/chip8",
+    },
+    {
+        name: "Tallgrass",
+        image: tallgrassHeader,
+        alt: "The Tallgrass header, with the name in a rounded frame over a pixel-art landscape of pine trees and mountains, and the line “Select two Pokémon, compare their stats, and pick the best fit for your team.”",
+        sideImage: tallgrassCompare,
+        sideAlt:
+            "Jolteon and Magneton compared in FireRed and LeafGreen, with their artwork, types, abilities, and base stats side by side.",
+        made: "Visualizes Pokémon stats and type matchups to help build a team.",
+        why: "Other tools had poorly thought-out UIs. I wanted something clean.",
+        steps: [
+            "Downloaded data from PokéAPI.",
+            "Built with Astro.",
+            "Hosted on Cloudflare.",
+        ],
+        tools: ["Astro", "Tailwind CSS", "PokéAPI", "Cloudflare"],
+        live: "https://tallgrass.noahpn.dev",
+        liveLabel: "Try it",
+        source: "https://github.com/noahparknguyen/tallgrass",
     },
 ];
 
@@ -64,7 +87,8 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
                     why,
                     steps,
                     tools,
-                    play,
+                    live,
+                    liveLabel,
                     source,
                 },
                 index,
@@ -81,8 +105,9 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
                             class="w-full ink-box-sm"
                         />
                         <div class="flex flex-wrap justify-center gap-4">
-                            <a href={play} class={button}>
-                                Play it <span class="sr-only">({name})</span>
+                            <a href={live} class={button}>
+                                {liveLabel}{" "}
+                                <span class="sr-only">({name})</span>
                             </a>
                             <a href={source} class={button}>
                                 Source code{" "}
