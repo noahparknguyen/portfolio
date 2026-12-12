@@ -5,8 +5,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import chip8 from "../assets/images/chip8.png";
 import chip8LogoTest from "../assets/images/chip8-logo-test.png";
-import tallgrassHeader from "../assets/images/tallgrass-header.png";
-import tallgrassCompare from "../assets/images/tallgrass-compare.png";
+import tallgrassBanner from "../assets/images/tallgrass-banner.png";
+import tallgrassComparison from "../assets/images/tallgrass-comparison.png";
 
 interface Project {
     name: string;
@@ -44,9 +44,9 @@ const projects: Project[] = [
     },
     {
         name: "Tallgrass",
-        image: tallgrassHeader,
-        alt: "The Tallgrass header, with the name in a rounded frame over a pixel-art landscape of pine trees and mountains, and the line “Select two Pokémon, compare their stats, and pick the best fit for your team.”",
-        sideImage: tallgrassCompare,
+        image: tallgrassBanner,
+        alt: "The Tallgrass header, with a team of six Pokémon standing in a pixel-art landscape of pine trees and mountains, and links to the Compare, Type chart, and Team pages.",
+        sideImage: tallgrassComparison,
         sideAlt:
             "Jolteon and Magneton compared in FireRed and LeafGreen, with their artwork, types, abilities, and base stats side by side.",
         made: "Visualizes Pokémon stats and type matchups to help build a team.",
