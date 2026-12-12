@@ -64,8 +64,8 @@ const projects = [
         link: "tallgrass.noahpn.dev",
         when: "Dec 2026",
         bullets: [
-            "Built an Astro and Tailwind CSS site comparing two Pokémon’s stats and type matchups in any mainline game.",
-            "Rendered each comparison on Cloudflare Workers with no client-side JavaScript, from saved PokéAPI data.",
+            "Built an Astro and Tailwind CSS site to compare Pokémon stats, check type matchups, and plan a team.",
+            "Rendered every page on Cloudflare Workers with no client-side JavaScript, from saved PokéAPI data.",
         ],
     },
 ];
@@ -148,8 +148,7 @@ const skills = [
                     <article>
                         <div class="row">
                             <h3>
-                                {name} ·{" "}
-                                <a href={`https://${link}`}>{link}</a>
+                                {name} · <a href={`https://${link}`}>{link}</a>
                             </h3>
                             <p>{when}</p>
                         </div>
