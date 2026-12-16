@@ -37,6 +37,7 @@ export default defineConfig({
             weights: ["300 800"],
             styles: ["normal"],
             subsets: ["latin"],
+            display: "optional",
             fallbacks: ["sans-serif"],
         },
         {
@@ -46,6 +47,7 @@ export default defineConfig({
             weights: ["200 1000"],
             styles: ["normal"],
             subsets: ["latin"],
+            display: "optional",
             fallbacks: ["sans-serif"],
         },
         {
@@ -55,6 +57,7 @@ export default defineConfig({
             weights: [400],
             styles: ["normal"],
             subsets: ["latin"],
+            display: "optional",
             fallbacks: ["monospace"],
         },
     ],
