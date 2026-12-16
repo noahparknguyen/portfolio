@@ -59,6 +59,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
     >;
 
     const pit = document.querySelector<HTMLElement>("[data-tech-pit]");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
     if (pit) {
         const list = pit.querySelector("ul")!;
@@ -139,7 +140,19 @@ const techs: { name: string; logo: ImageMetadata }[] = [
             });
         };
 
-        draw();
+        // With reduced motion, the balls start in a pile instead of falling in.
+        const settle = () => {
+            for (
+                let i = 0;
+                i < 600 && balls.some((ball) => !ball.isSleeping);
+                i++
+            )
+                Engine.update(engine, step);
+            draw();
+        };
+
+        if (reduceMotion.matches) settle();
+        else draw();
 
         const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches
             ? Mouse.create(pit)
@@ -232,7 +245,8 @@ const techs: { name: string; logo: ImageMetadata }[] = [
                     y: Math.min(ball.position.y, height - radii[i]),
                 });
             });
-            if (inView) start();
+            if (reduceMotion.matches) settle();
+            else if (inView) start();
         }).observe(pit);
     }
 </script>

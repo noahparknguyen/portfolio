@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    src: ImageMetadata;
+    still: ImageMetadata;
+    class?: string;
+}
+
+const { src, still, class: className } = Astro.props;
+---
+
+<picture class="contents">
+    <source srcset={still.src} media="(prefers-reduced-motion: reduce)" />
+    <img
+        src={src.src}
+        alt=""
+        width={src.width}
+        height={src.height}
+        loading="lazy"
+        class={className}
+    />
+</picture>

@@ -37,7 +37,7 @@ Fix every finding before deploying, polish included. One that cannot be fixed is
 - [ ] **Keyboard:** a skip link leads past the header, and everything can be reached and used, in a sensible order, with a visible focus.
 - [ ] **Screen readers:** headings, landmarks, labels, and link names make sense on their own.
 - [ ] **Vision:** contrast, 400% zoom, and forced colours.
-- [ ] **Motion:** with reduced motion turned on, nothing moves on its own, the ball pit included.
+- [ ] **Motion:** with reduced motion turned on, nothing moves on its own, the ball pit and animated images included. The site has no button to pause the motion, which fails [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). That's on purpose: the motion gives it the fun of an old-school website.
 - [ ] **Touch:** targets are [at least 24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), or spaced apart.
 - [ ] **Browsers:** Firefox, Edge, and a phone.
 
