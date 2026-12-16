@@ -51,7 +51,7 @@ export const jobs = [
         employer: "FINTRAC",
         workplace: "Hybrid",
         when: "Jan 2024 – Apr 2024",
-        note: "Fixed various bugs in the team's codebase and API documentation.",
+        note: "Fixed bugs in the team's codebase and API documentation.",
         bullets: [
             "Wrote a Java tool, alone and from scratch, that updated API documentation from live data, cutting about 8 hours of manual work to minutes, and listed each endpoint in a JSON file so data could change without code changes.",
             "Added JUnit tests for the regex patterns that checked incoming forms, fixed bugs such as missing French translations, and built small features.",
