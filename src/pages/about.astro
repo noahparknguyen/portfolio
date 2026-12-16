@@ -1,157 +1,277 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
-import StickyNote from "../components/StickyNote.astro";
-import Highlight from "../components/Highlight.astro";
 import Polaroid from "../components/Polaroid.astro";
-import PenNote from "../components/PenNote.astro";
+import Highlight from "../components/Highlight.astro";
+import StickyNote from "../components/StickyNote.astro";
 import Scribble from "../components/Scribble.astro";
+import PenNote from "../components/PenNote.astro";
 import grad2020 from "../assets/images/grad-2020.jpg";
 import grad2026 from "../assets/images/grad-2026.jpg";
 ---
 
 <BaseLayout
     title="About – Noah Park-Nguyen"
-    description="The full journey, from 2020's high-school graduation all the way to college graduation."
+    description="Get to know me, Noah, and learn about my journey starting from the very beginning."
     colour="purple"
 >
     <PageHeading>whoami?</PageHeading>
-    <div class="max-w-2xl space-y-4 ink-box bg-paper p-6 body-text">
+    <div class="max-w-2xl space-y-6 ink-box bg-paper p-6 body-text">
+        <p class="relative">
+            Not sure if you can tell from some of the other pages on my site,
+            but I tend to be fairly{" "}
+            <PenNote note="just like my Java" side="left">
+                verbose
+            </PenNote>{" "}
+            with my writing. So if you don't want to read a full essay's worth
+            of text about my life story, just skip to the next page. It's okay,
+            it won't hurt my feelings.
+        </p>
+        <Scribble>In the beninging.</Scribble>
+        <p>
+            It all started in the wretched year known as 2020. Maybe you've
+            heard of it: a little event called the COVID-19 pandemic. I'm sure
+            for a lot of us, it put a tiny wrench in our plans.
+        </p>
         <div class="relative">
             <p>
-                In 2020, I graduated from high school with a less-than-stellar
-                transcript. The plan was fairly simple: take some{" "}
-                <Highlight>upgrading courses</Highlight> to improve my math and
-                science grades so I could get into either the HVAC or
-                electrician program at <Highlight>BCIT</Highlight>. Over the
-                next few years (while waiting for the pandemic to clear), I
-                worked at different jobs in order to save up money, studied to
-                boost my academic record, and started applying to various
-                programs.
+                For me, I was in the middle of applying to{" "}
+                <Highlight>post-secondary</Highlight> schools like{" "}
+                <Highlight>BCIT</Highlight>, where I was planning on studying to
+                become either an electrician or <Highlight>HVAC</Highlight>{" "}
+                technician. Because most trade schools are best experienced in
+                person, I decided to delay my applications until things started
+                to calm down.
             </p>
-            <StickyNote tilt={3} class="top-20 right-full mr-19">
-                BCIT (the British Columbia Institute of Technology) is a
-                well-known polytechnic school here in BC with campuses all over
-                the Metro Vancouver area.
+            <StickyNote tilt={-2} class="-top-36 right-full mr-18">
+                Post-secondary is what we here in Canada call any education
+                after high school, whether that's a university, a college, an
+                institute, or a trade school.
             </StickyNote>
-            <StickyNote tilt={2} class="top-0 left-full ml-18">
-                The school district I was from has tuition-free courses you can
-                take as an adult that allow you to upgrade your high-school
-                grades for a better transcript.
+            <StickyNote tilt={2} class="-top-20 left-full ml-18">
+                BCIT, the British Columbia Institute of Technology, is a
+                polytechnic in Metro Vancouver. It's known for hands-on programs
+                in trades, health, computing, and engineering.
+            </StickyNote>
+            <StickyNote tilt={2} class="top-30 right-full mr-18">
+                HVAC is short for heating, ventilation, and air conditioning.
+                Technicians install, maintain, and repair the systems that heat
+                and cool homes and buildings.
             </StickyNote>
         </div>
-        <Scribble>
-            I then invested that money into the stock known as TF2 crates.
-        </Scribble>
+        <Scribble>Things did not calm down.</Scribble>
+        <p class="relative">
+            While I waited, I looked at some other potential career paths. My
+            options were fairly limited since a lot of my grades were…{" "}
+            <PenNote note="except for P.E.">not great</PenNote>. I wasn't a bad
+            student, it's not like I was flunking classes, but there were
+            definitely some weak spots you could notice, especially when it came
+            to English or humanities. My best subjects were always math and
+            science, but even then I wouldn't exactly say I excelled at them. So
+            I was thinking maybe I could upgrade my math grades to try and get
+            into an engineering school.
+        </p>
         <div class="relative">
             <p>
-                But during this long waiting game, I thought back to my last
-                year in school. Apparently, I'd forgotten to hand in my elective
-                selections for my final semester, so I had to sit with my
-                counsellor and pick out a couple of{" "}
-                <PenNote note="because I was stupid" side="left">
-                    classes last minute
+                But what really caught me by surprise was the class I got my
+                highest grade in. In grade 12, I apparently forgot to hand in my
+                elective class selections for the year, so I had to meet with my
+                counsellor to pick out a couple of courses{" "}
+                <PenNote note="because I'm stoopid" side="left">
+                    last minute
                 </PenNote>
-                . This resulted in me choosing a beginner programming class as
-                my final selection. At the time, I thought nothing of it, but
-                looking back, I realized that was probably the most fun I'd had
-                in a classroom, maybe ever. So I decided to pivot. I wanted to
-                study computer science.
+                . One of those selections ended up being an intro to programming
+                class. I didn't think much of it at the beginning, but as time
+                went by, I realized I was having a blast each day. It was such a
+                strange feeling because it was probably the first and only time
+                I've actually had fun in the classroom.
             </p>
             <Polaroid
                 src={grad2020}
                 alt="Me in a blue graduation gown holding flowers in front of balloons that show 2020."
                 position="top"
                 tilt={-2}
-                class="top-1 left-full ml-17"
+                class="-top-8 left-full ml-17"
             >
                 class of 2020!
             </Polaroid>
         </div>
-        <Scribble>Computah, get me into Harvard!</Scribble>
         <div class="relative">
             <p>
-                I started applying to some universities and colleges locally.{" "}
-                <PenNote note="humblebrag">Got accepted</PenNote> into a couple.
-                But what really caught my eye was{" "}
-                <Highlight>co&#8209;op programs</Highlight>. My dad was talking
-                with his sister, and she told him about this{" "}
-                <Highlight>Algonquin</Highlight> school that is known to have a
-                pretty decent co&#8209;op program. I was excited, but Algonquin
-                is all the way across the country in{" "}
-                <Highlight>Ottawa</Highlight>. Plus, I had never even set foot
-                outside of BC. Why would I, an introverted, socially anxious
-                homebody who'd never lived away from his parents, suddenly move
-                out to live on my own to attend a school I'd never even heard
-                of? A month after applying, I was accepted and immediately
-                shipped off to Ontario.
+                It was at that moment I decided to pivot. I went up to my
+                parents and told them I wanted to study computer science, and
+                over the next couple of years, I did everything I could to
+                prepare myself. I worked a couple of part-time jobs to save up
+                money, I took some <Highlight>adult learning courses</Highlight>{" "}
+                to improve my transcript, and I started applying to as many
+                places as I could.
             </p>
-            <StickyNote tilt={-2} class="-top-10 right-full mr-18">
-                A co-op program is a common setup in Canadian schools that lets
-                you get real-world work experience in your field while you're
-                still studying.
-            </StickyNote>
-            <StickyNote tilt={-2} class="top-14 left-full ml-18">
-                Fun fact: Algonquin College is named after the First Nations
-                people of the Ottawa Valley. "Algonquin" may come from a
-                Maliseet word meaning "they are our relatives."
-            </StickyNote>
-            <StickyNote tilt={2} class="top-52 right-full mr-17">
-                To all you non-Canadians out there, Ottawa is the capital of
-                Canada. Not Toronto, not Vancouver, Ottawa. The name also comes
-                from an Algonquin word meaning "to trade."
+            <StickyNote tilt={-2} class="-top-6 right-full mr-18">
+                Adult learning courses are high-school courses that BC school
+                districts can offer adults for free, even ones who've already
+                graduated, so they can upgrade their marks.
             </StickyNote>
         </div>
+        <Scribble>Computah, get me into Harvard.</Scribble>
+        <div class="relative">
+            <p>
+                During this time, my dad was talking with his sister about my
+                interest in coding, and she recommended to him this school
+                called <Highlight>Algonquin</Highlight>. An applied arts and
+                tech school that was known for their appealing{" "}
+                <Highlight>co&#8209;op program</Highlight>. I didn't think that
+                much of it since the school was located in{" "}
+                <Highlight>Ottawa</Highlight>, all the way across the country.
+                Why would someone like me, living in BC, all of a sudden move
+                out of the province to a city I'd never set foot in, to attend a
+                school I'd never heard of so I could study something I just
+                recently remembered I liked?
+            </p>
+            <StickyNote tilt={-2} class="-top-23 left-full ml-18">
+                Algonquin College is named after the Algonquin people, the First
+                Nations who first lived in the Ottawa Valley. The name may come
+                from a Maliseet word meaning "they are our relatives."
+            </StickyNote>
+            <StickyNote tilt={2} class="top-8 right-full mr-18">
+                Co-op programs mix school terms with full-time, paid work terms
+                in your field, so you graduate with real work experience.
+                They're common at Canadian colleges and universities.
+            </StickyNote>
+            <StickyNote tilt={2} class="top-45 left-full ml-18">
+                Ottawa is the capital of Canada. Not Toronto, not Vancouver,
+                Ottawa. Its name likely comes from adàwe, an Algonquin word
+                about trading, after the area's long history of trade along the
+                river.
+            </StickyNote>
+        </div>
+        <p>A week later, I got accepted, and off to Ontario I went.</p>
         <Scribble>Let's go Wolves!</Scribble>
-        <p>
-            At Algonquin, I learned a lot, not just about computer science, but
-            about myself as well. I'd always thought that I would be a
-            procrastinator, that I just didn't have the discipline to turn in my
-            work on time, and that I would be pulling all-nighters. Not the
-            case. Apparently, when you get to work on something you're
-            interested and invested in, you actually want to get stuff done.
+        <p class="relative">
+            I feel like this is the part of the story where I'm supposed to talk
+            about my{" "}
+            <PenNote note="more like snuggles and friendships" side="left">
+                struggles and hardships
+            </PenNote>
+            . Where I talk about what it was like moving away from my family and
+            living out on my own for the first time. Where I talk about all the
+            challenges I went through at school, studying for exams all day and
+            working on assignments{" "}
+            <PenNote note="I mean, I did do those things anyway">
+                all night
+            </PenNote>
+            .
         </p>
-        <Scribble>Who knew?</Scribble>
+        <p>
+            Yeah, that didn't really happen. As soon as the first day of classes
+            started, I was having a blast. Sure, it did take some time to get
+            used to being away from home, but as an introverted homebody who had
+            to share a space with three brothers, getting my own place was a
+            dream come true. I couldn't believe how quiet things were, I slept
+            like a baby every night.
+        </p>
+        <Scribble>Honk shoo mimimi.</Scribble>
+        <p>
+            As for my college experience, it was amazing. Who knew that taking
+            courses you're actually interested and invested in would make you
+            want to study and eliminate the urge to procrastinate?
+        </p>
+        <div class="relative">
+            <p>
+                I learned about coding, Java, operating systems,{" "}
+                <Highlight>enterprise applications</Highlight>, system
+                architecture, software design, and{" "}
+                <Highlight>all three Cs</Highlight>. There was so much variety
+                here that I don't think I was bored for even a second.
+            </p>
+            <StickyNote tilt={-2} class="-top-24 right-full mr-18">
+                Enterprise applications are software built for organizations
+                rather than individual people, like systems that run payroll,
+                track inventory, or manage customer records.
+            </StickyNote>
+            <StickyNote tilt={2} class="-top-17 left-full ml-18">
+                The three Cs: C, C++, and C#. Programming languages with nearly
+                the same name. C came first, C++ was built on top of it, and C#
+                is Microsoft's language in the same family.
+            </StickyNote>
+        </div>
+        <Scribble>Well… except for assembly.</Scribble>
+        <p class="relative">
+            Outside of class, I'd usually head over to the open gyms and play
+            some volleyball. It was there where I made most of my connections. I
+            used to play in middle school and high school, even on a couple of
+            club teams. So jumping back into it years later and meeting a ton of
+            new people because of it was a{" "}
+            <PenNote note="except for my poor knees" side="left">
+                great feeling
+            </PenNote>
+            .
+        </p>
+        <p>
+            I even got to work at a couple of places thanks to that
+            oh-so-helpful co&#8209;op. I got to see what it was like to be a
+            real developer working with clients, building apps and internal
+            tools. I'll never forget those experiences.
+        </p>
         <div class="relative">
             <Polaroid
                 src={grad2026}
                 alt="Mimi the cat looking at me proudly in front of my Algonquin College diploma."
                 tilt={3}
-                class="top-12 left-full ml-18"
+                class="-top-7 left-full ml-18"
             >
                 she's so proud :)
             </Polaroid>
             <p>
-                Oh yeah, I guess I did learn some computer stuff too. I learned
-                a ton about coding, software design, and system architecture. If
-                I had to pick the lesson I think stuck with me the most, it
-                would be this: the vast majority of software is{" "}
-                <PenNote note="unless you vibe code" side="left">
-                    made with intent
-                </PenNote>{" "}
-                (even when it's poorly designed). You might find yourself
-                asking: why does this programming language have this feature? Or
-                why does this software use this framework? With enough
-                experience, you can discover why something was built the way it
-                was, just through intuition. It's honestly a great exercise,
-                especially when preparing for stuff like{" "}
-                <Highlight>technical interviews</Highlight>. Flexing your
-                deductive reasoning is a good way to improve your
-                problem-solving skills, which matter a lot in computer science.
+                Three and a half years went by like a breeze. I graduated with
+                my <Highlight>advanced diploma</Highlight>, just over a year's
+                worth of professional experience, and a big ole stamp that says
+                honours.
             </p>
-            <StickyNote tilt={3} class="-bottom-22 right-full mr-19">
-                Technical interviews for software jobs usually have you answer
-                questions about a language or tool, or code a solution with data
-                structures and algorithms.
+            <StickyNote tilt={-2} class="-top-15 right-full mr-18">
+                An advanced diploma is an Ontario college credential that takes
+                three years (six semesters) of full-time study, one step up from
+                a two-year diploma, one step down from a bachelor's.
             </StickyNote>
         </div>
+        <Scribble>Can't forget about the debt as well.</Scribble>
         <p class="relative">
-            In fact, you could probably apply this lesson to other things in
-            life as well. Your past experiences will dictate how you navigate
-            the tough decisions you'll eventually encounter. Being aware of how
-            you make choices and come to conclusions can make you realize things
-            about yourself you may{" "}
-            <PenNote note="okay Master Oogway">never have known</PenNote>.
+            I feel like I should end off with some words of wisdom. But I don't
+            really have any because most wisdom comes from overcoming something,
+            and I didn't overcome anything, I just had fun. Maybe that's the
+            lesson here.{" "}
+            <PenNote note="Have fun" side="left">
+                Have fun
+            </PenNote>
+            .
+        </p>
+        <Scribble>Have fun.</Scribble>
+        <p>
+            On a more serious note, the reason why I was able to transition so
+            smoothly into a new environment was because I had an amazing support
+            system around me. My family was super stoked I found something I
+            wanted to do for a living, and my aunt, who recommended Algonquin to
+            me, also lived in Ottawa, so I wasn't completely all on my own.
+        </p>
+        <p>
+            I know not everyone will have that same privilege as me, which is
+            why I've made it a personal mission of mine to always support the
+            people around me as much as I physically can. Whether that be new
+            developers who feel like they're falling behind, or coworkers who
+            need a boost in morale. I hope to be someone who uplifts others to
+            be their best because I had people do the same for me.
+        </p>
+        <Scribble>:)</Scribble>
+        <p class="relative">
+            So that's my story on how I got to where I am today. Hopefully it
+            wasn't{" "}
+            <PenNote note="I wasn't kidding with being verbose" side="left">
+                too boring
+            </PenNote>{" "}
+            to get through. Like I said, if you're someone who's early in their
+            computer science journey and needs support or guidance, I'm all
+            ears. In a world of AI taking over and layoffs aplenty, now more
+            than ever, it's important to support one another in this{" "}
+            <PenNote note="it'll be fine">treacherous time</PenNote>.
         </p>
     </div>
 </BaseLayout>
