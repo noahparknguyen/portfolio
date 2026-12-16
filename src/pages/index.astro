@@ -96,12 +96,7 @@ const stats = [
                                 height={spotify.height}
                                 class="w-20 shrink-0"
                             />
-                            <span class="noscript:hidden">
-                                Dropping needle…
-                            </span>
-                            <span class="hidden noscript:inline">
-                                Needs JavaScript to spin.
-                            </span>
+                            Dropping needle…
                         </span>
                     </Fragment>
                 </Widget>
@@ -121,12 +116,7 @@ const stats = [
         <div class="grid xl:col-start-3 xl:row-start-2">
             <LastPlayedGame server:defer>
                 <Widget slot="fallback" label="Last played game">
-                    <Fragment slot="below">
-                        <span class="noscript:hidden">Raising Steam…</span>
-                        <span class="hidden noscript:inline">
-                            Needs JavaScript to boot up.
-                        </span>
-                    </Fragment>
+                    <Fragment slot="below">Raising Steam…</Fragment>
                 </Widget>
             </LastPlayedGame>
         </div>
