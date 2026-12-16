@@ -6,94 +6,68 @@ import Scribble from "../components/Scribble.astro";
 import UsesList, { type Item } from "../components/UsesList.astro";
 import zed from "../assets/logos/zed.svg";
 import obsidian from "../assets/logos/obsidian.svg";
-import firefox from "../assets/logos/firefox.svg";
 import bruno from "../assets/logos/bruno.png";
-import thorium from "../assets/logos/thorium.png";
 import openTabletDriver from "../assets/logos/opentabletdriver.png";
 import scoop from "../assets/logos/scoop.svg";
 import ubuntu from "../assets/logos/ubuntu.svg";
-import git from "../assets/logos/git.svg";
 import java from "../assets/logos/java.svg";
 import javascript from "../assets/logos/javascript.svg";
-import astro from "../assets/logos/astro.svg";
-import tailwind from "../assets/logos/tailwind.svg";
-import vite from "../assets/logos/vite.svg";
-import rust from "../assets/logos/rust.svg";
+import zsh from "../assets/logos/zsh.svg";
+import c from "../assets/logos/c.svg";
 
-const software: { heading: string; items: Item[] }[] = [
+const software: {
+    heading: string;
+    items: Item[];
+    also: { name: string; href: string }[];
+}[] = [
     {
         heading: "Apps",
         items: [
             {
                 name: "Zed",
                 href: "https://zed.dev",
-                why: "My code editor of choice. Very fast, very simple, and very clean.",
+                why: "My everyday code editor, and a better way of pronouncing Z, eh.",
                 logo: { src: zed, side: "right", class: "-top-10 mx-36" },
-            },
-            {
-                name: "Neovim",
-                href: "https://neovim.io",
-                why: "Where I'm learning Vim, one keybinding at a time.",
             },
             {
                 name: "IntelliJ IDEA",
                 href: "https://www.jetbrains.com/idea/",
-                why: "Honestly, the best way to code in Java.",
+                why: "The best Java IDE that eclipsed the rest (get it?).",
             },
             {
                 name: "Obsidian",
                 href: "https://obsidian.md",
-                why: "My main note-taking app. All the plugins make it super customizable.",
+                why: "My note-taking app. A few more pieces and we can reach the Nether.",
                 logo: { src: obsidian, side: "left", class: "-top-12 mx-20" },
-            },
-            {
-                name: "Firefox",
-                href: "https://www.firefox.com/",
-                why: "My go-to browser.",
-                logo: { src: firefox, side: "right", class: "top-4 mx-18" },
-            },
-            {
-                name: "Bitwarden",
-                href: "https://bitwarden.com",
-                why: "Keeps all my passwords in one place. Free and open source, too.",
             },
             {
                 name: "ONLYOFFICE",
                 href: "https://www.onlyoffice.com",
-                why: "I needed an alternative to Microsoft 365 that wasn't a million dollars a year.",
+                why: "Nice and simple. Also, I didn't want to pay a million dollars a year for Microsoft 365.",
             },
             {
                 name: "Bruno",
                 href: "https://www.usebruno.com",
-                why: "For testing APIs. I love how everything is stored locally in plain text.",
-                logo: { src: bruno, side: "left", class: "-top-2 mx-40" },
-            },
-            {
-                name: "Thorium Reader",
-                href: "https://thorium.edrlab.org/en/",
-                why: "For e-books, on the rare occasion I actually read something.",
-                logo: { src: thorium, side: "right", class: "top-2 mx-44" },
+                why: "The easiest way to test your APIs. I'll talk about Bruno all day.",
+                logo: { src: bruno, side: "right", class: "-top-2 mx-40" },
             },
             {
                 name: "OpenTabletDriver",
                 href: "https://opentabletdriver.net",
-                why: "I'm not a huge fan of the official drivers for drawing tablets. This one is easy to set up and use.",
+                why: "It's so much easier to trace code by drawing it out.",
                 logo: {
                     src: openTabletDriver,
                     side: "left",
                     class: "top-2 mx-16",
                 },
             },
-            {
-                name: "7-Zip",
-                href: "https://www.7-zip.org",
-                why: "Sorry, WinRAR. It's nothing personal.",
-            },
-            {
-                name: "Steam",
-                href: "https://store.steampowered.com",
-                why: "Obviously.",
-            },
+        ],
+        also: [
+            { name: "Firefox", href: "https://www.firefox.com/" },
+            { name: "Steam", href: "https://store.steampowered.com" },
+            { name: "7-Zip", href: "https://www.7-zip.org" },
+            { name: "Thorium Reader", href: "https://thorium.edrlab.org/en/" },
+            { name: "Neovim", href: "https://neovim.io" },
         ],
     },
     {
@@ -102,81 +76,38 @@ const software: { heading: string; items: Item[] }[] = [
             {
                 name: "Scoop",
                 href: "https://scoop.sh",
-                why: "How I install, update, and remove most of my apps. It's easy to manage and keeps everything nice and clean.",
+                why: "How I keep installs clean on the Windows side of things.",
                 logo: { src: scoop, side: "right", class: "-top-14 mx-24" },
-            },
-            {
-                name: "WinGet",
-                href: "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
-                why: "For everything that needs a proper installer.",
-            },
-            {
-                name: "JetBrains Toolbox",
-                href: "https://www.jetbrains.com/toolbox-app/",
-                why: "Installs all my JetBrains stuff without the mess.",
-            },
-            {
-                name: "PowerToys",
-                href: "https://learn.microsoft.com/en-us/windows/powertoys/",
-                why: "Fills in the little gaps in Windows.",
-            },
-            {
-                name: "Kopia",
-                href: "https://kopia.io",
-                why: "For backups. It only saves what's changed, so they stay nice and small.",
             },
             {
                 name: "Ubuntu",
                 href: "https://ubuntu.com",
-                why: "A gateway Linux OS for a Windows head like me.",
-                logo: { src: ubuntu, side: "left", class: "-top-32 mx-40" },
+                why: "My WSL install, and a nice gateway Linux OS for a Windows head like me.",
+                logo: { src: ubuntu, side: "left", class: "-top-16 mx-40" },
             },
             {
-                name: "apt",
-                href: "https://wiki.debian.org/Apt",
-                why: "Same reason as Scoop, just for Ubuntu.",
+                name: "Zsh, Starship, and fzf",
+                why: "My terminal setup. Zsh for auto-complete, Starship for its speed, and fzf for history searching.",
+                logo: { src: zsh, side: "right", class: "-top-4 mx-32" },
+            },
+        ],
+        also: [
+            {
+                name: "WinGet",
+                href: "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
             },
             {
-                name: "Git",
-                href: "https://git-scm.com",
-                why: "Self-explanatory.",
-                logo: { src: git, side: "right", class: "-top-24 mx-40" },
+                name: "PowerToys",
+                href: "https://learn.microsoft.com/en-us/windows/powertoys/",
             },
             {
                 name: "Windows Terminal",
                 href: "https://learn.microsoft.com/en-us/windows/terminal/",
-                why: "Where all my shells live, Ubuntu included.",
             },
-            {
-                name: "Zsh",
-                href: "https://www.zsh.org",
-                why: "Chosen for its auto-completion and customizability.",
-            },
-            {
-                name: "Starship",
-                href: "https://starship.rs",
-                why: "For its speed.",
-            },
-            {
-                name: "fzf",
-                href: "https://github.com/junegunn/fzf",
-                why: "Ctrl+R to search my command history.",
-            },
-            {
-                name: "ripgrep",
-                href: "https://github.com/BurntSushi/ripgrep",
-                why: "Searches through code way faster than grep.",
-            },
-            {
-                name: "fd",
-                href: "https://github.com/sharkdp/fd",
-                why: "Like find, but simpler and faster.",
-            },
-            {
-                name: "jq",
-                href: "https://jqlang.org",
-                why: "For reading JSON from APIs.",
-            },
+            { name: "Git", href: "https://git-scm.com" },
+            { name: "ripgrep", href: "https://github.com/BurntSushi/ripgrep" },
+            { name: "fd", href: "https://github.com/sharkdp/fd" },
+            { name: "jq", href: "https://jqlang.org" },
         ],
     },
     {
@@ -185,108 +116,60 @@ const software: { heading: string; items: Item[] }[] = [
             {
                 name: "Java",
                 href: "https://openjdk.org",
-                why: "My main programming language, and the first one I really learned. You never forget your first.",
+                why: "My main programming language. Java enjoyers, where you at?",
                 logo: { src: java, side: "left", class: "-top-4 mx-24" },
             },
             {
-                name: "Maven",
-                href: "https://maven.apache.org",
-                why: "My build tool. I like to keep things simple.",
-            },
-            {
-                name: "Spring Boot",
-                href: "https://spring.io/projects/spring-boot",
-                why: "My backend framework of choice.",
+                name: "Spring Boot, PostgreSQL, and Maven",
+                why: "My backend stack. An easy yet effective way of developing full enterprise apps.",
             },
             {
                 name: "JavaScript",
                 href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-                why: "Handles all my web development.",
+                why: "You can't be a web developer without it, although sometimes I wish you could.",
                 logo: { src: javascript, side: "right", class: "-top-6 mx-36" },
-            },
-            {
-                name: "Node.js",
-                href: "https://nodejs.org",
-                why: "Runs my JavaScript outside the browser.",
-            },
-            {
-                name: "fnm",
-                href: "https://github.com/Schniz/fnm",
-                why: "Keeps Node.js up to date.",
-            },
-            {
-                name: "pnpm",
-                href: "https://pnpm.io",
-                why: "Keeps things clean.",
-            },
-            {
-                name: "Astro",
-                href: "https://astro.build",
-                why: "What this site is built with.",
-                logo: { src: astro, side: "left", class: "-top-8 mx-40" },
-            },
-            {
-                name: "Tailwind CSS",
-                href: "https://tailwindcss.com",
-                why: "What this site is styled with.",
-                logo: { src: tailwind, side: "right", class: "top-0 mx-20" },
-            },
-            {
-                name: "Vite",
-                href: "https://vite.dev",
-                why: "What this site is bundled with.",
-                logo: { src: vite, side: "left", class: "top-8 mx-16" },
-            },
-            {
-                name: "Cloudflare Workers",
-                href: "https://workers.cloudflare.com",
-                why: "Hosts this site and all my other projects.",
-            },
-            {
-                name: "PostgreSQL",
-                href: "https://www.postgresql.org",
-                why: "My preferred database. Pairs nicely with Spring Boot.",
             },
             {
                 name: "C",
                 href: "https://www.open-std.org/jtc1/sc22/wg14/",
-                why: "What I'm learning right now. My CHIP-8 emulator is written in it.",
+                why: "I hope to get my C skills on par with my Java skills someday.",
+                logo: { src: c, side: "left", class: "-top-6 mx-36" },
             },
             {
-                name: "GCC, clangd, GNU Make, CMake, GDB, and Valgrind",
-                why: "Standard procedure.",
+                name: "Cloudflare Workers",
+                href: "https://workers.cloudflare.com",
+                why: "How I currently host all my projects.",
             },
-            {
-                name: "Python",
-                href: "https://www.python.org",
-                why: "I feel like it's become an essential language to know.",
-            },
-            {
-                name: "uv",
-                href: "https://docs.astral.sh/uv/",
-                why: "Keeps Python and its packages in check. Ridiculously fast, too.",
-            },
-            {
-                name: "Rust",
-                href: "https://www.rust-lang.org",
-                why: "For when speed matters. I'll dive in once I've brushed up on data structures and algorithms.",
-                logo: { src: rust, side: "left", class: "-top-2 mx-32" },
-            },
+        ],
+        also: [
+            { name: "Node.js", href: "https://nodejs.org" },
+            { name: "pnpm", href: "https://pnpm.io" },
+            { name: "Python", href: "https://www.python.org" },
+            { name: "uv", href: "https://docs.astral.sh/uv/" },
         ],
     },
 ];
 
 const hardware: Item[] = [
-    { name: "Lenovo ThinkPad", why: "The laptop in question." },
-    { name: "Varmilo VA108M", why: "My gaming keyboard." },
-    { name: "Logitech G PRO Wireless", why: "My gaming mouse." },
-    { name: "Wacom Intuos Pen & Touch", why: "My drawing tablet." },
+    { name: "Lenovo ThinkPad", why: "My laptop, going on four years now." },
+    {
+        name: "Varmilo VA108M",
+        why: "My gaming keyboard for whenever I need a full-sized layout.",
+    },
+    {
+        name: "Logitech G PRO Wireless",
+        why: "My gaming mouse. I just use it as a regular mouse, though.",
+    },
+    {
+        name: "Wacom Intuos Pen & Touch",
+        why: "My drawing tablet for when I need to write down notes or draw out diagrams.",
+    },
 ];
 ---
 
 <BaseLayout
     title="Uses – Noah Park-Nguyen"
-    description="The software and hardware I use, and why I picked them."
+    description="Every single tool in my toolkit. All the software and hardware I actively use in my workflow."
     colour="orange"
 >
     <PageHeading>Tools of the trade!</PageHeading>
@@ -301,41 +184,58 @@ const hardware: Item[] = [
         <section class="space-y-4">
             <h2 class="pixel-label">House rules</h2>
             <p>
-                <Highlight>Free is king.</Highlight> I'm not against folks
-                trying to make a living. I just don't like managing
-                subscriptions, especially when I take a break from using one and
-                it feels like I'm just wasting money.
+                <Highlight>Free for me.</Highlight> I'm not against people
+                trying to make some cash. It's just that, in the world of tech,
+                if there's a program or tool that costs money, chances are
+                there's some free alternative out there that's just as good.
             </p>
             <p>
-                <Highlight>Open source when possible.</Highlight> It's nice
-                being able to see exactly what you're downloading. It's also a
-                great feeling when you get to use something and actually own it.
+                <Highlight>Open sesame.</Highlight> A program being open source
+                can do a lot. In most cases, once you download it, you get to
+                own it. If something's broken, it's easy to roll back to a
+                previous version, or send in feedback for fixes.
             </p>
             <p>
-                <Highlight>Don't leave any mess.</Highlight> I like to play
-                around with new software a lot, and all that installing and
-                uninstalling tends to pile up. Deleting something should remove
-                everything, without a trace.
+                <Highlight>Don't mess with me.</Highlight> I play around with a
+                ton of new tools and software. All that installing, updating,
+                and removing tends to leave a mess. Deleting something should
+                remove it without a trace.
             </p>
             <Scribble>This is how I pick out friends as well.</Scribble>
         </section>
-        {software.map(({ heading, items }) => (
+        {software.map(({ heading, items, also }) => (
             <section class="space-y-4">
                 <h2 class="pixel-label">{heading}</h2>
                 <UsesList items={items} />
+                <p>
+                    <span class="font-bold">Also:</span>{" "}
+                    {also.map(({ name, href }, i) => (
+                        <Fragment>
+                            <a href={href} class="link">
+                                {name}
+                            </a>
+                            {i < also.length - 2
+                                ? ", "
+                                : i === also.length - 2
+                                  ? ", and "
+                                  : "."}
+                        </Fragment>
+                    ))}
+                </p>
             </section>
         ))}
         <section class="space-y-4">
             <h2 class="pixel-label">Desk</h2>
             <p>
-                I used to be a big accessory person: three monitors, a huge
-                mechanical keyboard, and all these other gadgets I thought made
-                me more efficient.
+                I used to be a big accessory person: three huge monitors,
+                multiple mechanical keyboards, and all these other fancy gadgets
+                I thought made me more efficient.
             </p>
             <p>
-                Now I barely have anything at my desk. I do everything on my
-                laptop, which means I can work the exact same way at home, at a
-                cafe, or while visiting family.
+                After moving to Ottawa for school and leaving all my stuff
+                behind, I figured out how to work just as effectively with only
+                my laptop. Now I can work the exact same way wherever I go,
+                whether that be at home, at a café, or on a plane.
             </p>
             <Scribble>
                 That leaves room for more important things, like my Wii U.
