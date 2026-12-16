@@ -48,7 +48,7 @@ The W3C's [easy checks](https://www.w3.org/WAI/test-evaluate/easy-checks/) expla
 Test the built site, with `pnpm build` and `pnpm preview`. Stop the dev server first, since a build breaks its fonts.
 
 - [ ] **Pages:** every page loads, with its fonts and images.
-- [ ] **Not found:** an unknown address returns the 404 page, with a 404 status.
+- [ ] **Not found:** an unknown address and `/exports/full-resume` return the 404 page, with a 404 status.
 - [ ] **Widgets:** the clock, weather, song, and game load.
 - [ ] **Headers:** the security headers are sent, and the browser console shows no errors.
 - [ ] **Speed:** page sizes and response times have not jumped.

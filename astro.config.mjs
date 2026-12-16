@@ -5,6 +5,27 @@ import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
+// The pages in src/exports are for making the PDF and images by hand. They're
+// only served by the dev server, so the built site doesn't have them.
+/** @type {import("astro").AstroIntegration} */
+const exportPages = {
+    name: "export-pages",
+    hooks: {
+        "astro:config:setup": ({ command, injectRoute }) => {
+            if (command !== "dev") return;
+            for (const page of ["full-resume", "share-images", "banner"]) {
+                injectRoute({
+                    pattern: `/exports/${page}`,
+                    entrypoint: new URL(
+                        `./src/exports/${page}.astro`,
+                        import.meta.url,
+                    ),
+                });
+            }
+        },
+    },
+};
+
 const secret = envField.string({
     context: "server",
     access: "secret",
@@ -15,7 +36,7 @@ const secret = envField.string({
 export default defineConfig({
     site: "https://noahpn.dev",
     adapter: cloudflare({ imageService: "compile" }),
-    integrations: [sitemap()],
+    integrations: [sitemap(), exportPages],
     session: false,
     // Astro writes this policy into each page, with hashes for its own scripts
     // and styles. frame-ancestors only works as a header, so it's in public/_headers.
