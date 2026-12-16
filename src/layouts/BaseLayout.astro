@@ -10,10 +10,15 @@ interface Props {
     title: string;
     description?: string;
     colour: Highlighter;
+    canonical?: null;
 }
 
 const { title, description, colour } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Null leaves the canonical out, for the 404 page, which has no address of its own.
+const canonical =
+    Astro.props.canonical === null
+        ? undefined
+        : new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en-CA">
@@ -26,9 +31,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
         {description && <meta name="description" content={description} />}
-        <link rel="canonical" href={canonical} />
+        {canonical && <link rel="canonical" href={canonical} />}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonical} />
+        {canonical && <meta property="og:url" content={canonical} />}
         <meta property="og:title" content={title} />
         {description && (
             <meta property="og:description" content={description} />
