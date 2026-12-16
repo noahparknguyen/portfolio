@@ -17,6 +17,29 @@ export default defineConfig({
     adapter: cloudflare({ imageService: "compile" }),
     integrations: [sitemap()],
     session: false,
+    // Astro writes this policy into each page, with hashes for its own scripts
+    // and styles. frame-ancestors only works as a header, so it's in public/_headers.
+    security: {
+        csp: {
+            directives: [
+                "default-src 'none'",
+                "img-src 'self' https://i.scdn.co https://shared.akamai.steamstatic.com",
+                "font-src 'self'",
+                "connect-src 'self' https://api.open-meteo.com",
+                "base-uri 'none'",
+                "form-action 'none'",
+            ],
+            styleDirective: {
+                resources: [
+                    { resource: "'self'", kind: "element" },
+                    // For the style attributes, such as each page's colour.
+                    { resource: "'unsafe-inline'", kind: "attribute" },
+                ],
+            },
+        },
+    },
+    // The site has no Markdown code blocks, and Shiki's inline styles would break the policy.
+    markdown: { syntaxHighlight: false },
     env: {
         schema: {
             SPOTIFY_CLIENT_ID: secret,
