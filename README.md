@@ -33,4 +33,4 @@ Every font, icon, logo, image, and inspiration is credited on the [colophon](htt
 
 All animated images featured on this website remain the intellectual property of their respective copyright holders, including HAL Laboratory & Nintendo (_Kirby 64: The Crystal Shards_), Maddy Makes Games (_Celeste_), Edmund McMillen (_The Binding of Isaac_), and Team Cherry (_Hollow Knight: Silksong_, fan animation by [KTholeStudios](https://www.youtube.com/@KTholeStudios)). All media is used strictly for non-commercial tribute.
 
-The screenshot above shows the cover art of _Mint Jams_ by Casiopea (Alfa Records) and _Slay the Spire_ (Mega Crit), which belong to their owners.
+The screenshot above shows the cover art of _Mint Jams_ by Casiopea (Alfa Records) and _Celeste_ (Maddy Makes Games), which belong to their owners.
