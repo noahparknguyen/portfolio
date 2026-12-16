@@ -1,18 +1,13 @@
 ---
-import AnimatedImage from "./AnimatedImage.astro";
 import Badge from "./Badge.astro";
 import astroLogo from "../assets/logos/astro.svg";
 import tailwindLogo from "../assets/logos/tailwind.svg";
 import viteLogo from "../assets/logos/vite.svg";
 import indiewebLogo from "../assets/logos/indieweb.svg";
 import kirby from "../assets/animations/kirby-cute.webp";
-import kirbyStill from "../assets/animations/kirby-cute-still.webp";
 import madeline from "../assets/animations/celeste-madeline.webp";
-import madelineStill from "../assets/animations/celeste-madeline-still.webp";
 import isaac from "../assets/animations/isaac-thumbs-up.webp";
-import isaacStill from "../assets/animations/isaac-thumbs-up-still.webp";
 import hornet from "../assets/animations/silksong-hornet.webp";
-import hornetStill from "../assets/animations/silksong-hornet-still.webp";
 import { contact } from "../lib/resume";
 
 const links = [
@@ -27,10 +22,9 @@ const links = [
     <ul role="list" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <li>
             <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
-                Made{" "}
-                <span class="motion-safe:animate-reveal-quarter">with</span>
+                Made <span class="animate-reveal-quarter">with</span>
                 <br />
-                <span class="motion-safe:animate-reveal-half">Astro</span>
+                <span class="animate-reveal-half">Astro</span>
             </Badge>
         </li>
         <li>
@@ -41,7 +35,7 @@ const links = [
             >
                 <span
                     slot="art"
-                    class="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_40%,rgb(255_255_255/0.85)_50%,transparent_60%)] bg-size-[250%_100%] bg-no-repeat motion-safe:animate-shine"
+                    class="pointer-events-none absolute inset-0 animate-shine bg-[linear-gradient(110deg,transparent_40%,rgb(255_255_255/0.85)_50%,transparent_60%)] bg-size-[250%_100%] bg-no-repeat"
                     aria-hidden="true"
                 />
                 Styled with
@@ -69,7 +63,7 @@ const links = [
                 Bundled by
                 <br />
                 <span
-                    class="inline-block border-y-3 border-l-4 border-y-transparent border-l-current motion-safe:animate-blink"
+                    class="inline-block animate-blink border-y-3 border-l-4 border-y-transparent border-l-current"
                     aria-hidden="true"
                 />
                 Vite
@@ -79,8 +73,8 @@ const links = [
             <Badge label="Kirby">
                 <span
                     slot="art"
-                    class="absolute inset-0 bg-(image:--kirby-still) bg-size-[20px_22px] motion-safe:animate-kirby-drift motion-safe:bg-(image:--kirby)"
-                    style={`--kirby: url(${kirby.src}); --kirby-still: url(${kirbyStill.src})`}
+                    class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
+                    style={`background-image: url(${kirby.src})`}
                     aria-hidden="true"
                 />
             </Badge>
@@ -95,9 +89,12 @@ const links = [
                     {Array.from({ length: 12 }, () => (
                         <span>🍓</span>
                     ))}
-                    <AnimatedImage
-                        src={madeline}
-                        still={madelineStill}
+                    <img
+                        src={madeline.src}
+                        alt=""
+                        width={madeline.width}
+                        height={madeline.height}
+                        loading="lazy"
                         class="col-start-4 row-span-2 row-start-1 h-5.75 w-auto"
                     />
                 </span>
@@ -105,10 +102,13 @@ const links = [
         </li>
         <li>
             <Badge colour="mint" font="pixel">
-                <AnimatedImage
+                <img
                     slot="art"
-                    src={isaac}
-                    still={isaacStill}
+                    src={isaac.src}
+                    alt=""
+                    width={isaac.width}
+                    height={isaac.height}
+                    loading="lazy"
                     class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
                 />
                 We <span aria-hidden="true">❤️</span>
@@ -119,15 +119,17 @@ const links = [
         </li>
         <li>
             <Badge
-                colour="purple"
                 font="pixel"
                 label="Silksong"
-                class="after:pointer-events-none after:absolute after:inset-px after:border-2 after:border-dotted after:border-paper motion-safe:animate-rave motion-safe:after:animate-bulbs"
+                class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
             >
-                <AnimatedImage
+                <img
                     slot="art"
-                    src={hornet}
-                    still={hornetStill}
+                    src={hornet.src}
+                    alt=""
+                    width={hornet.width}
+                    height={hornet.height}
+                    loading="lazy"
                     class="h-4.75 w-auto shrink-0"
                 />
                 oh yeah
