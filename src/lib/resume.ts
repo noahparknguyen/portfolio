@@ -80,7 +80,7 @@ export const projects = [
     },
 ];
 
-// The full list, as the PDF shows it. The page picks a few of these.
+// The full list, as the PDF shows it. The resume page picks a few of these.
 export const skills = [
     {
         heading: "Languages",
@@ -116,9 +116,7 @@ export const skills = [
     },
     { heading: "Practices", items: ["Agile", "Scrum", "CI/CD"] },
     { heading: "Spoken", items: ["English", "French (basic)"] },
-] as const;
-
-export type Skill = (typeof skills)[number]["items"][number];
+];
 
 export const education = {
     credential:

@@ -7,14 +7,7 @@ import MapPin from "../assets/icons/contact/map-pin.svg";
 import Mail from "../assets/icons/contact/mail.svg";
 import GitHub from "../assets/logos/github.svg";
 import linkedin from "../assets/logos/linkedin.png";
-import {
-    title,
-    location,
-    contact,
-    jobs,
-    education,
-    type Skill,
-} from "../lib/resume";
+import { title, location, contact, jobs, education } from "../lib/resume";
 
 const contactList = [
     { icon: MapPin, label: location },
@@ -27,8 +20,7 @@ const contactList = [
     { icon: GitHub, label: contact.github.label, href: contact.github.href },
 ];
 
-// A few skills from the full list in src/lib/resume.ts, in short groups.
-const skills: { heading: string; items: Skill[] }[] = [
+const skills = [
     {
         heading: "Backend",
         items: ["Java", "Spring Boot", "Node.js", "PostgreSQL"],

@@ -22,7 +22,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 - **Uses page:** only tools used in more than one place. A tool that only one project uses stays off.
 - **Home page:** the ball pit, if the tool is part of the current stack.
-- **Resume:** if the tool is a skill to list, the full list in `src/lib/resume.ts`, which the PDF shows, and the resume page's short groups if it belongs there. The page can only list skills from the full list. Then [export the PDF](#exporting) again.
+- **Resume:** if the tool is a skill to list, the full list in `src/lib/resume.ts`, which the PDF shows, and the resume page's short groups if it belongs there. Then [export the PDF](#exporting) again.
 - **Colophon:** the logo's credit, if the tool's logo is shown.
 
 ## What I'm doing changes
