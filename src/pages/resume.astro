@@ -7,27 +7,28 @@ import MapPin from "../assets/icons/contact/map-pin.svg";
 import Mail from "../assets/icons/contact/mail.svg";
 import GitHub from "../assets/logos/github.svg";
 import linkedin from "../assets/logos/linkedin.png";
+import {
+    title,
+    location,
+    contact,
+    jobs,
+    education,
+    type Skill,
+} from "../lib/resume";
 
-const contact = [
-    { icon: MapPin, label: "British Columbia, Canada" },
-    {
-        icon: Mail,
-        label: "noahparknguyen@gmail.com",
-        href: "mailto:noahparknguyen@gmail.com",
-    },
+const contactList = [
+    { icon: MapPin, label: location },
+    { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
     {
         logo: linkedin,
-        label: "linkedin.com/in/noahparknguyen",
-        href: "https://www.linkedin.com/in/noahparknguyen",
+        label: contact.linkedin.label,
+        href: contact.linkedin.href,
     },
-    {
-        icon: GitHub,
-        label: "github.com/noahparknguyen",
-        href: "https://github.com/noahparknguyen",
-    },
+    { icon: GitHub, label: contact.github.label, href: contact.github.href },
 ];
 
-const skills = [
+// A few skills from the full list in src/lib/resume.ts, in short groups.
+const skills: { heading: string; items: Skill[] }[] = [
     {
         heading: "Backend",
         items: ["Java", "Spring Boot", "Node.js", "PostgreSQL"],
@@ -36,30 +37,9 @@ const skills = [
         heading: "Frontend",
         items: ["JavaScript", "React", "Astro", "Tailwind CSS"],
     },
-    { heading: "Systems", items: ["C", "WebAssembly"] },
-    { heading: "Workflow", items: ["Linux", "Maven", "Agile", "Scrum"] },
+    { heading: "Systems", items: ["C", "Linux"] },
+    { heading: "Workflow", items: ["Git", "Maven", "Agile", "Scrum"] },
     { heading: "Spoken", items: ["English", "French (basic)"] },
-];
-
-const timeline = [
-    {
-        what: "Junior Developer",
-        where: "Department of National Defence",
-        when: "Feb 2025 – Dec 2025",
-        note: "Worked on a small team, using Microsoft Power Platform to build internal tools for other teams within DND.",
-    },
-    {
-        what: "Student Tester",
-        where: "Algonquin College",
-        when: "Sep 2024 – Dec 2024",
-        note: "Helped create and run manual test cases for the school's new student information system.",
-    },
-    {
-        what: "Application Developer",
-        where: "FINTRAC",
-        when: "Jan 2024 – Apr 2024",
-        note: "Fixed various bugs in the team's codebase and API documentation.",
-    },
 ];
 ---
 
@@ -92,13 +72,13 @@ const timeline = [
             <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
                 Noah <span class="whitespace-nowrap">Park-Nguyen</span>
             </p>
-            <p class="pixel-label">Software Developer</p>
+            <p class="pixel-label">{title}</p>
         </header>
         <div class="space-y-6 border-y-3 border-pen bg-page p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
             <section class="space-y-4">
                 <h2 class="pixel-label">Contact</h2>
                 <ul role="list" class="space-y-1">
-                    {contact.map(({ icon: Icon, logo, label, href }) => (
+                    {contactList.map(({ icon: Icon, logo, label, href }) => (
                         <li class="flex items-center gap-2">
                             {Icon && (
                                 <Icon
@@ -154,17 +134,17 @@ const timeline = [
             <section class="space-y-4">
                 <h2 class="pixel-label">Timeline</h2>
                 <ol role="list" class="space-y-6 pl-6">
-                    {timeline.map(({ what, where, when, note }) => (
+                    {jobs.map((job) => (
                         <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
                             <span
                                 class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-page"
                                 aria-hidden="true"
                             />
-                            <p class="pixel-label">{when}</p>
+                            <p class="pixel-label">{job.when}</p>
                             <h3 class="font-bold">
-                                {what}, {where}
+                                {job.title}, {job.employer}
                             </h3>
-                            <p>{note}</p>
+                            <p>{job.note}</p>
                         </li>
                     ))}
                 </ol>
@@ -172,17 +152,14 @@ const timeline = [
             <section class="space-y-4">
                 <h2 class="pixel-label">Education</h2>
                 <div class="space-y-1">
-                    <p class="pixel-label">Jan 2023 – Apr 2026</p>
+                    <p class="pixel-label">{education.when}</p>
                     <h3 class="font-bold">
-                        <a
-                            href="https://www.algonquincollege.com/sat/program/computer-engineering-technology-computing-science/"
-                            class="link"
-                        >
-                            Advanced diploma in computing science
+                        <a href={education.href} class="link">
+                            {education.short}
                         </a>
-                        , Algonquin College
+                        , {education.school}
                     </h3>
-                    <p>Graduated with honours and a 3.78 GPA.</p>
+                    <p>Graduated with honours and a {education.gpa} GPA.</p>
                 </div>
             </section>
         </div>

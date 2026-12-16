@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../assets/mark.svg";
+import { title } from "../lib/resume";
 ---
 
 <BaseLayout title="Banner – Noah Park-Nguyen" colour="mint">
@@ -10,9 +11,7 @@ import Mark from "../assets/mark.svg";
             <p class="font-hand text-5xl leading-[1.15] font-bold">
                 Noah Park-Nguyen
             </p>
-            <p class="font-pixel text-xl leading-[1.4] uppercase">
-                Software Developer
-            </p>
+            <p class="font-pixel text-xl leading-[1.4] uppercase">{title}</p>
         </div>
     </section>
 </BaseLayout>

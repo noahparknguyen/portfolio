@@ -13,11 +13,12 @@ import isaac from "../assets/animations/isaac-thumbs-up.webp";
 import isaacStill from "../assets/animations/isaac-thumbs-up-still.webp";
 import hornet from "../assets/animations/silksong-hornet.webp";
 import hornetStill from "../assets/animations/silksong-hornet-still.webp";
+import { contact } from "../lib/resume";
 
 const links = [
-    { href: "mailto:noahparknguyen@gmail.com", label: "Email" },
-    { href: "https://www.linkedin.com/in/noahparknguyen", label: "LinkedIn" },
-    { href: "https://github.com/noahparknguyen", label: "GitHub" },
+    { href: `mailto:${contact.email}`, label: "Email" },
+    { href: contact.linkedin.href, label: "LinkedIn" },
+    { href: contact.github.href, label: "GitHub" },
     { href: "/colophon/", label: "Colophon" },
 ];
 ---

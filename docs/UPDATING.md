@@ -6,7 +6,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 - **Projects page:** add it, with its two screenshots. Credit anything the screenshots show on the colophon.
 - **Now page:** take it out of Building, and change the date.
-- **Resume:** add it to the projects in `src/exports/full-resume.astro`, then export the PDF again.
+- **Resume:** add it to the projects in `src/lib/resume.ts`, then [export the PDF](#exporting) again.
 - **GitHub:** set the repository's description, website, topics, and social preview, and pin it.
 - **LinkedIn:** add it to Projects.
 
@@ -14,7 +14,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 - **The project:** the features in its README, and its screenshots if they no longer match.
 - **Projects page:** "What I made", and the screenshots.
-- **Resume:** the project's bullets, then export the PDF again.
+- **Resume:** the project's bullets in `src/lib/resume.ts`, then [export the PDF](#exporting) again.
 - **GitHub:** the repository's description, if the feature changes what the project is.
 - **LinkedIn:** the project's description.
 
@@ -22,7 +22,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 - **Uses page:** only tools used in more than one place. A tool that only one project uses stays off.
 - **Home page:** the ball pit, if the tool is part of the current stack.
-- **Resume:** the skills, on the resume page and in the PDF, if the tool is a skill to list.
+- **Resume:** if the tool is a skill to list, the full list in `src/lib/resume.ts`, which the PDF shows, and the resume page's short groups if it belongs there. The page can only list skills from the full list. Then [export the PDF](#exporting) again.
 - **Colophon:** the logo's credit, if the tool's logo is shown.
 
 ## What I'm doing changes
@@ -31,12 +31,19 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 ## Work, education, or contact details change
 
-- **Resume:** the resume page and the PDF.
-- **Home page:** the stats.
-- **Footer:** the contact links.
+- **Resume:** `src/lib/resume.ts`, which also gives the footer its contact links and the home page its location. Then [export the PDF](#exporting) again.
+- **Home page:** the other stats.
 - **GitHub:** the bio, location, and website.
 - **LinkedIn:** the headline, the About section, and the matching entry.
 
 ## The title changes
 
-The title is "Software Developer" on the resume page, the PDF, the GitHub profile banner (`src/exports/banner.astro`), the GitHub bio, and the LinkedIn headline. The home page's stats use "Software / Web Developer". Change every one of them together.
+The title, "Software Developer", is set in `src/lib/resume.ts` for the resume page, the PDF, and the GitHub profile banner. The GitHub bio and the LinkedIn headline repeat it, and the home page's stats use "Software / Web Developer". Change every one of them together, then [export](#exporting) the PDF and the banner again.
+
+## Exporting
+
+The pages in `src/exports` make the PDF and the images. Only `pnpm dev` serves them, so the built site doesn't have them.
+
+- **Resume PDF:** open `/exports/full-resume` in Firefox and print it to PDF, on letter paper, with headers and footers off. Save it over `public/noah-park-nguyen-resume.pdf`. It has to fit on one page.
+- **Share images:** `/exports/share-images` holds the share image, `public/og.png`, at 1200×630, and the GitHub preview, `.github/social-preview.png`, at 1280×640. Screenshot each at its exact size. The GitHub preview is uploaded by hand, in the repository's settings under "Social preview".
+- **GitHub profile banner:** `/exports/banner` is drawn at twice its size. Screenshot it at 1692×400, and save it over `banner.png` in the profile repository.

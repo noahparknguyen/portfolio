@@ -1,93 +1,21 @@
 ---
 import { Font } from "astro:assets";
+import {
+    title,
+    location,
+    contact,
+    jobs,
+    projects,
+    skills,
+    education,
+} from "../lib/resume";
 
-const contact = [
-    {
-        label: "noahparknguyen@gmail.com",
-        href: "mailto:noahparknguyen@gmail.com",
-    },
-    { label: "noahpn.dev", href: "https://noahpn.dev" },
-    {
-        label: "github.com/noahparknguyen",
-        href: "https://github.com/noahparknguyen",
-    },
-    {
-        label: "linkedin.com/in/noahparknguyen",
-        href: "https://www.linkedin.com/in/noahparknguyen",
-    },
-];
-
-const jobs = [
-    {
-        title: "Junior Developer (FSWEP)",
-        where: "Department of National Defence · Hybrid",
-        when: "Feb 2025 – Dec 2025",
-        bullets: [
-            "Built most of a Power Apps tool, still in use, that replaced the team lead’s manual tracking of every initiative’s client, budget, assigned staff, and status, including a staged form from the business analyst’s flow charts where later sections stayed locked until approval or launch.",
-            "Automated the setup that followed each approval with Power Automate, creating Teams channels, group chats, and SharePoint folders, and notifying staff of new assignments with details and links.",
-            "Cleaned over 12,000 course completion records so each course’s English and French versions counted as one, then built a Power BI report in Power Query and DAX with totals by fiscal year, quarter, participant type, and language.",
-            "Designed and built the front end for a proof-of-concept AI chatbot in React, Tailwind CSS, and Vite, connecting it to a teammate’s AI service to answer questions about a policy manual of over 400 pages, with page references.",
-        ],
-    },
-    {
-        title: "Student Tester (Co-op)",
-        where: "Algonquin College · Remote",
-        when: "Sep 2024 – Dec 2024",
-        bullets: [
-            "Wrote about 100 manual test cases for newly finished features and ran over 200, regression tests included, for R3, the college’s project to replace its student information system.",
-            "Tested each user role with its own login and checked page layouts on a phone, logging bugs in Azure DevOps with steps to reproduce them and setting up meetings with developers to discuss them.",
-        ],
-    },
-    {
-        title: "Application Developer (Co-op)",
-        where: "FINTRAC · Hybrid",
-        when: "Jan 2024 – Apr 2024",
-        bullets: [
-            "Wrote a Java tool, alone and from scratch, that updated API documentation from live data, cutting about 8 hours of manual work to minutes, and listed each endpoint in a JSON file so data could change without code changes.",
-            "Added JUnit tests for the regex patterns that checked incoming forms, fixed bugs such as missing French translations, and built small features.",
-        ],
-    },
-];
-
-const projects = [
-    {
-        name: "CHIP-8 Emulator",
-        link: "chip8.noahpn.dev",
-        when: "Dec 2026",
-        bullets: [
-            "Wrote a CHIP-8 emulator in C and compiled it to WebAssembly with Emscripten so it runs in the browser.",
-            "Built a JavaScript debugger with CPU, stack, disassembly, and memory panels, and stepping forward and back.",
-        ],
-    },
-    {
-        name: "Tallgrass",
-        link: "tallgrass.noahpn.dev",
-        when: "Dec 2026",
-        bullets: [
-            "Built an Astro and Tailwind CSS site to compare Pokémon stats, check type matchups, and plan a team.",
-            "Rendered every page on Cloudflare Workers with no client-side JavaScript, from saved PokéAPI data.",
-        ],
-    },
-];
-
-const skills = [
-    { heading: "Languages", items: "Java, JavaScript, C, HTML, CSS, DAX" },
-    { heading: "Frontend", items: "React, Astro, Tailwind CSS, Vite" },
-    {
-        heading: "Backend",
-        items: "Spring Boot, Node.js, PostgreSQL, REST APIs",
-    },
-    { heading: "Tools", items: "Git, Maven, Azure DevOps, Linux, JSON" },
-    {
-        heading: "Testing",
-        items: "JUnit, manual testing, regression testing, test case design",
-    },
-    {
-        heading: "Power Platform",
-        items: "Power Apps, Power Automate, Power BI, Power Query, SharePoint",
-    },
-    { heading: "Practices", items: "Agile, Scrum, CI/CD" },
-    { heading: "Spoken", items: "English, French (basic)" },
+// The contact line, in the PDF's order.
+const links = [
+    { label: contact.email, href: `mailto:${contact.email}` },
+    contact.site,
+    contact.github,
+    contact.linkedin,
 ];
 ---
 
@@ -103,10 +31,10 @@ const skills = [
         <header>
             <h1>Noah Park-Nguyen</h1>
             <p class="headline">
-                Software Developer · British Columbia, Canada
+                {title} · {location}
             </p>
             <ul class="contact">
-                {contact.map(({ label, href }) => (
+                {links.map(({ label, href }) => (
                     <li>
                         <a href={href}>{label}</a>
                     </li>
@@ -127,15 +55,19 @@ const skills = [
             </section>
             <section>
                 <h2>EXPERIENCE</h2>
-                {jobs.map(({ title, where, when, bullets }) => (
+                {jobs.map((job) => (
                     <article>
                         <div class="row">
-                            <h3>{title}</h3>
-                            <p>{when}</p>
+                            <h3>
+                                {job.title} ({job.program})
+                            </h3>
+                            <p>{job.when}</p>
                         </div>
-                        <p class="where">{where}</p>
+                        <p class="where">
+                            {job.employer} · {job.workplace}
+                        </p>
                         <ul class="bullets">
-                            {bullets.map((bullet) => (
+                            {job.bullets.map((bullet) => (
                                 <li>{bullet}</li>
                             ))}
                         </ul>
@@ -165,7 +97,7 @@ const skills = [
                 <ul class="skills">
                     {skills.map(({ heading, items }) => (
                         <li>
-                            <strong>{heading}:</strong> {items}
+                            <strong>{heading}:</strong> {items.join(", ")}
                         </li>
                     ))}
                 </ul>
@@ -173,16 +105,15 @@ const skills = [
             <section>
                 <h2>EDUCATION</h2>
                 <div class="row">
-                    <h3>
-                        Advanced Diploma, Computer Engineering Technology –
-                        Computing Science
-                    </h3>
-                    <p>Jan 2023 – Apr 2026</p>
+                    <h3>{education.credential}</h3>
+                    <p>{education.when}</p>
                 </div>
-                <p class="where">Algonquin College · Ottawa, ON</p>
+                <p class="where">
+                    {education.school} · {education.city}
+                </p>
                 <p>
-                    GPA 3.78 / 4.0 · Dean’s Honours List, all six terms ·
-                    Graduated with honours
+                    GPA {education.gpa} / 4.0 · Dean’s Honours List, all six
+                    terms · Graduated with honours
                 </p>
             </section>
         </main>
