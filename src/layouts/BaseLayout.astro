@@ -54,8 +54,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         class="flex min-h-svh flex-col"
         style={`--color-page: var(--color-highlight-${colour})`}
     >
+        <a
+            href="#main"
+            class="absolute -top-16 left-4 z-20 ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold focus-ring focus:top-3 sm:left-10"
+        >
+            Skip to content
+        </a>
         <Header />
-        <main class="flex flex-col items-center px-4 py-16">
+        <main id="main" class="flex flex-col items-center px-4 py-16">
             <slot />
         </main>
         <Footer />
