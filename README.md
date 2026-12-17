@@ -2,7 +2,7 @@
 
 Take a look at **[noahpn.dev](https://noahpn.dev)**.
 
-![The home page: a welcome card with a short intro, between the clock and weather, a ball pit of tool logos, and the last played song and game.](.github/screenshot.png)
+![The home page: a welcome card with an intro, between the clock and weather, a ball pit of tool logos, and the last played song and game.](.github/screenshot.png)
 
 Thanks for checking out my site's source code. I tried to keep things as simple as possible, only adding new dependencies if absolutely necessary.
 
