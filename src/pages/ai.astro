@@ -6,142 +6,205 @@ import Highlight from "../components/Highlight.astro";
 ---
 
 <BaseLayout
-    title="AI – Noah Park-Nguyen"
-    description="My personal stance on AI and its place within my workflow."
-    colour="red"
+  title="AI – Noah Park-Nguyen"
+  description="My personal stance on AI and its place within my workflow."
+  colour="red"
 >
-    <PageHeading>Artificial incompetence?</PageHeading>
-    <p class="w-full max-w-2xl body-text">
-        My stance on AI, and how I use it. Inspired by{" "}
-        <a href="https://www.bydamo.la/p/ai-manifesto" class="link">
-            Damola Morenikeji's /ai manifesto
-        </a>
-        .
+  <PageHeading>Artificial incompetence?</PageHeading>
+  <p class="w-full max-w-2xl body-text">
+    My current stance on AI. Inspired by{" "}
+    <a href="https://www.bydamo.la/p/ai-manifesto" class="link">
+      Damola Morenikeji's /ai manifesto
+    </a>
+    .
+  </p>
+  <div class="mt-2 w-full max-w-2xl space-y-8 ink-box bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text md:pr-6 md:pl-28 md:[--ruled-margin:6rem]">
+    <p>
+      Noah Park-Nguyen
+      <br />
+      English 404
+      <br />
+      December 21st, 2026
     </p>
-    <div class="mt-2 w-full max-w-2xl space-y-8 ink-box bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text md:pr-6 md:pl-28 md:[--ruled-margin:6rem]">
-        <p>
-            Noah Park-Nguyen
-            <br />
-            English 404
-            <br />
-            December 1st, 2026
-        </p>
-        <p class="indent-8">
-            Over the past year or so, as I've become more acclimated to AI's
-            rise in software development, I've actually felt less inclined to
-            use it. Which I know sounds backwards. If AI is just going to get
-            better over time, and more industries start to use it, why limit
-            yourself? I think the best way to answer that question is to explain
-            where I do and don't use AI in my workflow.
-        </p>
-        <div class="relative">
-            <p class="indent-8">
-                When it comes to writing, I find that AI is quite limited. To be
-                fair, it can be pretty good at writing documentation and is
-                alright at taking notes. That's probably why every app in
-                existence has an AI summary feature. I mostly use it for simple
-                things like writing <Highlight>commit messages</Highlight>. But
-                for creative writing, it still has a long way to go. Take a look
-                at TikTok or YouTube Shorts. It doesn't take an AI expert to
-                know when a video's script was written by AI. In fact, I bet you
-                could list a bunch of patterns and writing tropes AI is known to
-                use off the top of your head. It's not just about ability, it's
-                about personality as well (see what I did there?). AI takes away
-                any human aspect of the writing. If I'm reading something and I
-                figure out it was AI-generated, I immediately lose interest.
-            </p>
-            <StickyNote tilt={2} class="top-16 left-full ml-18">
-                A Git commit is a saved snapshot of your project files, and the
-                commit message is a short note attached to it that explains what
-                you changed.
-            </StickyNote>
-        </div>
-        <p class="indent-8">
-            Take this site, for example. If you found out that all of the
-            content here was written by AI, would you be impressed or betrayed?
-            The entire point of this site is to show off more of my personality.
-            If an AI wrote out everything for me, you wouldn't actually be
-            getting to know me, you'd be getting to know an AI's impression of
-            me. That's why I made it a rule to leave the writing to me, not to
-            the AI.
-        </p>
-        <div class="relative">
-            <p class="indent-8">
-                When it comes to coding, this is where AI can shine, but only in
-                specific contexts. I love the{" "}
-                <Highlight>AI auto-complete</Highlight> feature most editors
-                include. That's a convenience I'd say legitimately enhances the
-                developer experience. AI is great for answering questions and
-                providing insight regarding coding principles and practices.
-            </p>
-            <StickyNote tilt={3} class="-top-4 left-full ml-17">
-                Like the name implies, an AI model can predict the text you're
-                about to write and suggest code snippets for you to add, saving
-                a ton of time.
-            </StickyNote>
-        </div>
-        <p class="indent-8">
-            It's also a handy aggregator. Its ability to parse multiple
-            resources and explain what it found in plain English is very useful
-            when coming up with design ideas. But I'm totally against
-            AI-generated artwork. For one, it just doesn't look good, and for
-            another, it's most likely taking its designs from someone without
-            permission. So when I ask for ideas, I always have it link to its
-            source. Then I try to implement the design myself. As you can
-            probably tell, I love giving credit to all the inspirations I get
-            for a project.
-        </p>
-        <div class="relative">
-            <p class="indent-8">
-                Other than that, I try to limit AI-generated code when I can.
-                Not because the AI codes badly. I'll admit, sometimes it spits
-                out something pretty good. It's because I can feel myself losing
-                cognitive abilities when deferring all the work to AI. With any
-                skill, if you're not actively exercising that muscle, you can
-                lose a lot of your strength. Not everything is like riding a
-                bike. Sometimes there are things you can only remember by
-                consistently practising. In my own experience, I've had to stop
-                constantly asking AI to fix bugs in my code because I could
-                sense my <Highlight>debugging</Highlight> abilities
-                deteriorating every time I did so.
-            </p>
-            <StickyNote tilt={-3} class="top-24 right-full mr-41">
-                When I say debugging, I'm talking about tracing where a problem
-                came from, reading error messages, logging, and stepping through
-                the code line by line.
-            </StickyNote>
-        </div>
-        <div class="relative">
-            <p class="indent-8">
-                That said, I do sometimes leave AI to do a lot of the tedious
-                work. If it's <Highlight>boilerplate</Highlight>, repetitive, or
-                something I've done a million times, I don't mind letting it
-                take over. But I always make sure that I'm a part of the
-                process. I tell it exactly what I want. My rule of thumb is: if
-                I can explain what the code does, and how it fits into the
-                overall picture, generating some code is fine.
-            </p>
-            <StickyNote tilt={2} class="-top-2 left-full ml-18">
-                Boilerplate is code that's repeated across many places with
-                little or no change, to set up basic structure or routine
-                functionality.
-            </StickyNote>
-        </div>
-        <p class="indent-8">
-            And of course, the main reason I limit my AI usage is that I do find
-            coding fun. It's just fun. What more do you want me to say? It's
-            like a game. If you want to have an AI play the game for you and
-            reach the end because you only care about completing it, you do you.
-            But for me, I still love doing things myself. And I guarantee you
-            that sense of accomplishment will feel much more fulfilling when you
-            keep the AI to a minimum.
-        </p>
-        <p class="indent-8">
-            So that should answer why I tend to limit how much I use AI. AI's
-            creative writing falls short, constant use may reduce your skills,
-            and it takes away a lot of the fun. But that's where I'm at today.
-            Who knows how AI will turn out 10, even 5 years down the line?
-            Hopefully I still find coding as much fun as I do now.
-        </p>
+    <p class="indent-8">
+      Alright, when I first thought about writing this page, I figured it would be a nice little essay about the pros
+      and cons of AI and how it fits within my workflow.
+    </p>
+    <p class="indent-8">
+      But after much deliberation I think I realized I'm not as neutral on AI as I initially thought I was.
+    </p>
+    <p class="indent-8">
+      In order to really understand why I've grown to dislike the rise of AI in pop culture, we should begin by
+      explaining some of the AI features I actually like and actively employ in my day-to-day.
+    </p>
+    <div class="relative">
+      <p class="indent-8">
+        Starting off with local <Highlight>AI auto-complete</Highlight>. I think it's great. It's a nice use case where
+        AI can help with development without it taking over the entire process. It's quick, convenient, and doesn't come
+        with the mountain of questionable ethics the big <Highlight>AI chatbots</Highlight> bring.
+      </p>
+      <StickyNote tilt={-2} class="top-28 right-full mr-41">
+        AI chatbots go back to 1966, when MIT's ELIZA played a therapist. Its creator said his secretary once asked him
+        to leave the room so she could talk to it alone.
+      </StickyNote>
+      <StickyNote tilt={3} class="-top-4 left-full ml-17">
+        Like the name implies, AI auto-complete can predict the text you're about to write and suggest code snippets for
+        you to add, saving a ton of time.
+      </StickyNote>
     </div>
+    <p class="indent-8">
+      I'm mostly talking about the stealing of data here. Having people's stolen art, writing, videos, etc. train these
+      giant AI models is probably the main issue I have with these megacorporations building them. I'm aware that there
+      are other issues like the water usage, but I'm not entirely sure how this process works, so I'm not gonna comment
+      and spread potential misinformation on that.
+    </p>
+    <p class="indent-8">
+      AI is also great for aggregating resources. This applies in a couple areas. First is research. For me, that comes
+      in the form of standards and practices. When I was learning about web development, I was having a really hard time
+      parsing through all the accessibility guidelines and applying them to my websites. I would use AI in this case to
+      help compile all the documents together, and essentially act as my personal question-and-answer bot. This way, I
+      could ask about any technical standard when I needed it. This is another case where the AI helps with efficiency.
+    </p>
+    <p class="indent-8">
+      The second area is my own code. Sometimes it's hard to keep track of large projects. Additional directories and
+      files just keep getting added, and it gets harder and harder to remember everything as a project grows. AI is
+      great at gathering context. Just like how I used AI to compile the accessibility rules for me, I could use AI to
+      parse through my codebase and answer questions about anything I needed. This was especially useful when I'd come
+      back to a project after a long break and needed a refresher on what's been going on.
+    </p>
+    <div class="relative">
+      <p class="indent-8">
+        An issue that arises sometimes is the potential for <Highlight>hallucinations</Highlight>. While this is true, I
+        feel like I've helped alleviate these worries by providing either simple questions or, when things get complex,
+        as much context and information as needed so there are no misunderstandings. A big thing for me is sources.
+        Whenever I ask a question, the first thing I tell the AI to do is cite official documentation. That way I can go
+        in and double-check whatever information it gets me if I ever have doubts about the response.
+      </p>
+      <StickyNote tilt={2} class="top-4 left-full ml-18">
+        Hallucinations are when AI confidently makes things up, like a source that doesn't exist. In 2023, two New York
+        lawyers were sanctioned for citing six fake court cases from an AI chatbot.
+      </StickyNote>
+    </div>
+    <div class="relative">
+      <p class="indent-8">
+        The remaining tasks I use AI for can be categorized into "tedious tasks." Something that's been concerning to me
+        recently is all the research being done into AI usage and the phenomenon known as deskilling. When you offload
+        any and all cognitive or operational work to an AI, you are slowly weakening your own abilities. It's just like
+        a muscle. If you aren't actively putting reps into whatever skill you're learning or have learned, you start to
+        lose the muscle. That's why I make it a mission to make sure I'm always active within whatever project I'm
+        working on. I still write code, I still <Highlight>debug</Highlight>, I still make sure I'm using the things I
+        learned so as not to lose them.
+      </p>
+      <StickyNote tilt={-3} class="top-76 right-full mr-41">
+        When I say debugging, I'm talking about tracing where a problem came from, reading error messages, logging, and
+        stepping through the code line by line.
+      </StickyNote>
+    </div>
+    <div class="relative">
+      <p class="indent-8">
+        I only defer tasks to the AI when I'm certain it's just tedious work without any side effects. Most of the time
+        it's just <Highlight>boilerplate</Highlight>. I think the most I've deferred to AI was when the setup was
+        something I've done a million times. For example, all of my pages on my website follow the exact same template.
+        It's not really a muscle I'm training, nor is it a skill you learn, so having the AI essentially fill in a
+        template for me is something I'd consider tedious work. Proofreading is another one. I'll have AI check my
+        spelling and punctuation, and point out anything that reads a little off. Same goes for tracking down those
+        weird bugs that aren't really in my code, like a browser quirk or a dependency issue. If I do have AI write code
+        for me, my rule is that I need to be able to explain in full what each line does, without hesitation.
+      </p>
+      <StickyNote tilt={2} class="-top-2 left-full ml-18">
+        Boilerplate is code that's repeated across many places with little or no change, to set up basic structure or
+        routine functionality.
+      </StickyNote>
+    </div>
+    <p class="indent-8">
+      Phew… that about does it for what I like about AI and how I like to use it. Funnily enough, even when I'm talking
+      about what I like, there's still gripes and issues I have that pop up.
+    </p>
+    <p class="indent-8">
+      I'm sure you can venture to guess that I have a ton of problems with this AI takeover and that there's way more I
+      dislike about it than enjoy. To be completely fair, a lot of what I'm angry about is less about the AI, and more
+      about how these companies are using it.
+    </p>
+    <p class="indent-8">
+      If I had to write about every single thing I don't like about AI, this page would take forever, so here's a more
+      condensed version of my thoughts.
+    </p>
+    <p class="indent-8">
+      I hate how every app in existence is now shoehorning in AI features that don't need to be there.
+    </p>
+    <p class="indent-8">I hate this RAM shortage all these AI companies are causing.</p>
+    <div class="relative">
+      <p class="indent-8">
+        I hate that AI has become a <Highlight>buzzword</Highlight> to sell "new" features that have existed for years,
+        even decades.
+      </p>
+      <StickyNote tilt={-2} class="-top-4 right-full mr-41">
+        Buzzword or not, AI isn't new. John McCarthy coined the term "artificial intelligence" in 1955, in a proposal
+        for a summer workshop at Dartmouth College the next year.
+      </StickyNote>
+    </div>
+    <div class="relative">
+      <p class="indent-8">
+        I hate that generative AI is what people think AI is. Generative AI's reputation has been going down the drain
+        because of how closely related it is to "<Highlight>slop</Highlight>." AI-generated games, videos, code, all of
+        it being bad has poisoned the name. This has also bled over to the rest of AI. When people hear the word AI,
+        they now assume it's generative AI. Like when <Highlight>video games have AI</Highlight>, people by default
+        assume it's generative AI that's being added. Since people generally think negatively of gen AI, they think
+        poorly of whatever game uses it, even though the AI they're using is a completely different thing.
+      </p>
+      <StickyNote tilt={3} class="top-12 left-full ml-18">
+        Slop is low-quality digital content made in bulk with AI, like absurd videos, weird ads, and junky AI-written
+        books. It was Merriam-Webster's 2025 Word of the Year.
+      </StickyNote>
+      <StickyNote tilt={-3} class="top-44 right-full mr-41">
+        Video game AI is usually hand-written rules. In Pac-Man, each ghost hunts you its own way: Blinky chases, Pinky
+        aims ahead, Inky flanks with Blinky, and Clyde backs off up close.
+      </StickyNote>
+    </div>
+    <p class="indent-8">
+      I hate AI-generated content. It's hard to find quality tech videos nowadays because everything is AI-generated.
+      The script, graphics, even the voices.
+    </p>
+    <p class="indent-8">
+      I hate AI bots. All social media is now bots talking to bots. Generating posts and communicating with each other.
+    </p>
+    <p class="indent-8">
+      I hate AI-generated art. So many of these art styles either look off or were one hundred percent stolen from
+      someone without permission. I can't tell you how many AI-generated posts use the same weird-looking font that
+      makes me not want to interact. It just makes me think you're too lazy to hire a graphic artist or illustrator.
+    </p>
+    <p class="indent-8">But I think the thing I hate most about AI is how it enables degenerate behaviour.</p>
+    <p class="indent-8">
+      I don't think I need to say much about how AI has caused a ton of harm. I don't want to get into it too much
+      because a lot of what happens is very gross and disturbing.
+    </p>
+    <div class="relative">
+      <p class="indent-8">
+        When I say the word <Highlight>deepfake</Highlight>, I'm sure you get what I'm talking about. People getting
+        pictures and videos of themselves generated in explicit ways without their consent. Basically being exploited.
+      </p>
+      <StickyNote tilt={2} class="-top-4 left-full ml-18">
+        Deepfake blends "deep learning" and "fake": AI-made video or images of real people doing things they never did.
+        The name comes from a Reddit user who posted fake explicit videos in 2017.
+      </StickyNote>
+    </div>
+    <p class="indent-8">
+      Again, I understand that this isn't on the technology, it's the fault of the people who use it. But the reason
+      it's such a problem is the fact that these giant AI tech companies and conglomerates allow people to use these AI
+      tools without consequence.
+    </p>
+    <p class="indent-8">
+      Alright… that was a lot to take in. Sorry to end on such a sour note, but I don't think my stance on AI would have
+      been fully clear without talking about all the bad AI has done.
+    </p>
+    <p class="indent-8">
+      To reiterate, AI has its use cases in my workflow. There's a few places where it does legitimately improve my
+      developer experience. But overall, I'd say I lean more negative, with how these tech companies and bad actors are
+      utilizing it.
+    </p>
+    <p class="indent-8">
+      Those are my thoughts on AI, how I use it, and where I think it falls short. Who knows how things will change in
+      10, 5, maybe even a year? But that's where I sit today.
+    </p>
+  </div>
 </BaseLayout>
