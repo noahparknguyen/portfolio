@@ -13,122 +13,114 @@ import spotify from "../assets/logos/spotify.svg";
 import { location } from "../lib/resume";
 
 const stats = [
-    ["Class", "Software / Web Developer"],
-    ["Background", "Algonquin College, 2026"],
-    ["Home", location],
-    ["Pronouns", "He / Him / His"],
+  ["Class", "Software / Web Developer"],
+  ["Background", "Algonquin College, 2026"],
+  ["Home", location],
+  ["Pronouns", "He / Him / His"],
 ];
 ---
 
 <BaseLayout
-    title="Noah Park-Nguyen"
-    description="My website, where I get to talk about my professional experiences, personal projects, and other interests of mine for all to see."
-    colour="mint"
+  title="Noah Park-Nguyen"
+  description="My website, where I get to talk about my professional experiences, personal projects, and other interests of mine for all to see."
+  colour="mint"
 >
-    <PageHeading>Welcome!</PageHeading>
-    <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
-        <div class="col-span-full space-y-5 ink-box bg-paper p-6 xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
-            <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-                <dl class="grid gap-x-6 gap-y-3 min-[36rem]:grid-cols-2 md:grid-cols-[auto_1fr] md:gap-x-8">
-                    {stats.map(([label, value]) => (
-                        <div class="md:contents">
-                            <dt class="self-center pixel-label">{label}</dt>
-                            <dd class="text-lg font-bold">
-                                <Highlight>{value}</Highlight>
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
-                <Image
-                    src={candid}
-                    alt="Me in a dark jacket, looking off to the side on a nice fall day."
-                    width={480}
-                    priority
-                    class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-0"
-                />
+  <PageHeading>Welcome!</PageHeading>
+  <div class="grid w-full max-w-2xl gap-6 min-[36rem]:grid-cols-2 xl:w-auto xl:max-w-none xl:grid-cols-[14rem_42rem_14rem] xl:grid-rows-[auto_1fr] xl:gap-x-8">
+    <div class="col-span-full space-y-5 ink-box bg-paper p-6 xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <dl class="grid gap-x-6 gap-y-3 min-[36rem]:grid-cols-2 md:grid-cols-[auto_1fr] md:gap-x-8">
+          {stats.map(([label, value]) => (
+            <div class="md:contents">
+              <dt class="self-center pixel-label">{label}</dt>
+              <dd class="text-lg font-bold">
+                <Highlight>{value}</Highlight>
+              </dd>
             </div>
-            <div class="space-y-6 border-t-3 border-pen pt-5 body-text">
-                <p>
-                    Hey there! Thanks for stopping by! My name is Noah, and I'm
-                    the guy who made this site. Very excited to show you around.
-                </p>
-                <p>
-                    I'm a software developer by trade, web developer for fun.
-                    I'm an Algonquin College alumnus, graduating from their
-                    computing science program with a three-year advanced
-                    diploma. I've worked at a handful of different places as a
-                    junior dev, with most of that time being spent in the
-                    federal government.
-                </p>
-                <p>
-                    When I'm not sitting at my desk staring into my laptop
-                    coding away, you'll probably find me playing some
-                    volleyball, going on long walks listening to my favourite
-                    albums… or sitting at my desk staring into my laptop playing
-                    video games.
-                </p>
-                <p>
-                    I like to think of this site as more of a personal showcase,
-                    rather than a portfolio. It's not just a place to show off
-                    my professional experience, it's more like a sandbox where I
-                    get to share my hobbies and interests.
-                </p>
-                <p>
-                    I hope you enjoy poking around as much as I enjoyed making
-                    it.
-                </p>
-                <p class="font-hand text-xl">— Noah :)</p>
-            </div>
-        </div>
-        <Widget
-            label="Local time & weather"
-            square
-            short
-            class="xl:col-start-1 xl:row-start-1"
-        >
-            <TimeWeather />
-            <Fragment slot="below">
-                Weather data by
-                <a href="https://open-meteo.com/" class="link">
-                    Open-Meteo.com
-                </a>
-            </Fragment>
-        </Widget>
-        <div class="xl:col-start-3 xl:row-start-1">
-            <LastPlayedSong server:defer>
-                <Widget slot="fallback" label="Last played song" square>
-                    <Fragment slot="below">
-                        <span class="flex items-center gap-3">
-                            <img
-                                src={spotify.src}
-                                alt="Spotify"
-                                width={spotify.width}
-                                height={spotify.height}
-                                class="w-20 shrink-0"
-                            />
-                            Dropping needle…
-                        </span>
-                    </Fragment>
-                </Widget>
-            </LastPlayedSong>
-        </div>
-        <Widget
-            label="Current tools & stack"
-            class="xl:col-start-1 xl:row-start-2"
-        >
-            <TechStack />
-            <Fragment slot="below">
-                <span class="no-mouse:invisible max-[36rem]:no-mouse:hidden">
-                    Drag them around with a mouse
-                </span>
-            </Fragment>
-        </Widget>
-        <div class="grid xl:col-start-3 xl:row-start-2">
-            <LastPlayedGame server:defer>
-                <Widget slot="fallback" label="Last played game">
-                    <Fragment slot="below">Raising Steam…</Fragment>
-                </Widget>
-            </LastPlayedGame>
-        </div>
+          ))}
+        </dl>
+        <Image
+          src={candid}
+          alt="Me in a dark jacket, looking off to the side on a nice fall day."
+          width={480}
+          priority
+          class="order-first aspect-square w-48 border-3 border-pen object-cover object-[50%_19%] md:order-0"
+        />
+      </div>
+      <div class="space-y-6 border-t-3 border-pen pt-5 body-text">
+        <p>
+          Hey there! Thanks for stopping by! My name is Noah, and I'm the guy
+          who made this site. Very excited to show you around.
+        </p>
+        <p>
+          I'm a software developer by trade, web developer for fun. I'm an
+          Algonquin College alumnus, graduating from their computing science
+          program with a three-year advanced diploma. I've worked at a handful
+          of different places as a junior dev, with most of that time being
+          spent in the federal government.
+        </p>
+        <p>
+          When I'm not sitting at my desk staring into my laptop coding away,
+          you'll probably find me playing some volleyball, going on long walks
+          listening to my favourite albums… or sitting at my desk staring into
+          my laptop playing video games.
+        </p>
+        <p>
+          I like to think of this site as more of a personal showcase, rather
+          than a portfolio. It's not just a place to show off my professional
+          experience, it's more like a sandbox where I get to share my hobbies
+          and interests.
+        </p>
+        <p>I hope you enjoy poking around as much as I enjoyed making it.</p>
+        <p class="font-hand text-xl">— Noah :)</p>
+      </div>
     </div>
+    <Widget
+      label="Local time & weather"
+      square
+      short
+      class="xl:col-start-1 xl:row-start-1"
+    >
+      <TimeWeather />
+      <Fragment slot="below">
+        Weather data by
+        <a href="https://open-meteo.com/" class="link">
+          Open-Meteo.com
+        </a>
+      </Fragment>
+    </Widget>
+    <div class="xl:col-start-3 xl:row-start-1">
+      <LastPlayedSong server:defer>
+        <Widget slot="fallback" label="Last played song" square>
+          <Fragment slot="below">
+            <span class="flex items-center gap-3">
+              <img
+                src={spotify.src}
+                alt="Spotify"
+                width={spotify.width}
+                height={spotify.height}
+                class="w-20 shrink-0"
+              />
+              Dropping needle…
+            </span>
+          </Fragment>
+        </Widget>
+      </LastPlayedSong>
+    </div>
+    <Widget label="Current tools & stack" class="xl:col-start-1 xl:row-start-2">
+      <TechStack />
+      <Fragment slot="below">
+        <span class="no-mouse:invisible max-[36rem]:no-mouse:hidden">
+          Drag them around with a mouse
+        </span>
+      </Fragment>
+    </Widget>
+    <div class="grid xl:col-start-3 xl:row-start-2">
+      <LastPlayedGame server:defer>
+        <Widget slot="fallback" label="Last played game">
+          <Fragment slot="below">Raising Steam…</Fragment>
+        </Widget>
+      </LastPlayedGame>
+    </div>
+  </div>
 </BaseLayout>

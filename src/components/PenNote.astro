@@ -1,155 +1,155 @@
 ---
 interface Props {
-    note: string;
-    side?: "left" | "right";
+  note: string;
+  side?: "left" | "right";
 }
 
 const { note, side = "right" } = Astro.props;
 
 const words = (await Astro.slots.render("default")).trim();
 const anchor = `--pen-${`${words} ${note}`
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}`;
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "")}`;
 ---
 
 <span class="phrase" style={`anchor-name: ${anchor}`} set:html={words} />
 <span
-    aria-hidden="true"
-    class:list={["phrase-line", side]}
-    style={`position-anchor: ${anchor}`}
+  aria-hidden="true"
+  class:list={["phrase-line", side]}
+  style={`position-anchor: ${anchor}`}
 ></span>
 <span
-    aria-hidden="true"
-    class:list={["arrow", side]}
-    style={`position-anchor: ${anchor}`}
+  aria-hidden="true"
+  class:list={["arrow", side]}
+  style={`position-anchor: ${anchor}`}
 ></span>
 <span
-    class:list={["note font-hand", side]}
-    style={`position-anchor: ${anchor}`}
+  class:list={["note font-hand", side]}
+  style={`position-anchor: ${anchor}`}
 >
-    <span class="sr-only">(</span>
-    {note}
-    <span class="sr-only">)</span>
+  <span class="sr-only">(</span>
+  {note}
+  <span class="sr-only">)</span>
 </span>
 
 <style>
-    @reference "../styles/global.css";
+  @reference "../styles/global.css";
 
-    .phrase {
-        white-space: nowrap;
+  .phrase {
+    white-space: nowrap;
+  }
+
+  .phrase-line,
+  .arrow {
+    display: none;
+    position: absolute;
+
+    @variant xl {
+      @supports (anchor-name: --a) {
+        display: block;
+      }
     }
+  }
 
-    .phrase-line,
-    .arrow {
-        display: none;
+  .note {
+    @apply sr-only;
+
+    @variant xl {
+      @supports (anchor-name: --a) {
+        @apply not-sr-only;
         position: absolute;
-
-        @variant xl {
-            @supports (anchor-name: --a) {
-                display: block;
-            }
-        }
+        top: calc(anchor(top) + 0.25rem);
+        width: max-content;
+        max-width: 12rem;
+        font-size: 1.125rem;
+        line-height: 1.375;
+        letter-spacing: normal;
+        rotate: -3deg;
+      }
     }
+  }
 
-    .note {
-        @apply sr-only;
-
-        @variant xl {
-            @supports (anchor-name: --a) {
-                @apply not-sr-only;
-                position: absolute;
-                top: calc(anchor(top) + 0.25rem);
-                width: max-content;
-                max-width: 12rem;
-                font-size: 1.125rem;
-                line-height: 1.375;
-                letter-spacing: normal;
-                rotate: -3deg;
-            }
-        }
+  .note.right {
+    @variant xl {
+      left: calc(100% + 4.5rem);
     }
+  }
 
-    .note.right {
-        @variant xl {
-            left: calc(100% + 4.5rem);
-        }
+  .note.left {
+    @variant xl {
+      right: calc(100% + 4.5rem);
     }
+  }
 
-    .note.left {
-        @variant xl {
-            right: calc(100% + 4.5rem);
-        }
-    }
+  .phrase-line,
+  .arrow::before {
+    border-bottom: 1.5px solid currentColor;
+  }
 
-    .phrase-line,
-    .arrow::before {
-        border-bottom: 1.5px solid currentColor;
-    }
+  .phrase-line {
+    top: calc(anchor(bottom) - 0.1rem);
+    left: calc(anchor(left) - 0.1rem);
+    right: calc(anchor(right) - 0.3rem);
+    height: 0.25rem;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    rotate: -1deg;
+  }
 
-    .phrase-line {
-        top: calc(anchor(bottom) - 0.1rem);
-        left: calc(anchor(left) - 0.1rem);
-        right: calc(anchor(right) - 0.3rem);
-        height: 0.25rem;
-        border-radius: 0 0 50% 50% / 0 0 100% 100%;
-        rotate: -1deg;
-    }
+  .arrow {
+    top: calc(anchor(bottom) + 0.15rem - 1.5px);
+    height: 0.45rem;
+  }
 
-    .arrow {
-        top: calc(anchor(bottom) + 0.15rem - 1.5px);
-        height: 0.45rem;
-    }
+  .arrow.right {
+    left: anchor(center);
+    right: -4.375rem;
+  }
 
-    .arrow.right {
-        left: anchor(center);
-        right: -4.375rem;
-    }
+  .arrow.left {
+    right: anchor(center);
+    left: -4.375rem;
+  }
 
-    .arrow.left {
-        right: anchor(center);
-        left: -4.375rem;
-    }
+  /* The end curve has a fixed size and is trimmed under the head, so every line meets its head the same way. */
+  .arrow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
 
-    /* The end curve has a fixed size and is trimmed under the head, so every line meets its head the same way. */
-    .arrow::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-    }
+  .arrow.right::before {
+    border-right: 1.5px solid currentColor;
+    border-radius: 0 0 2rem 50% / 0 0 100% 100%;
+    clip-path: inset(0 0.5rem -2px 0);
+  }
 
-    .arrow.right::before {
-        border-right: 1.5px solid currentColor;
-        border-radius: 0 0 2rem 50% / 0 0 100% 100%;
-        clip-path: inset(0 0.5rem -2px 0);
-    }
+  .arrow.left::before {
+    border-left: 1.5px solid currentColor;
+    border-radius: 0 0 50% 2rem / 0 0 100% 100%;
+    clip-path: inset(0 0 -2px 0.5rem);
+  }
 
-    .arrow.left::before {
-        border-left: 1.5px solid currentColor;
-        border-radius: 0 0 50% 2rem / 0 0 100% 100%;
-        clip-path: inset(0 0 -2px 0.5rem);
-    }
+  .arrow::after {
+    content: "";
+    position: absolute;
+    top: 0.225rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-top: 1.5px solid currentColor;
+  }
 
-    .arrow::after {
-        content: "";
-        position: absolute;
-        top: 0.225rem;
-        width: 0.45rem;
-        height: 0.45rem;
-        border-top: 1.5px solid currentColor;
-    }
+  .arrow.right::after {
+    right: 0.4375rem;
+    border-right: 1.5px solid currentColor;
+    transform-origin: top right;
+    rotate: 31deg;
+  }
 
-    .arrow.right::after {
-        right: 0.4375rem;
-        border-right: 1.5px solid currentColor;
-        transform-origin: top right;
-        rotate: 31deg;
-    }
-
-    .arrow.left::after {
-        left: 0.4375rem;
-        border-left: 1.5px solid currentColor;
-        transform-origin: top left;
-        rotate: -31deg;
-    }
+  .arrow.left::after {
+    left: 0.4375rem;
+    border-left: 1.5px solid currentColor;
+    transform-origin: top left;
+    rotate: -31deg;
+  }
 </style>

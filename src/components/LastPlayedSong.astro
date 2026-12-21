@@ -1,100 +1,103 @@
 ---
 import {
-    SPOTIFY_CLIENT_ID,
-    SPOTIFY_CLIENT_SECRET,
-    SPOTIFY_REFRESH_TOKEN,
+  SPOTIFY_CLIENT_ID,
+  SPOTIFY_CLIENT_SECRET,
+  SPOTIFY_REFRESH_TOKEN,
 } from "astro:env/server";
 import Widget from "./Widget.astro";
 import Marquee from "./Marquee.astro";
 import spotify from "../assets/logos/spotify.svg";
 
 interface Track {
-    name: string;
-    artists: { name: string }[];
-    external_urls: { spotify: string };
-    album: { images: { url: string; width: number; height: number }[] };
+  name: string;
+  artists: { name: string }[];
+  external_urls: { spotify: string };
+  album: { images: { url: string; width: number; height: number }[] };
 }
 
 const getLastPlayed = async () => {
-    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN)
-        return;
+  if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN)
+    return;
 
-    const signal = AbortSignal.timeout(5_000);
+  const signal = AbortSignal.timeout(5_000);
 
-    const auth = await fetch("https://accounts.spotify.com/api/token", {
-        method: "POST",
-        headers: {
-            Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}`,
-        },
-        body: new URLSearchParams({
-            grant_type: "refresh_token",
-            refresh_token: SPOTIFY_REFRESH_TOKEN,
-        }),
-        signal,
-    });
-    if (!auth.ok) throw new Error(`Spotify token: ${auth.status}`);
-    const { access_token } = (await auth.json()) as { access_token: string };
+  const auth = await fetch("https://accounts.spotify.com/api/token", {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}`,
+    },
+    body: new URLSearchParams({
+      grant_type: "refresh_token",
+      refresh_token: SPOTIFY_REFRESH_TOKEN,
+    }),
+    signal,
+  });
+  if (!auth.ok) throw new Error(`Spotify token: ${auth.status}`);
+  const { access_token } = (await auth.json()) as { access_token: string };
 
-    const played = await fetch(
-        "https://api.spotify.com/v1/me/player/recently-played?limit=1",
-        { headers: { Authorization: `Bearer ${access_token}` }, signal },
-    );
-    if (!played.ok) throw new Error(`Spotify: ${played.status}`);
-    const { items } = (await played.json()) as { items: { track: Track }[] };
-    const track = items[0]?.track;
-    if (!track) return;
+  const played = await fetch(
+    "https://api.spotify.com/v1/me/player/recently-played?limit=1",
+    {
+      headers: { Authorization: `Bearer ${access_token}` },
+      signal,
+    },
+  );
+  if (!played.ok) throw new Error(`Spotify: ${played.status}`);
+  const { items } = (await played.json()) as { items: { track: Track }[] };
+  const track = items[0]?.track;
+  if (!track) return;
 
-    return {
-        title: track.name,
-        artists: track.artists.map(({ name }) => name).join(", "),
-        url: track.external_urls.spotify,
-        art: track.album.images,
-    };
+  return {
+    title: track.name,
+    artists: track.artists.map(({ name }) => name).join(", "),
+    url: track.external_urls.spotify,
+    art: track.album.images,
+  };
 };
 
 const track = await getLastPlayed().catch((error) => {
-    console.error(error);
+  console.error(error);
 });
 if (track) Astro.response.headers.set("Cache-Control", "public, max-age=60");
 const line = track && `${track.title} by ${track.artists}`;
 ---
 
 <Widget label="Last played song" square>
-    {track ? (
-        <a
-            href={track.url}
-            class="block size-full p-4 focus-ring focus-visible:outline-offset-7"
-        >
-            <span class="sr-only">{track.title} on Spotify</span>
-            {track.art.length > 0 && (
-                <img
-                    src={track.art[0].url}
-                    srcset={track.art
-                        .map(({ url, width }) => `${url} ${width}w`)
-                        .join(", ")}
-                    sizes="(min-width: 80rem) 14rem, (min-width: 36rem) 20rem, 100vw"
-                    alt=""
-                    width={track.art[0].width}
-                    height={track.art[0].height}
-                    class="size-full rounded-sm object-contain lg:rounded-lg"
-                />
-            )}
-        </a>
-    ) : (
-        <p class="grid h-full place-items-center p-4 text-center">
-            Record's scratched.
-        </p>
-    )}
-    <Fragment slot="below">
-        <span class="flex items-center gap-3">
-            <img
-                src={spotify.src}
-                alt="Spotify"
-                width={spotify.width}
-                height={spotify.height}
-                class="w-20 shrink-0"
-            />
-            {line && <Marquee text={line} />}
-        </span>
-    </Fragment>
+  {track ? (
+    <a
+      href={track.url}
+      class="block size-full p-4 focus-ring focus-visible:outline-offset-7"
+    >
+      <span class="sr-only">{track.title} on Spotify</span>
+      {track.art.length > 0 && (
+        <img
+          src={track.art[0].url}
+          srcset={track.art
+            .map(({ url, width }) => `${url} ${width}w`)
+            .join(", ")}
+          sizes="(min-width: 80rem) 14rem, (min-width: 36rem) 20rem, 100vw"
+          alt=""
+          width={track.art[0].width}
+          height={track.art[0].height}
+          class="size-full rounded-sm object-contain lg:rounded-lg"
+        />
+      )}
+    </a>
+  ) : (
+    <p class="grid h-full place-items-center p-4 text-center">
+      Record's scratched.
+    </p>
+  )}
+  <Fragment slot="below">
+    <span class="flex items-center gap-3">
+      <img
+        src={spotify.src}
+        alt="Spotify"
+        width={spotify.width}
+        height={spotify.height}
+        class="w-20 shrink-0"
+      />
+      {line && <Marquee text={line} />}
+    </span>
+  </Fragment>
 </Widget>

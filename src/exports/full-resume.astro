@@ -1,219 +1,218 @@
 ---
 import { Font } from "astro:assets";
 import {
-    title,
-    location,
-    contact,
-    jobs,
-    projects,
-    skills,
-    education,
+  title,
+  location,
+  contact,
+  jobs,
+  projects,
+  skills,
+  education,
 } from "../lib/resume";
 
 // The contact line, in the PDF's order.
 const links = [
-    { label: contact.email, href: `mailto:${contact.email}` },
-    contact.site,
-    contact.github,
-    contact.linkedin,
+  { label: contact.email, href: `mailto:${contact.email}` },
+  contact.site,
+  contact.github,
+  contact.linkedin,
 ];
 ---
 
 <html lang="en-CA">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Font cssVariable="--font-nunito" preload />
-        <title>Resume – Noah Park-Nguyen</title>
-    </head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-nunito" preload />
+    <title>Resume – Noah Park-Nguyen</title>
+  </head>
 
-    <body>
-        <header>
-            <h1>Noah Park-Nguyen</h1>
-            <p class="headline">
-                {title} · {location}
+  <body>
+    <header>
+      <h1>Noah Park-Nguyen</h1>
+      <p class="headline">
+        {title} · {location}
+      </p>
+      <ul class="contact">
+        {links.map(({ label, href }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </header>
+    <main>
+      <section>
+        <h2>SUMMARY</h2>
+        <p>
+          Software developer with an advanced diploma in computing science and
+          federal government experience. At National Defence, built most of a
+          Power Apps tool that replaced the team lead’s manual project tracking
+          and is still in use. At FINTRAC, wrote a Java program alone that cut
+          an API documentation update from about 8 hours to minutes.
+        </p>
+      </section>
+      <section>
+        <h2>EXPERIENCE</h2>
+        {jobs.map((job) => (
+          <article>
+            <div class="row">
+              <h3>
+                {job.title} ({job.program})
+              </h3>
+              <p>{job.when}</p>
+            </div>
+            <p class="where">
+              {job.employer} · {job.workplace}
             </p>
-            <ul class="contact">
-                {links.map(({ label, href }) => (
-                    <li>
-                        <a href={href}>{label}</a>
-                    </li>
-                ))}
+            <ul class="bullets">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
             </ul>
-        </header>
-        <main>
-            <section>
-                <h2>SUMMARY</h2>
-                <p>
-                    Software developer with an advanced diploma in computing
-                    science and federal government experience. At National
-                    Defence, built most of a Power Apps tool that replaced the
-                    team lead’s manual project tracking and is still in use. At
-                    FINTRAC, wrote a Java program alone that cut an API
-                    documentation update from about 8 hours to minutes.
-                </p>
-            </section>
-            <section>
-                <h2>EXPERIENCE</h2>
-                {jobs.map((job) => (
-                    <article>
-                        <div class="row">
-                            <h3>
-                                {job.title} ({job.program})
-                            </h3>
-                            <p>{job.when}</p>
-                        </div>
-                        <p class="where">
-                            {job.employer} · {job.workplace}
-                        </p>
-                        <ul class="bullets">
-                            {job.bullets.map((bullet) => (
-                                <li>{bullet}</li>
-                            ))}
-                        </ul>
-                    </article>
-                ))}
-            </section>
-            <section>
-                <h2>PROJECTS</h2>
-                {projects.map(({ name, link, when, bullets }) => (
-                    <article>
-                        <div class="row">
-                            <h3>
-                                {name} · <a href={`https://${link}`}>{link}</a>
-                            </h3>
-                            <p>{when}</p>
-                        </div>
-                        <ul class="bullets">
-                            {bullets.map((bullet) => (
-                                <li>{bullet}</li>
-                            ))}
-                        </ul>
-                    </article>
-                ))}
-            </section>
-            <section>
-                <h2>SKILLS</h2>
-                <ul class="skills">
-                    {skills.map(({ heading, items }) => (
-                        <li>
-                            <strong>{heading}:</strong> {items.join(", ")}
-                        </li>
-                    ))}
-                </ul>
-            </section>
-            <section>
-                <h2>EDUCATION</h2>
-                <div class="row">
-                    <h3>{education.credential}</h3>
-                    <p>{education.when}</p>
-                </div>
-                <p class="where">
-                    {education.school} · {education.city}
-                </p>
-                <p>
-                    GPA {education.gpa} / 4.0 · Dean’s Honours List, all six
-                    terms · Graduated with honours
-                </p>
-            </section>
-        </main>
-    </body>
+          </article>
+        ))}
+      </section>
+      <section>
+        <h2>PROJECTS</h2>
+        {projects.map(({ name, link, when, bullets }) => (
+          <article>
+            <div class="row">
+              <h3>
+                {name} · <a href={`https://${link}`}>{link}</a>
+              </h3>
+              <p>{when}</p>
+            </div>
+            <ul class="bullets">
+              {bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section>
+        <h2>SKILLS</h2>
+        <ul class="skills">
+          {skills.map(({ heading, items }) => (
+            <li>
+              <strong>{heading}:</strong> {items.join(", ")}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>EDUCATION</h2>
+        <div class="row">
+          <h3>{education.credential}</h3>
+          <p>{education.when}</p>
+        </div>
+        <p class="where">
+          {education.school} · {education.city}
+        </p>
+        <p>
+          GPA {education.gpa} / 4.0 · Dean’s Honours List, all six terms ·
+          Graduated with honours
+        </p>
+      </section>
+    </main>
+  </body>
 </html>
 
 <style is:global>
-    @page {
-        size: letter;
-        margin: 0.5in 0.58in;
-    }
+  @page {
+    size: letter;
+    margin: 0.5in 0.58in;
+  }
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    body {
-        max-width: 7.34in;
-        margin: 0 auto;
-        font-family: var(--font-nunito);
-        font-size: 10pt;
-        line-height: 1.25;
-        color: oklch(29% 0.016 290);
-        print-color-adjust: exact;
-    }
+  body {
+    max-width: 7.34in;
+    margin: 0 auto;
+    font-family: var(--font-nunito);
+    font-size: 10pt;
+    line-height: 1.25;
+    color: oklch(29% 0.016 290);
+    print-color-adjust: exact;
+  }
 
-    h1 {
-        font-size: 20pt;
-        line-height: 1.1;
-    }
+  h1 {
+    font-size: 20pt;
+    line-height: 1.1;
+  }
 
-    h2 {
-        margin: 10px 0 4px;
-        border-bottom: 1px solid;
-        font-size: 10pt;
-        letter-spacing: 0.08em;
-    }
+  h2 {
+    margin: 10px 0 4px;
+    border-bottom: 1px solid;
+    font-size: 10pt;
+    letter-spacing: 0.08em;
+  }
 
-    h3 {
-        font-size: 10pt;
-    }
+  h3 {
+    font-size: 10pt;
+  }
 
-    a {
-        color: inherit;
-        text-decoration: none;
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-    article + article {
-        margin-top: 10px;
-    }
+  article + article {
+    margin-top: 10px;
+  }
 
-    article {
-        break-inside: avoid;
-    }
+  article {
+    break-inside: avoid;
+  }
 
-    .headline {
-        margin-top: 2px;
-        font-weight: 600;
-    }
+  .headline {
+    margin-top: 2px;
+    font-weight: 600;
+  }
 
-    .contact {
-        display: flex;
-        margin-top: 1px;
-        font-size: 9pt;
-        list-style: none;
-    }
+  .contact {
+    display: flex;
+    margin-top: 1px;
+    font-size: 9pt;
+    list-style: none;
+  }
 
-    .contact li + li::before {
-        content: "·";
-        margin: 0 0.3em;
-    }
+  .contact li + li::before {
+    content: "·";
+    margin: 0 0.3em;
+  }
 
-    .row {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-    }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-    .row p {
-        white-space: nowrap;
-    }
+  .row p {
+    white-space: nowrap;
+  }
 
-    .where {
-        color: oklch(40% 0.016 290);
-    }
+  .where {
+    color: oklch(40% 0.016 290);
+  }
 
-    .bullets {
-        padding-left: 16px;
-    }
+  .bullets {
+    padding-left: 16px;
+  }
 
-    .bullets li + li {
-        margin-top: 2px;
-    }
+  .bullets li + li {
+    margin-top: 2px;
+  }
 
-    .skills {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 20px;
-        list-style: none;
-    }
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    list-style: none;
+  }
 </style>

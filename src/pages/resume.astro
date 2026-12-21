@@ -10,150 +10,144 @@ import linkedin from "../assets/logos/linkedin.png";
 import { title, location, contact, jobs, education } from "../lib/resume";
 
 const contactList = [
-    { icon: MapPin, label: location },
-    { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
-    {
-        logo: linkedin,
-        label: contact.linkedin.label,
-        href: contact.linkedin.href,
-    },
-    { icon: GitHub, label: contact.github.label, href: contact.github.href },
+  { icon: MapPin, label: location },
+  { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
+  {
+    logo: linkedin,
+    label: contact.linkedin.label,
+    href: contact.linkedin.href,
+  },
+  { icon: GitHub, label: contact.github.label, href: contact.github.href },
 ];
 
 const skills = [
-    {
-        heading: "Backend",
-        items: ["Java", "Spring Boot", "Node.js", "PostgreSQL"],
-    },
-    {
-        heading: "Frontend",
-        items: ["JavaScript", "React", "Astro", "Tailwind CSS"],
-    },
-    { heading: "Systems", items: ["C", "Linux"] },
-    { heading: "Workflow", items: ["Git", "Maven", "Agile", "Scrum"] },
-    { heading: "Spoken", items: ["English", "French (basic)"] },
+  {
+    heading: "Backend",
+    items: ["Java", "Spring Boot", "Node.js", "PostgreSQL"],
+  },
+  {
+    heading: "Frontend",
+    items: ["JavaScript", "React", "Astro", "Tailwind CSS"],
+  },
+  { heading: "Systems", items: ["C", "Linux"] },
+  { heading: "Workflow", items: ["Git", "Maven", "Agile", "Scrum"] },
+  { heading: "Spoken", items: ["English", "French (basic)"] },
 ];
 ---
 
 <BaseLayout
-    title="Resume – Noah Park-Nguyen"
-    description="The more traditional content for the site: work, education, and skills in a typical resume format."
-    colour="pink"
+  title="Resume – Noah Park-Nguyen"
+  description="The more traditional content for the site: work, education, and skills in a typical resume format."
+  colour="pink"
 >
-    <PageHeading wide>Captain's Log!</PageHeading>
-    <p class="w-full max-w-4xl body-text">
-        A summarized version of my resume. For the real deal,{" "}
-        <a href="/noah-park-nguyen-resume.pdf" class="link">
-            click here
-        </a>
-        .
-    </p>
-    <div class="mt-2 grid w-full max-w-4xl grid-cols-1 ink-box bg-paper md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
-        <div class="grid place-items-center bg-page p-6 md:row-span-2 md:border-r-3 md:border-pen">
-            <div class="size-56 overflow-hidden rounded-full ink-box-sm">
-                <Image
-                    src={headshot}
-                    alt="Me in a grey sweater, smiling slightly, with bare trees behind me."
-                    width={720}
-                    priority
-                    class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
-                />
-            </div>
-        </div>
-        <header class="flex flex-col gap-1 bg-page px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
-            <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
-                Noah <span class="whitespace-nowrap">Park-Nguyen</span>
-            </p>
-            <p class="pixel-label">{title}</p>
-        </header>
-        <div class="space-y-6 border-y-3 border-pen bg-page p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
-            <section class="space-y-4">
-                <h2 class="pixel-label">Contact</h2>
-                <ul role="list" class="space-y-1">
-                    {contactList.map(({ icon: Icon, logo, label, href }) => (
-                        <li class="flex items-center gap-2">
-                            {Icon && (
-                                <Icon
-                                    class="size-4 shrink-0"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {logo && (
-                                <Image
-                                    src={logo}
-                                    alt=""
-                                    width={32}
-                                    loading="eager"
-                                    class="w-4 shrink-0"
-                                />
-                            )}
-                            {href ? (
-                                <a href={href} class="link wrap-anywhere">
-                                    {label}
-                                </a>
-                            ) : (
-                                label
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            </section>
-            {skills.map(({ heading, items }) => (
-                <section class="space-y-4">
-                    <h2 class="pixel-label">{heading}</h2>
-                    <ul
-                        role="list"
-                        class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
-                    >
-                        {items.map((item) => (
-                            <li>{item}</li>
-                        ))}
-                    </ul>
-                </section>
-            ))}
-        </div>
-        <div class="space-y-8 p-6 body-text md:col-start-2 md:row-span-2 md:row-start-2">
-            <section class="space-y-4">
-                <h2 class="pixel-label">Summary</h2>
-                <p>
-                    I'm a 2026 computing science graduate and developer who
-                    builds internal tools at work and websites for fun. With
-                    experience in the federal government, I've worked across
-                    different Agile environments to build and ship products for
-                    several teams.
-                </p>
-            </section>
-            <section class="space-y-4">
-                <h2 class="pixel-label">Timeline</h2>
-                <ol role="list" class="space-y-6 pl-6">
-                    {jobs.map((job) => (
-                        <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
-                            <span
-                                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-page"
-                                aria-hidden="true"
-                            />
-                            <p class="pixel-label">{job.when}</p>
-                            <h3 class="font-bold">
-                                {job.title}, {job.employer}
-                            </h3>
-                            <p>{job.note}</p>
-                        </li>
-                    ))}
-                </ol>
-            </section>
-            <section class="space-y-4">
-                <h2 class="pixel-label">Education</h2>
-                <div class="space-y-1">
-                    <p class="pixel-label">{education.when}</p>
-                    <h3 class="font-bold">
-                        <a href={education.href} class="link">
-                            {education.short}
-                        </a>
-                        , {education.school}
-                    </h3>
-                    <p>Graduated with honours and a {education.gpa} GPA.</p>
-                </div>
-            </section>
-        </div>
+  <PageHeading wide>Captain's Log!</PageHeading>
+  <p class="w-full max-w-4xl body-text">
+    A summarized version of my resume. For the real deal,{" "}
+    <a href="/noah-park-nguyen-resume.pdf" class="link">
+      click here
+    </a>
+    .
+  </p>
+  <div class="mt-2 grid w-full max-w-4xl grid-cols-1 ink-box bg-paper md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
+    <div class="grid place-items-center bg-page p-6 md:row-span-2 md:border-r-3 md:border-pen">
+      <div class="size-56 overflow-hidden rounded-full ink-box-sm">
+        <Image
+          src={headshot}
+          alt="Me in a grey sweater, smiling slightly, with bare trees behind me."
+          width={720}
+          priority
+          class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
+        />
+      </div>
     </div>
+    <header class="flex flex-col gap-1 bg-page px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
+      <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
+        Noah <span class="whitespace-nowrap">Park-Nguyen</span>
+      </p>
+      <p class="pixel-label">{title}</p>
+    </header>
+    <div class="space-y-6 border-y-3 border-pen bg-page p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
+      <section class="space-y-4">
+        <h2 class="pixel-label">Contact</h2>
+        <ul role="list" class="space-y-1">
+          {contactList.map(({ icon: Icon, logo, label, href }) => (
+            <li class="flex items-center gap-2">
+              {Icon && <Icon class="size-4 shrink-0" aria-hidden="true" />}
+              {logo && (
+                <Image
+                  src={logo}
+                  alt=""
+                  width={32}
+                  loading="eager"
+                  class="w-4 shrink-0"
+                />
+              )}
+              {href ? (
+                <a href={href} class="link wrap-anywhere">
+                  {label}
+                </a>
+              ) : (
+                label
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+      {skills.map(({ heading, items }) => (
+        <section class="space-y-4">
+          <h2 class="pixel-label">{heading}</h2>
+          <ul
+            role="list"
+            class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
+          >
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <div class="space-y-8 p-6 body-text md:col-start-2 md:row-span-2 md:row-start-2">
+      <section class="space-y-4">
+        <h2 class="pixel-label">Summary</h2>
+        <p>
+          I'm a 2026 computing science graduate and developer who builds
+          internal tools at work and websites for fun. With experience in the
+          federal government, I've worked across different Agile environments to
+          build and ship products for several teams.
+        </p>
+      </section>
+      <section class="space-y-4">
+        <h2 class="pixel-label">Timeline</h2>
+        <ol role="list" class="space-y-6 pl-6">
+          {jobs.map((job) => (
+            <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
+              <span
+                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-page"
+                aria-hidden="true"
+              />
+              <p class="pixel-label">{job.when}</p>
+              <h3 class="font-bold">
+                {job.title}, {job.employer}
+              </h3>
+              <p>{job.note}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="space-y-4">
+        <h2 class="pixel-label">Education</h2>
+        <div class="space-y-1">
+          <p class="pixel-label">{education.when}</p>
+          <h3 class="font-bold">
+            <a href={education.href} class="link">
+              {education.short}
+            </a>
+            , {education.school}
+          </h3>
+          <p>Graduated with honours and a {education.gpa} GPA.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </BaseLayout>

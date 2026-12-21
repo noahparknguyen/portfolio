@@ -11,141 +11,137 @@ import hornet from "../assets/animations/silksong-hornet.webp";
 import { contact } from "../lib/resume";
 
 const links = [
-    { href: `mailto:${contact.email}`, label: "Email" },
-    { href: contact.linkedin.href, label: "LinkedIn" },
-    { href: contact.github.href, label: "GitHub" },
-    { href: "/colophon/", label: "Colophon" },
+  { href: `mailto:${contact.email}`, label: "Email" },
+  { href: contact.linkedin.href, label: "LinkedIn" },
+  { href: contact.github.href, label: "GitHub" },
+  { href: "/colophon/", label: "Colophon" },
 ];
 ---
 
 <footer class="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t-3 border-pen bg-paper px-4 py-10 sm:px-10">
-    <ul role="list" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+  <ul role="list" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <li>
+      <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
+        Made <span class="animate-reveal-quarter">with</span>
+        <br />
+        <span class="animate-reveal-half">Astro</span>
+      </Badge>
+    </li>
+    <li>
+      <Badge colour="blue" logo={tailwindLogo} href="https://tailwindcss.com/">
+        <span
+          slot="art"
+          class="pointer-events-none absolute inset-0 animate-shine bg-[linear-gradient(110deg,transparent_40%,rgb(255_255_255/0.85)_50%,transparent_60%)] bg-size-[250%_100%] bg-no-repeat"
+          aria-hidden="true"
+        />
+        Styled with
+        <br />
+        Tailwind
+      </Badge>
+    </li>
+    <li>
+      <Badge colour="orange" href="https://indieweb.org/" swap>
+        <img
+          slot="art"
+          src={indiewebLogo.src}
+          alt=""
+          width={indiewebLogo.width}
+          height={indiewebLogo.height}
+          class="h-4 w-auto shrink-0"
+        />
+        Part of the
+        <br />
+        IndieWeb
+      </Badge>
+    </li>
+    <li>
+      <Badge colour="pink" logo={viteLogo} href="https://vite.dev/">
+        Bundled by
+        <br />
+        <span
+          class="inline-block animate-blink border-y-3 border-l-4 border-y-transparent border-l-current"
+          aria-hidden="true"
+        />
+        Vite
+      </Badge>
+    </li>
+    <li>
+      <Badge label="Kirby">
+        <span
+          slot="art"
+          class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
+          style={`background-image: url(${kirby.src})`}
+          aria-hidden="true"
+        />
+      </Badge>
+    </li>
+    <li>
+      <Badge colour="pink" label="Celeste">
+        <span
+          slot="art"
+          class="grid grid-cols-[repeat(3,10px)_22px_repeat(3,10px)] grid-rows-[repeat(2,12px)] place-items-center text-[9px] leading-none"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 12 }, () => (
+            <span>🍓</span>
+          ))}
+          <img
+            src={madeline.src}
+            alt=""
+            width={madeline.width}
+            height={madeline.height}
+            loading="lazy"
+            class="col-start-4 row-span-2 row-start-1 h-5.75 w-auto"
+          />
+        </span>
+      </Badge>
+    </li>
+    <li>
+      <Badge colour="mint" font="pixel">
+        <img
+          slot="art"
+          src={isaac.src}
+          alt=""
+          width={isaac.width}
+          height={isaac.height}
+          loading="lazy"
+          class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
+        />
+        We <span aria-hidden="true">❤️</span>
+        <span class="sr-only">love</span> You
+        <br />
+        Isaac
+      </Badge>
+    </li>
+    <li>
+      <Badge
+        font="pixel"
+        label="Silksong"
+        class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
+      >
+        <img
+          slot="art"
+          src={hornet.src}
+          alt=""
+          width={hornet.width}
+          height={hornet.height}
+          loading="lazy"
+          class="h-4.75 w-auto shrink-0"
+        />
+        oh yeah
+      </Badge>
+    </li>
+  </ul>
+  <div class="flex flex-col gap-3 font-hand text-lg xl:items-end">
+    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
+      {links.map(({ href, label }) => (
         <li>
-            <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
-                Made <span class="animate-reveal-quarter">with</span>
-                <br />
-                <span class="animate-reveal-half">Astro</span>
-            </Badge>
+          <a href={href} class="link">
+            {label}
+          </a>
         </li>
-        <li>
-            <Badge
-                colour="blue"
-                logo={tailwindLogo}
-                href="https://tailwindcss.com/"
-            >
-                <span
-                    slot="art"
-                    class="pointer-events-none absolute inset-0 animate-shine bg-[linear-gradient(110deg,transparent_40%,rgb(255_255_255/0.85)_50%,transparent_60%)] bg-size-[250%_100%] bg-no-repeat"
-                    aria-hidden="true"
-                />
-                Styled with
-                <br />
-                Tailwind
-            </Badge>
-        </li>
-        <li>
-            <Badge colour="orange" href="https://indieweb.org/" swap>
-                <img
-                    slot="art"
-                    src={indiewebLogo.src}
-                    alt=""
-                    width={indiewebLogo.width}
-                    height={indiewebLogo.height}
-                    class="h-4 w-auto shrink-0"
-                />
-                Part of the
-                <br />
-                IndieWeb
-            </Badge>
-        </li>
-        <li>
-            <Badge colour="pink" logo={viteLogo} href="https://vite.dev/">
-                Bundled by
-                <br />
-                <span
-                    class="inline-block animate-blink border-y-3 border-l-4 border-y-transparent border-l-current"
-                    aria-hidden="true"
-                />
-                Vite
-            </Badge>
-        </li>
-        <li>
-            <Badge label="Kirby">
-                <span
-                    slot="art"
-                    class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
-                    style={`background-image: url(${kirby.src})`}
-                    aria-hidden="true"
-                />
-            </Badge>
-        </li>
-        <li>
-            <Badge colour="pink" label="Celeste">
-                <span
-                    slot="art"
-                    class="grid grid-cols-[repeat(3,10px)_22px_repeat(3,10px)] grid-rows-[repeat(2,12px)] place-items-center text-[9px] leading-none"
-                    aria-hidden="true"
-                >
-                    {Array.from({ length: 12 }, () => (
-                        <span>🍓</span>
-                    ))}
-                    <img
-                        src={madeline.src}
-                        alt=""
-                        width={madeline.width}
-                        height={madeline.height}
-                        loading="lazy"
-                        class="col-start-4 row-span-2 row-start-1 h-5.75 w-auto"
-                    />
-                </span>
-            </Badge>
-        </li>
-        <li>
-            <Badge colour="mint" font="pixel">
-                <img
-                    slot="art"
-                    src={isaac.src}
-                    alt=""
-                    width={isaac.width}
-                    height={isaac.height}
-                    loading="lazy"
-                    class="-mr-0.75 h-5.75 w-auto shrink-0 -translate-y-px"
-                />
-                We <span aria-hidden="true">❤️</span>
-                <span class="sr-only">love</span> You
-                <br />
-                Isaac
-            </Badge>
-        </li>
-        <li>
-            <Badge
-                font="pixel"
-                label="Silksong"
-                class="animate-rave after:pointer-events-none after:absolute after:inset-px after:animate-bulbs after:border-2 after:border-dotted after:border-paper"
-            >
-                <img
-                    slot="art"
-                    src={hornet.src}
-                    alt=""
-                    width={hornet.width}
-                    height={hornet.height}
-                    loading="lazy"
-                    class="h-4.75 w-auto shrink-0"
-                />
-                oh yeah
-            </Badge>
-        </li>
+      ))}
     </ul>
-    <div class="flex flex-col gap-3 font-hand text-lg xl:items-end">
-        <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
-            {links.map(({ href, label }) => (
-                <li>
-                    <a href={href} class="link">
-                        {label}
-                    </a>
-                </li>
-            ))}
-        </ul>
-        <p>© 2026 Noah Park-Nguyen</p>
-    </div>
+    <p>© 2026 Noah Park-Nguyen</p>
+  </div>
 </footer>

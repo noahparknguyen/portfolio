@@ -12,227 +12,222 @@ import zsh from "../assets/logos/zsh.svg";
 import javascript from "../assets/logos/javascript.svg";
 
 const techs: { name: string; logo: ImageMetadata }[] = [
-    { name: "Zed", logo: zed },
-    { name: "Obsidian", logo: obsidian },
-    { name: "Ubuntu", logo: ubuntu },
-    { name: "Astro", logo: astro },
-    { name: "Tailwind CSS", logo: tailwind },
-    { name: "Vite", logo: vite },
-    { name: "Java", logo: java },
-    { name: "Firefox", logo: firefox },
-    { name: "Zsh", logo: zsh },
-    { name: "JavaScript", logo: javascript },
+  { name: "Zed", logo: zed },
+  { name: "Obsidian", logo: obsidian },
+  { name: "Ubuntu", logo: ubuntu },
+  { name: "Astro", logo: astro },
+  { name: "Tailwind CSS", logo: tailwind },
+  { name: "Vite", logo: vite },
+  { name: "Java", logo: java },
+  { name: "Firefox", logo: firefox },
+  { name: "Zsh", logo: zsh },
+  { name: "JavaScript", logo: javascript },
 ];
 ---
 
 <div class="relative h-full overflow-hidden contain-size" data-tech-pit>
-    <ul
-        role="list"
-        class="flex h-full flex-wrap content-end justify-center gap-1 p-1 [@media(scripting:enabled)]:invisible"
-    >
-        {techs.map(({ name, logo }) => (
-            <li
-                title={name}
-                class="grid size-18 place-items-center rounded-full border-3 border-pen bg-page select-none"
-            >
-                <img
-                    src={logo.src}
-                    alt={name}
-                    width={logo.width}
-                    height={logo.height}
-                    draggable="false"
-                    class="pointer-events-none size-10 object-contain"
-                />
-            </li>
-        ))}
-    </ul>
+  <ul
+    role="list"
+    class="flex h-full flex-wrap content-end justify-center gap-1 p-1 [@media(scripting:enabled)]:invisible"
+  >
+    {techs.map(({ name, logo }) => (
+      <li
+        title={name}
+        class="grid size-18 place-items-center rounded-full border-3 border-pen bg-page select-none"
+      >
+        <img
+          src={logo.src}
+          alt={name}
+          width={logo.width}
+          height={logo.height}
+          draggable="false"
+          class="pointer-events-none size-10 object-contain"
+        />
+      </li>
+    ))}
+  </ul>
 </div>
 
 <script>
-    import Matter from "matter-js";
+  import Matter from "matter-js";
 
-    const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
+  const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
 
-    type MouseHandlers = Record<
-        "mousewheel" | "mousemove" | "mousedown" | "mouseup",
-        EventListener
-    >;
+  type MouseHandlers = Record<
+    "mousewheel" | "mousemove" | "mousedown" | "mouseup",
+    EventListener
+  >;
 
-    const pit = document.querySelector<HTMLElement>("[data-tech-pit]");
+  const pit = document.querySelector<HTMLElement>("[data-tech-pit]");
 
-    if (pit) {
-        const list = pit.querySelector("ul")!;
-        const items = [...list.querySelectorAll<HTMLElement>("li")];
-        const radii = items.map(() => Math.round(28 + Math.random() * 12));
-        const thickness = 100;
-        const step = 1000 / 60;
+  if (pit) {
+    const list = pit.querySelector("ul")!;
+    const items = [...list.querySelectorAll<HTMLElement>("li")];
+    const radii = items.map(() => Math.round(28 + Math.random() * 12));
+    const thickness = 100;
+    const step = 1000 / 60;
 
-        let width = pit.clientWidth;
-        let height = pit.clientHeight;
+    let width = pit.clientWidth;
+    let height = pit.clientHeight;
 
-        const engine = Engine.create({ enableSleeping: true });
-        let walls: Matter.Body[] = [];
+    const engine = Engine.create({ enableSleeping: true });
+    let walls: Matter.Body[] = [];
 
-        const placeWalls = () => {
-            const tall = height * 4 + thickness * 2;
-            const side = { isStatic: true };
-            Composite.remove(engine.world, walls);
-            walls = [
-                Bodies.rectangle(
-                    width / 2,
-                    height + thickness / 2,
-                    width + thickness * 2,
-                    thickness,
-                    side,
-                ),
-                Bodies.rectangle(
-                    -thickness / 2,
-                    height - tall / 2,
-                    thickness,
-                    tall,
-                    side,
-                ),
-                Bodies.rectangle(
-                    width + thickness / 2,
-                    height - tall / 2,
-                    thickness,
-                    tall,
-                    side,
-                ),
-            ];
-            Composite.add(engine.world, walls);
-        };
+    const placeWalls = () => {
+      const tall = height * 4 + thickness * 2;
+      const side = { isStatic: true };
+      Composite.remove(engine.world, walls);
+      walls = [
+        Bodies.rectangle(
+          width / 2,
+          height + thickness / 2,
+          width + thickness * 2,
+          thickness,
+          side,
+        ),
+        Bodies.rectangle(
+          -thickness / 2,
+          height - tall / 2,
+          thickness,
+          tall,
+          side,
+        ),
+        Bodies.rectangle(
+          width + thickness / 2,
+          height - tall / 2,
+          thickness,
+          tall,
+          side,
+        ),
+      ];
+      Composite.add(engine.world, walls);
+    };
 
-        const spawn = (radius: number, i: number) => ({
-            x: radius + Math.random() * Math.max(width - radius * 2, 0),
-            y: -radius - i * 60,
-        });
+    const spawn = (radius: number, i: number) => ({
+      x: radius + Math.random() * Math.max(width - radius * 2, 0),
+      y: -radius - i * 60,
+    });
 
-        const balls = radii.map((radius, i) => {
-            const { x, y } = spawn(radius, i);
-            return Bodies.circle(x, y, radius, {
-                restitution: 0.4,
-                friction: 0.05,
-                frictionAir: 0.01,
-                angle: Math.random() * Math.PI * 2,
-            });
-        });
+    const balls = radii.map((radius, i) => {
+      const { x, y } = spawn(radius, i);
+      return Bodies.circle(x, y, radius, {
+        restitution: 0.4,
+        friction: 0.05,
+        frictionAir: 0.01,
+        angle: Math.random() * Math.PI * 2,
+      });
+    });
 
-        placeWalls();
-        Composite.add(engine.world, balls);
+    placeWalls();
+    Composite.add(engine.world, balls);
 
-        list.classList.remove("flex", "[@media(scripting:enabled)]:invisible");
-        list.classList.add("block");
-        items.forEach((item, i) => {
-            item.classList.add("absolute", "top-0", "left-0");
-            item.style.width = item.style.height = `${radii[i] * 2}px`;
-            const logo = item.querySelector("img")!;
-            logo.style.width =
-                logo.style.height = `${Math.round(radii[i] * 1.1)}px`;
-        });
+    list.classList.remove("flex", "[@media(scripting:enabled)]:invisible");
+    list.classList.add("block");
+    items.forEach((item, i) => {
+      item.classList.add("absolute", "top-0", "left-0");
+      item.style.width = item.style.height = `${radii[i] * 2}px`;
+      const logo = item.querySelector("img")!;
+      logo.style.width = logo.style.height = `${Math.round(radii[i] * 1.1)}px`;
+    });
 
-        const draw = () => {
-            balls.forEach((ball, i) => {
-                const { x, y } = ball.position;
-                items[i].style.transform =
-                    `translate(${x - radii[i]}px, ${y - radii[i]}px) rotate(${ball.angle}rad)`;
-            });
-        };
+    const draw = () => {
+      balls.forEach((ball, i) => {
+        const { x, y } = ball.position;
+        items[i].style.transform =
+          `translate(${x - radii[i]}px, ${y - radii[i]}px) rotate(${ball.angle}rad)`;
+      });
+    };
 
-        draw();
+    draw();
 
-        const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches
-            ? Mouse.create(pit)
-            : undefined;
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches
+      ? Mouse.create(pit)
+      : undefined;
 
-        if (mouse) {
-            const handlers = mouse as unknown as MouseHandlers;
-            pit.removeEventListener("wheel", handlers.mousewheel);
-            pit.removeEventListener("touchmove", handlers.mousemove);
-            pit.removeEventListener("touchstart", handlers.mousedown);
-            pit.removeEventListener("touchend", handlers.mouseup);
-            pit.addEventListener("mouseleave", () => {
-                mouse.button = -1;
-            });
-            pit.addEventListener("mousedown", () => start());
+    if (mouse) {
+      const handlers = mouse as unknown as MouseHandlers;
+      pit.removeEventListener("wheel", handlers.mousewheel);
+      pit.removeEventListener("touchmove", handlers.mousemove);
+      pit.removeEventListener("touchstart", handlers.mousedown);
+      pit.removeEventListener("touchend", handlers.mouseup);
+      pit.addEventListener("mouseleave", () => {
+        mouse.button = -1;
+      });
+      pit.addEventListener("mousedown", () => start());
 
-            Composite.add(
-                engine.world,
-                MouseConstraint.create(engine, {
-                    mouse,
-                    constraint: { stiffness: 0.2 },
-                }),
-            );
-            pit.classList.add("cursor-grab", "active:cursor-grabbing");
-        }
-
-        let frame = 0;
-        let last = 0;
-        let pending = 0;
-
-        const tick = (time: number) => {
-            pending = Math.min(pending + time - last, step * 4);
-            last = time;
-            while (pending >= step) {
-                Engine.update(engine, step);
-                pending -= step;
-            }
-            balls.forEach((ball, i) => {
-                const { x, y } = ball.position;
-                const out = radii[i] * 4;
-                if (y > height + out || x < -out || x > width + out) {
-                    Body.setPosition(ball, spawn(radii[i], 0));
-                    Body.setVelocity(ball, { x: 0, y: 0 });
-                }
-            });
-            draw();
-            if (mouse?.button !== 0 && balls.every((ball) => ball.isSleeping))
-                stop();
-            else frame = requestAnimationFrame(tick);
-        };
-
-        const start = () => {
-            if (frame) return;
-            last = performance.now();
-            frame = requestAnimationFrame(tick);
-        };
-
-        const stop = () => {
-            cancelAnimationFrame(frame);
-            frame = 0;
-        };
-
-        let inView = false;
-
-        new IntersectionObserver(
-            (entries) => {
-                inView = entries.at(-1)!.isIntersecting;
-                if (inView) start();
-                else stop();
-            },
-            { threshold: 0.4 },
-        ).observe(pit);
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.hidden) stop();
-            else if (inView) start();
-        });
-
-        new ResizeObserver(() => {
-            width = pit.clientWidth;
-            height = pit.clientHeight;
-            placeWalls();
-            balls.forEach((ball, i) => {
-                Matter.Sleeping.set(ball, false);
-                Body.setPosition(ball, {
-                    x: Math.min(
-                        Math.max(ball.position.x, radii[i]),
-                        width - radii[i],
-                    ),
-                    y: Math.min(ball.position.y, height - radii[i]),
-                });
-            });
-            if (inView) start();
-        }).observe(pit);
+      Composite.add(
+        engine.world,
+        MouseConstraint.create(engine, {
+          mouse,
+          constraint: { stiffness: 0.2 },
+        }),
+      );
+      pit.classList.add("cursor-grab", "active:cursor-grabbing");
     }
+
+    let frame = 0;
+    let last = 0;
+    let pending = 0;
+
+    const tick = (time: number) => {
+      pending = Math.min(pending + time - last, step * 4);
+      last = time;
+      while (pending >= step) {
+        Engine.update(engine, step);
+        pending -= step;
+      }
+      balls.forEach((ball, i) => {
+        const { x, y } = ball.position;
+        const out = radii[i] * 4;
+        if (y > height + out || x < -out || x > width + out) {
+          Body.setPosition(ball, spawn(radii[i], 0));
+          Body.setVelocity(ball, { x: 0, y: 0 });
+        }
+      });
+      draw();
+      if (mouse?.button !== 0 && balls.every((ball) => ball.isSleeping)) stop();
+      else frame = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    let inView = false;
+
+    new IntersectionObserver(
+      (entries) => {
+        inView = entries.at(-1)!.isIntersecting;
+        if (inView) start();
+        else stop();
+      },
+      { threshold: 0.4 },
+    ).observe(pit);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else if (inView) start();
+    });
+
+    new ResizeObserver(() => {
+      width = pit.clientWidth;
+      height = pit.clientHeight;
+      placeWalls();
+      balls.forEach((ball, i) => {
+        Matter.Sleeping.set(ball, false);
+        Body.setPosition(ball, {
+          x: Math.min(Math.max(ball.position.x, radii[i]), width - radii[i]),
+          y: Math.min(ball.position.y, height - radii[i]),
+        });
+      });
+      if (inView) start();
+    }).observe(pit);
+  }
 </script>

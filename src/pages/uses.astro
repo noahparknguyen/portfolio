@@ -16,231 +16,231 @@ import zsh from "../assets/logos/zsh.svg";
 import c from "../assets/logos/c.svg";
 
 const software: {
-    heading: string;
-    items: Item[];
-    also: { name: string; href: string }[];
+  heading: string;
+  items: Item[];
+  also: { name: string; href: string }[];
 }[] = [
-    {
-        heading: "Apps",
-        items: [
-            {
-                name: "Zed",
-                href: "https://zed.dev",
-                why: "My everyday code editor, and a better way of pronouncing Z, eh.",
-                logo: { src: zed, side: "right", class: "-top-10 mx-36" },
-            },
-            {
-                name: "IntelliJ IDEA",
-                href: "https://www.jetbrains.com/idea/",
-                why: "The best Java IDE that eclipsed the rest (get it?).",
-            },
-            {
-                name: "Obsidian",
-                href: "https://obsidian.md",
-                why: "My note-taking app. A few more pieces and we can reach the Nether.",
-                logo: { src: obsidian, side: "left", class: "-top-12 mx-20" },
-            },
-            {
-                name: "ONLYOFFICE",
-                href: "https://www.onlyoffice.com",
-                why: "Nice and simple. Also, I didn't want to pay a million dollars a year for Microsoft 365.",
-            },
-            {
-                name: "Bruno",
-                href: "https://www.usebruno.com",
-                why: "The easiest way to test your APIs. I'll talk about Bruno all day.",
-                logo: { src: bruno, side: "right", class: "-top-2 mx-40" },
-            },
-            {
-                name: "OpenTabletDriver",
-                href: "https://opentabletdriver.net",
-                why: "It's so much easier to trace code by drawing it out.",
-                logo: {
-                    src: openTabletDriver,
-                    side: "left",
-                    class: "top-2 mx-16",
-                },
-            },
-        ],
-        also: [
-            { name: "Firefox", href: "https://www.firefox.com/" },
-            { name: "Steam", href: "https://store.steampowered.com" },
-            { name: "7-Zip", href: "https://www.7-zip.org" },
-            { name: "Thorium Reader", href: "https://thorium.edrlab.org/en/" },
-            { name: "Neovim", href: "https://neovim.io" },
-        ],
-    },
-    {
-        heading: "System",
-        items: [
-            {
-                name: "Scoop",
-                href: "https://scoop.sh",
-                why: "How I keep installs clean on the Windows side of things.",
-                logo: { src: scoop, side: "right", class: "-top-14 mx-24" },
-            },
-            {
-                name: "Ubuntu",
-                href: "https://ubuntu.com",
-                why: "My WSL install, and a nice gateway Linux OS for a Windows head like me.",
-                logo: { src: ubuntu, side: "left", class: "-top-16 mx-40" },
-            },
-            {
-                name: "Zsh, Starship, and fzf",
-                why: "My terminal setup. Zsh for auto-complete, Starship for its speed, and fzf for history searching.",
-                logo: { src: zsh, side: "right", class: "-top-4 mx-32" },
-            },
-        ],
-        also: [
-            {
-                name: "WinGet",
-                href: "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
-            },
-            {
-                name: "PowerToys",
-                href: "https://learn.microsoft.com/en-us/windows/powertoys/",
-            },
-            {
-                name: "Windows Terminal",
-                href: "https://learn.microsoft.com/en-us/windows/terminal/",
-            },
-            { name: "Git", href: "https://git-scm.com" },
-            { name: "ripgrep", href: "https://github.com/BurntSushi/ripgrep" },
-            { name: "fd", href: "https://github.com/sharkdp/fd" },
-            { name: "jq", href: "https://jqlang.org" },
-        ],
-    },
-    {
-        heading: "Languages & tools",
-        items: [
-            {
-                name: "Java",
-                href: "https://openjdk.org",
-                why: "My main programming language. Java enjoyers, where you at?",
-                logo: { src: java, side: "left", class: "-top-4 mx-24" },
-            },
-            {
-                name: "Spring Boot, PostgreSQL, and Maven",
-                why: "My backend stack. An easy yet effective way of developing full enterprise apps.",
-            },
-            {
-                name: "JavaScript",
-                href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-                why: "You can't be a web developer without it, although sometimes I wish you could.",
-                logo: { src: javascript, side: "right", class: "-top-6 mx-36" },
-            },
-            {
-                name: "C",
-                href: "https://www.open-std.org/jtc1/sc22/wg14/",
-                why: "I hope to get my C skills on par with my Java skills someday.",
-                logo: { src: c, side: "left", class: "-top-6 mx-36" },
-            },
-            {
-                name: "Cloudflare Workers",
-                href: "https://workers.cloudflare.com",
-                why: "How I currently host all my projects.",
-            },
-        ],
-        also: [
-            { name: "Node.js", href: "https://nodejs.org" },
-            { name: "pnpm", href: "https://pnpm.io" },
-            { name: "Python", href: "https://www.python.org" },
-            { name: "uv", href: "https://docs.astral.sh/uv/" },
-        ],
-    },
+  {
+    heading: "Apps",
+    items: [
+      {
+        name: "Zed",
+        href: "https://zed.dev",
+        why: "My everyday code editor, and a better way of pronouncing Z, eh.",
+        logo: { src: zed, side: "right", class: "-top-10 mx-36" },
+      },
+      {
+        name: "IntelliJ IDEA",
+        href: "https://www.jetbrains.com/idea/",
+        why: "The best Java IDE that eclipsed the rest (get it?).",
+      },
+      {
+        name: "Obsidian",
+        href: "https://obsidian.md",
+        why: "My note-taking app. A few more pieces and we can reach the Nether.",
+        logo: { src: obsidian, side: "left", class: "-top-12 mx-20" },
+      },
+      {
+        name: "ONLYOFFICE",
+        href: "https://www.onlyoffice.com",
+        why: "Nice and simple. Also, I didn't want to pay a million dollars a year for Microsoft 365.",
+      },
+      {
+        name: "Bruno",
+        href: "https://www.usebruno.com",
+        why: "The easiest way to test your APIs. I'll talk about Bruno all day.",
+        logo: { src: bruno, side: "right", class: "-top-2 mx-40" },
+      },
+      {
+        name: "OpenTabletDriver",
+        href: "https://opentabletdriver.net",
+        why: "It's so much easier to trace code by drawing it out.",
+        logo: {
+          src: openTabletDriver,
+          side: "left",
+          class: "top-2 mx-16",
+        },
+      },
+    ],
+    also: [
+      { name: "Firefox", href: "https://www.firefox.com/" },
+      { name: "Steam", href: "https://store.steampowered.com" },
+      { name: "7-Zip", href: "https://www.7-zip.org" },
+      { name: "Thorium Reader", href: "https://thorium.edrlab.org/en/" },
+      { name: "Neovim", href: "https://neovim.io" },
+    ],
+  },
+  {
+    heading: "System",
+    items: [
+      {
+        name: "Scoop",
+        href: "https://scoop.sh",
+        why: "How I keep installs clean on the Windows side of things.",
+        logo: { src: scoop, side: "right", class: "-top-14 mx-24" },
+      },
+      {
+        name: "Ubuntu",
+        href: "https://ubuntu.com",
+        why: "My WSL install, and a nice gateway Linux OS for a Windows head like me.",
+        logo: { src: ubuntu, side: "left", class: "-top-16 mx-40" },
+      },
+      {
+        name: "Zsh, Starship, and fzf",
+        why: "My terminal setup. Zsh for auto-complete, Starship for its speed, and fzf for history searching.",
+        logo: { src: zsh, side: "right", class: "-top-4 mx-32" },
+      },
+    ],
+    also: [
+      {
+        name: "WinGet",
+        href: "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
+      },
+      {
+        name: "PowerToys",
+        href: "https://learn.microsoft.com/en-us/windows/powertoys/",
+      },
+      {
+        name: "Windows Terminal",
+        href: "https://learn.microsoft.com/en-us/windows/terminal/",
+      },
+      { name: "Git", href: "https://git-scm.com" },
+      { name: "ripgrep", href: "https://github.com/BurntSushi/ripgrep" },
+      { name: "fd", href: "https://github.com/sharkdp/fd" },
+      { name: "jq", href: "https://jqlang.org" },
+    ],
+  },
+  {
+    heading: "Languages & tools",
+    items: [
+      {
+        name: "Java",
+        href: "https://openjdk.org",
+        why: "My main programming language. Java enjoyers, where you at?",
+        logo: { src: java, side: "left", class: "-top-4 mx-24" },
+      },
+      {
+        name: "Spring Boot, PostgreSQL, and Maven",
+        why: "My backend stack. An easy yet effective way of developing full enterprise apps.",
+      },
+      {
+        name: "JavaScript",
+        href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        why: "You can't be a web developer without it, although sometimes I wish you could.",
+        logo: { src: javascript, side: "right", class: "-top-6 mx-36" },
+      },
+      {
+        name: "C",
+        href: "https://www.open-std.org/jtc1/sc22/wg14/",
+        why: "I hope to get my C skills on par with my Java skills someday.",
+        logo: { src: c, side: "left", class: "-top-6 mx-36" },
+      },
+      {
+        name: "Cloudflare Workers",
+        href: "https://workers.cloudflare.com",
+        why: "How I currently host all my projects.",
+      },
+    ],
+    also: [
+      { name: "Node.js", href: "https://nodejs.org" },
+      { name: "pnpm", href: "https://pnpm.io" },
+      { name: "Python", href: "https://www.python.org" },
+      { name: "uv", href: "https://docs.astral.sh/uv/" },
+    ],
+  },
 ];
 
 const hardware: Item[] = [
-    { name: "Lenovo ThinkPad", why: "My laptop, going on four years now." },
-    {
-        name: "Varmilo VA108M",
-        why: "My gaming keyboard for whenever I need a full-sized layout.",
-    },
-    {
-        name: "Logitech G PRO Wireless",
-        why: "My gaming mouse. I just use it as a regular mouse, though.",
-    },
-    {
-        name: "Wacom Intuos Pen & Touch",
-        why: "My drawing tablet for when I need to write down notes or draw out diagrams.",
-    },
+  { name: "Lenovo ThinkPad", why: "My laptop, going on four years now." },
+  {
+    name: "Varmilo VA108M",
+    why: "My gaming keyboard for whenever I need a full-sized layout.",
+  },
+  {
+    name: "Logitech G PRO Wireless",
+    why: "My gaming mouse. I just use it as a regular mouse, though.",
+  },
+  {
+    name: "Wacom Intuos Pen & Touch",
+    why: "My drawing tablet for when I need to write down notes or draw out diagrams.",
+  },
 ];
 ---
 
 <BaseLayout
-    title="Uses – Noah Park-Nguyen"
-    description="Every single tool in my toolkit. All the software and hardware I actively use in my workflow."
-    colour="orange"
+  title="Uses – Noah Park-Nguyen"
+  description="Every single tool in my toolkit. All the software and hardware I actively use in my workflow."
+  colour="orange"
 >
-    <PageHeading>Tools of the trade!</PageHeading>
-    <p class="w-full max-w-2xl body-text">
-        What I use, and why I use it. Inspired by{" "}
-        <a href="https://wesbos.com/uses" class="link">
-            Wes Bos's uses page
-        </a>
-        .
-    </p>
-    <div class="mt-2 w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
-        <section class="space-y-4">
-            <h2 class="pixel-label">House rules</h2>
-            <p>
-                <Highlight>Free for me.</Highlight> I'm not against people
-                trying to make some cash. It's just that, in the world of tech,
-                if there's a program or tool that costs money, chances are
-                there's some free alternative out there that's just as good.
-            </p>
-            <p>
-                <Highlight>Open sesame.</Highlight> A program being open source
-                can do a lot. In most cases, once you download it, you get to
-                own it. If something's broken, it's easy to roll back to a
-                previous version, or send in feedback for fixes.
-            </p>
-            <p>
-                <Highlight>Don't mess with me.</Highlight> I play around with a
-                ton of new tools and software. All that installing, updating,
-                and removing tends to leave a mess. Deleting something should
-                remove it without a trace.
-            </p>
-            <Scribble>This is how I pick out friends as well.</Scribble>
-        </section>
-        {software.map(({ heading, items, also }) => (
-            <section class="space-y-4">
-                <h2 class="pixel-label">{heading}</h2>
-                <UsesList items={items} />
-                <p>
-                    <span class="font-bold">Also:</span>{" "}
-                    {also.map(({ name, href }, i) => (
-                        <Fragment>
-                            <a href={href} class="link">
-                                {name}
-                            </a>
-                            {i < also.length - 2
-                                ? ", "
-                                : i === also.length - 2
-                                  ? ", and "
-                                  : "."}
-                        </Fragment>
-                    ))}
-                </p>
-            </section>
-        ))}
-        <section class="space-y-4">
-            <h2 class="pixel-label">Desk</h2>
-            <p>
-                I used to be a big accessory person: three huge monitors,
-                multiple mechanical keyboards, and all these other fancy gadgets
-                I thought made me more efficient.
-            </p>
-            <p>
-                After moving to Ottawa for school and leaving all my stuff
-                behind, I figured out how to work just as effectively with only
-                my laptop. Now I can work the exact same way wherever I go,
-                whether that be at home, at a café, or on a plane.
-            </p>
-            <Scribble>
-                That leaves room for more important things, like my Wii U.
-            </Scribble>
-            <UsesList items={hardware} />
-        </section>
-    </div>
+  <PageHeading>Tools of the trade!</PageHeading>
+  <p class="w-full max-w-2xl body-text">
+    What I use, and why I use it. Inspired by{" "}
+    <a href="https://wesbos.com/uses" class="link">
+      Wes Bos's uses page
+    </a>
+    .
+  </p>
+  <div class="mt-2 w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
+    <section class="space-y-4">
+      <h2 class="pixel-label">House rules</h2>
+      <p>
+        <Highlight>Free for me.</Highlight> I'm not against people trying to
+        make some cash. It's just that, in the world of tech, if there's a
+        program or tool that costs money, chances are there's some free
+        alternative out there that's just as good.
+      </p>
+      <p>
+        <Highlight>Open sesame.</Highlight> A program being open source can do a
+        lot. In most cases, once you download it, you get to own it. If
+        something's broken, it's easy to roll back to a previous version, or
+        send in feedback for fixes.
+      </p>
+      <p>
+        <Highlight>Don't mess with me.</Highlight> I play around with a ton of
+        new tools and software. All that installing, updating, and removing
+        tends to leave a mess. Deleting something should remove it without a
+        trace.
+      </p>
+      <Scribble>This is how I pick out friends as well.</Scribble>
+    </section>
+    {software.map(({ heading, items, also }) => (
+      <section class="space-y-4">
+        <h2 class="pixel-label">{heading}</h2>
+        <UsesList items={items} />
+        <p>
+          <span class="font-bold">Also:</span>{" "}
+          {also.map(({ name, href }, i) => (
+            <Fragment>
+              <a href={href} class="link">
+                {name}
+              </a>
+              {i < also.length - 2
+                ? ", "
+                : i === also.length - 2
+                  ? ", and "
+                  : "."}
+            </Fragment>
+          ))}
+        </p>
+      </section>
+    ))}
+    <section class="space-y-4">
+      <h2 class="pixel-label">Desk</h2>
+      <p>
+        I used to be a big accessory person: three huge monitors, multiple
+        mechanical keyboards, and all these other fancy gadgets I thought made
+        me more efficient.
+      </p>
+      <p>
+        After moving to Ottawa for school and leaving all my stuff behind, I
+        figured out how to work just as effectively with only my laptop. Now I
+        can work the exact same way wherever I go, whether that be at home, at a
+        café, or on a plane.
+      </p>
+      <Scribble>
+        That leaves room for more important things, like my Wii U.
+      </Scribble>
+      <UsesList items={hardware} />
+    </section>
+  </div>
 </BaseLayout>

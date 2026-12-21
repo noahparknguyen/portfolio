@@ -3,47 +3,47 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-    src: ImageMetadata;
-    alt: string;
-    position?: string;
-    tilt?: number;
-    inline?: boolean;
-    nested?: boolean;
-    class?: string;
+  src: ImageMetadata;
+  alt: string;
+  position?: string;
+  tilt?: number;
+  inline?: boolean;
+  nested?: boolean;
+  class?: string;
 }
 
 const {
-    src,
-    alt,
-    position = "center",
-    tilt = 0,
-    inline = false,
-    nested = false,
-    class: className,
+  src,
+  alt,
+  position = "center",
+  tilt = 0,
+  inline = false,
+  nested = false,
+  class: className,
 } = Astro.props;
 ---
 
 <figure
-    class:list={[
-        "w-56 bg-paper p-4 pb-12",
-        nested ? "ink-box-sm" : "ink-box",
-        inline ? "relative" : "absolute max-xl:sr-only max-xl:inset-0",
-        className,
-    ]}
-    style={`rotate: ${tilt}deg`}
+  class:list={[
+    "w-56 bg-paper p-4 pb-12",
+    nested ? "ink-box-sm" : "ink-box",
+    inline ? "relative" : "absolute max-xl:sr-only max-xl:inset-0",
+    className,
+  ]}
+  style={`rotate: ${tilt}deg`}
 >
-    <Image
-        src={src}
-        alt={alt}
-        width={384}
-        height={384}
-        fit="cover"
-        position={position}
-        class="aspect-square w-full"
-    />
-    {Astro.slots.has("default") && (
-        <figcaption class="absolute inset-x-4 bottom-0 flex h-12 items-center justify-center font-hand text-base leading-snug tracking-normal">
-            <slot />
-        </figcaption>
-    )}
+  <Image
+    src={src}
+    alt={alt}
+    width={384}
+    height={384}
+    fit="cover"
+    position={position}
+    class="aspect-square w-full"
+  />
+  {Astro.slots.has("default") && (
+    <figcaption class="absolute inset-x-4 bottom-0 flex h-12 items-center justify-center font-hand text-base leading-snug tracking-normal">
+      <slot />
+    </figcaption>
+  )}
 </figure>

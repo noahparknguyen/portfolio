@@ -7,9 +7,9 @@ import type { Highlighter } from "../lib/colours";
 import "../styles/global.css";
 
 interface Props {
-    title: string;
-    description?: string;
-    colour: Highlighter;
+  title: string;
+  description?: string;
+  colour: Highlighter;
 }
 
 const { title, description, colour } = Astro.props;
@@ -17,53 +17,51 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en-CA">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" href="/favicon.ico" sizes="32x32" />
-        <link rel="icon" href={mark.src} type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="sitemap" href="/sitemap-index.xml" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="generator" content={Astro.generator} />
-        {description && <meta name="description" content={description} />}
-        <link rel="canonical" href={canonical} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:title" content={title} />
-        {description && (
-            <meta property="og:description" content={description} />
-        )}
-        <meta property="og:site_name" content="Noah Park-Nguyen" />
-        <meta property="og:locale" content="en_CA" />
-        <meta property="og:image" content={new URL("/og.png", Astro.site)} />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-            property="og:image:alt"
-            content="A mint ball with a sideways smiley face, on graph paper."
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <Font cssVariable="--font-shantell-sans" preload />
-        <Font cssVariable="--font-nunito" preload />
-        <Font cssVariable="--font-silkscreen" preload />
-        <title>{title}</title>
-    </head>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href={mark.src} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content="Noah Park-Nguyen" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A mint ball with a sideways smiley face, on graph paper."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-shantell-sans" preload />
+    <Font cssVariable="--font-nunito" preload />
+    <Font cssVariable="--font-silkscreen" preload />
+    <title>{title}</title>
+  </head>
 
-    <body
-        class="flex min-h-svh flex-col"
-        style={`--color-page: var(--color-highlight-${colour})`}
+  <body
+    class="flex min-h-svh flex-col"
+    style={`--color-page: var(--color-highlight-${colour})`}
+  >
+    <a
+      href="#main"
+      class="absolute -top-16 left-4 z-20 ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold focus-ring focus:top-3 sm:left-10"
     >
-        <a
-            href="#main"
-            class="absolute -top-16 left-4 z-20 ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold focus-ring focus:top-3 sm:left-10"
-        >
-            Skip to content
-        </a>
-        <Header />
-        <main id="main" class="flex flex-col items-center px-4 py-16">
-            <slot />
-        </main>
-        <Footer />
-    </body>
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex flex-col items-center px-4 py-16">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>

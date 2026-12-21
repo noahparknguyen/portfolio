@@ -8,138 +8,125 @@ import { bullets } from "../lib/bullets";
 ---
 
 <BaseLayout
-    title="Now – Noah Park-Nguyen"
-    description="What I'm up to at this very moment, from games I'm playing to software I'm learning."
-    colour="turquoise"
+  title="Now – Noah Park-Nguyen"
+  description="What I'm up to at this very moment, from games I'm playing to software I'm learning."
+  colour="turquoise"
 >
-    <PageHeading>What's going on?</PageHeading>
-    <div class="w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
-        <div class="flex flex-col gap-6 border-b-3 border-pen pb-3 md:flex-row md:items-start md:justify-between">
-            <div class="space-y-2">
-                <p class="font-hand text-3xl font-bold">
-                    Updated Dec&nbsp;2026
-                </p>
-                <p>
-                    Everything I'm up to at this very moment. Inspired by{" "}
-                    <a href="https://nownownow.com" class="link">
-                        Derek Sivers's nownownow.com
-                    </a>
-                    .
-                </p>
-            </div>
-            <StickyNote
-                tilt={2}
-                inline
-                nested
-                class="mb-3 min-h-0! max-md:mx-auto"
-            >
-                <p class="font-bold">Key</p>
-                <ul
-                    role="list"
-                    class="mt-2 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1"
-                >
-                    {Object.values(bullets).map(({ symbol, label }) => (
-                        <li class="flex items-baseline">
-                            <span
-                                class="w-6 shrink-0 text-xl font-bold"
-                                aria-hidden="true"
-                            >
-                                {symbol}
-                            </span>
-                            {label}
-                        </li>
-                    ))}
-                </ul>
-            </StickyNote>
-        </div>
-        <section class="space-y-4">
-            <h2 class="pixel-label">Building</h2>
-            <ul role="list" class="space-y-4 pl-7">
-                <Bullet type="task">
-                    I'm writing a{" "}
-                    <Highlight>beginner-friendly Java course</Highlight> called{" "}
-                    <a href="https://past-the-plateau.noahpn.dev" class="link">
-                        Past the Plateau
-                    </a>{" "}
-                    that teaches you the ins and outs of both the Java language
-                    and platform.
-                </Bullet>
-                <Bullet type="task">
-                    <span>
-                        I'm maintaining a website called{" "}
-                        <a href="https://tallgrass.noahpn.dev" class="link">
-                            Tallgrass
-                        </a>
-                        , a set of <Highlight>Pokémon tools</Highlight> that
-                        visualize stats and type matchups, which I'm hoping will
-                        improve my team-building skills.
-                    </span>
-                </Bullet>
-            </ul>
-        </section>
-        <section class="space-y-4">
-            <h2 class="pixel-label">Learning</h2>
-            <ul role="list" class="space-y-4 pl-7">
-                <Bullet type="task">
-                    I'm currently teaching myself <Highlight>C</Highlight>.
-                    Right now I'm reading C Programming: A Modern Approach to do
-                    so.
-                </Bullet>
-                <Bullet type="task">
-                    I've been practicing some <Highlight>Vim</Highlight> motions
-                    and eventually would like Neovim to be part of my workflow.
-                </Bullet>
-                <Bullet type="task">
-                    I want to get into{" "}
-                    <Highlight>competitive programming</Highlight>, so I've been
-                    brushing up on my data structures and algorithm skills to
-                    prepare.
-                </Bullet>
-                <Bullet type="note">
-                    I'm learning more about <Highlight>open source</Highlight>{" "}
-                    and would love to consistently contribute. I think what's
-                    holding me back is a little imposter syndrome and thinking
-                    my code isn't good enough to be pushed (relatable,
-                    amirite?).
-                </Bullet>
-            </ul>
-        </section>
-        <section class="space-y-4">
-            <h2 class="pixel-label">Consuming</h2>
-            <ul role="list" class="space-y-4 pl-7">
-                <Bullet type="event">
-                    I'm rewatching <Highlight>Haikyuu</Highlight> for like the
-                    10th time because a new movie is coming out soon. I got two
-                    words for you: Shōyō Hinata and Kōrai Hoshiumi, must-see TV.
-                </Bullet>
-                <Bullet type="note">
-                    I've been hooked on <Highlight>jazz fusion</Highlight>. You
-                    get recommended one song on YouTube, and all of a sudden
-                    it's all you listen to.
-                </Bullet>
-                <Bullet type="note">
-                    Adding to my roguelite addiction, I've been playing{" "}
-                    <Highlight>Slay the Spire</Highlight> non-stop. I'm terrible
-                    at deck building and have no clue what half the relics do,
-                    but I'm having a blast.
-                </Bullet>
-            </ul>
-        </section>
-        <section class="space-y-4">
-            <h2 class="pixel-label">Living</h2>
-            <ul role="list" class="space-y-4 pl-7">
-                <Bullet type="note">
-                    I've been trying to move a lot more recently. Whenever I sit
-                    down at my desk for too long, I do some stretches or{" "}
-                    <Highlight>go on a walk</Highlight> in an attempt to break
-                    my sedentary lifestyle habits.
-                </Bullet>
-                <Bullet type="note">
-                    Once or twice a week I go out and play some{" "}
-                    <Highlight>volleyball</Highlight>. Wherever there's a
-                    drop-in, I'll be there.
-                </Bullet>
-            </ul>
-        </section>
+  <PageHeading>What's going on?</PageHeading>
+  <div class="w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
+    <div class="flex flex-col gap-6 border-b-3 border-pen pb-3 md:flex-row md:items-start md:justify-between">
+      <div class="space-y-2">
+        <p class="font-hand text-3xl font-bold">Updated Dec&nbsp;2026</p>
+        <p>
+          Everything I'm up to at this very moment. Inspired by{" "}
+          <a href="https://nownownow.com" class="link">
+            Derek Sivers's nownownow.com
+          </a>
+          .
+        </p>
+      </div>
+      <StickyNote tilt={2} inline nested class="mb-3 min-h-0! max-md:mx-auto">
+        <p class="font-bold">Key</p>
+        <ul
+          role="list"
+          class="mt-2 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1"
+        >
+          {Object.values(bullets).map(({ symbol, label }) => (
+            <li class="flex items-baseline">
+              <span class="w-6 shrink-0 text-xl font-bold" aria-hidden="true">
+                {symbol}
+              </span>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </StickyNote>
     </div>
+    <section class="space-y-4">
+      <h2 class="pixel-label">Building</h2>
+      <ul role="list" class="space-y-4 pl-7">
+        <Bullet type="task">
+          I'm writing a <Highlight>beginner-friendly Java course</Highlight>{" "}
+          called{" "}
+          <a href="https://past-the-plateau.noahpn.dev" class="link">
+            Past the Plateau
+          </a>{" "}
+          that teaches you the ins and outs of both the Java language and
+          platform.
+        </Bullet>
+        <Bullet type="task">
+          <span>
+            I'm maintaining a website called{" "}
+            <a href="https://tallgrass.noahpn.dev" class="link">
+              Tallgrass
+            </a>
+            , a set of <Highlight>Pokémon tools</Highlight> that visualize stats
+            and type matchups, which I'm hoping will improve my team-building
+            skills.
+          </span>
+        </Bullet>
+      </ul>
+    </section>
+    <section class="space-y-4">
+      <h2 class="pixel-label">Learning</h2>
+      <ul role="list" class="space-y-4 pl-7">
+        <Bullet type="task">
+          I'm currently teaching myself <Highlight>C</Highlight>. Right now I'm
+          reading C Programming: A Modern Approach to do so.
+        </Bullet>
+        <Bullet type="task">
+          I've been practicing some <Highlight>Vim</Highlight> motions and
+          eventually would like Neovim to be part of my workflow.
+        </Bullet>
+        <Bullet type="task">
+          I want to get into <Highlight>competitive programming</Highlight>, so
+          I've been brushing up on my data structures and algorithm skills to
+          prepare.
+        </Bullet>
+        <Bullet type="note">
+          I'm learning more about <Highlight>open source</Highlight> and would
+          love to consistently contribute. I think what's holding me back is a
+          little imposter syndrome and thinking my code isn't good enough to be
+          pushed (relatable, amirite?).
+        </Bullet>
+      </ul>
+    </section>
+    <section class="space-y-4">
+      <h2 class="pixel-label">Consuming</h2>
+      <ul role="list" class="space-y-4 pl-7">
+        <Bullet type="event">
+          I'm rewatching <Highlight>Haikyuu</Highlight> for like the 10th time
+          because a new movie is coming out soon. I got two words for you: Shōyō
+          Hinata and Kōrai Hoshiumi, must-see TV.
+        </Bullet>
+        <Bullet type="note">
+          I've been hooked on <Highlight>jazz fusion</Highlight>. You get
+          recommended one song on YouTube, and all of a sudden it's all you
+          listen to.
+        </Bullet>
+        <Bullet type="note">
+          Adding to my roguelite addiction, I've been playing{" "}
+          <Highlight>Slay the Spire</Highlight> non-stop. I'm terrible at deck
+          building and have no clue what half the relics do, but I'm having a
+          blast.
+        </Bullet>
+      </ul>
+    </section>
+    <section class="space-y-4">
+      <h2 class="pixel-label">Living</h2>
+      <ul role="list" class="space-y-4 pl-7">
+        <Bullet type="note">
+          I've been trying to move a lot more recently. Whenever I sit down at
+          my desk for too long, I do some stretches or{" "}
+          <Highlight>go on a walk</Highlight> in an attempt to break my
+          sedentary lifestyle habits.
+        </Bullet>
+        <Bullet type="note">
+          Once or twice a week I go out and play some{" "}
+          <Highlight>volleyball</Highlight>. Wherever there's a drop-in, I'll be
+          there.
+        </Bullet>
+      </ul>
+    </section>
+  </div>
 </BaseLayout>

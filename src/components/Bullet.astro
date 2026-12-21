@@ -2,7 +2,7 @@
 import { bullets, type BulletType } from "../lib/bullets";
 
 interface Props {
-    type: BulletType;
+  type: BulletType;
 }
 
 const { type } = Astro.props;
@@ -10,12 +10,12 @@ const { symbol, label } = bullets[type];
 ---
 
 <li class="relative">
-    <span
-        class="absolute top-0 -left-7 font-hand text-xl leading-8 font-bold"
-        aria-hidden="true"
-    >
-        {symbol}
-    </span>
-    <span class="sr-only">{label}: </span>
-    <slot />
+  <span
+    class="absolute top-0 -left-7 font-hand text-xl leading-8 font-bold"
+    aria-hidden="true"
+  >
+    {symbol}
+  </span>
+  <span class="sr-only">{label}: </span>
+  <slot />
 </li>
