@@ -18,6 +18,13 @@ Where each kind of change appears, so that the site and every profile say the sa
 - **GitHub:** the repository's description, if the feature changes what the project is.
 - **LinkedIn:** the project's description.
 
+## An unfinished project changes direction
+
+- **The project:** what its README says it is.
+- **Now page:** its line under Building, and the date.
+- **GitHub:** the repository's description and topics.
+- **Projects page, resume, and LinkedIn:** its description, if it's already on them. If the resume changes, [export the PDF](#exporting) again.
+
 ## A tool is added or dropped
 
 - **Uses page:** only tools used in more than one place. A tool that only one project uses stays off.
