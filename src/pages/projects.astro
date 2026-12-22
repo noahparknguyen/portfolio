@@ -4,7 +4,7 @@ import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import chip8 from "../assets/images/chip8.png";
-import chip8LogoTest from "../assets/images/chip8-logo-test.png";
+import chip8Panels from "../assets/images/chip8-panels.png";
 import tallgrassBanner from "../assets/images/tallgrass-banner.png";
 import tallgrassComparison from "../assets/images/tallgrass-comparison.png";
 
@@ -26,7 +26,7 @@ interface Project {
 const projects: Project[] = [
   {
     name: "CHIP-8",
-    image: chip8LogoTest,
+    image: chip8Panels,
     alt: "The CHIP-8 emulator running its logo test, with panels for the CPU, stack, keypad, instructions, and memory around the display.",
     sideImage: chip8,
     sideAlt: "Br8kout, a brick-breaking game, running in the emulator.",
