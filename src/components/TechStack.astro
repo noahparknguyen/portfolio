@@ -51,7 +51,8 @@ const techs: { name: string; logo: ImageMetadata }[] = [
 <script>
   import Matter from "matter-js";
 
-  const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
+  const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Sleeping } =
+    Matter;
 
   type MouseHandlers = Record<
     "mousewheel" | "mousemove" | "mousedown" | "mouseup",
@@ -75,7 +76,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
 
     const placeWalls = () => {
       const tall = height * 4 + thickness * 2;
-      const side = { isStatic: true };
+      const fixed = { isStatic: true };
       Composite.remove(engine.world, walls);
       walls = [
         Bodies.rectangle(
@@ -83,21 +84,21 @@ const techs: { name: string; logo: ImageMetadata }[] = [
           height + thickness / 2,
           width + thickness * 2,
           thickness,
-          side,
+          fixed,
         ),
         Bodies.rectangle(
           -thickness / 2,
           height - tall / 2,
           thickness,
           tall,
-          side,
+          fixed,
         ),
         Bodies.rectangle(
           width + thickness / 2,
           height - tall / 2,
           thickness,
           tall,
-          side,
+          fixed,
         ),
       ];
       Composite.add(engine.world, walls);
@@ -145,6 +146,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
       : undefined;
 
     if (mouse) {
+      // Matter.js blocks scrolling over the pit, so remove those listeners.
       const handlers = mouse as unknown as MouseHandlers;
       pit.removeEventListener("wheel", handlers.mousewheel);
       pit.removeEventListener("touchmove", handlers.mousemove);
@@ -211,17 +213,12 @@ const techs: { name: string; logo: ImageMetadata }[] = [
       { threshold: 0.4 },
     ).observe(pit);
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
-      else if (inView) start();
-    });
-
     new ResizeObserver(() => {
       width = pit.clientWidth;
       height = pit.clientHeight;
       placeWalls();
       balls.forEach((ball, i) => {
-        Matter.Sleeping.set(ball, false);
+        Sleeping.set(ball, false);
         Body.setPosition(ball, {
           x: Math.min(Math.max(ball.position.x, radii[i]), width - radii[i]),
           y: Math.min(ball.position.y, height - radii[i]),
