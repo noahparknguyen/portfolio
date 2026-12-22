@@ -9,7 +9,7 @@ type Side = "below" | "left" | "right";
 
 interface Station {
   name: string;
-  href?: string;
+  href: string;
   x: number;
   y: number;
   side: Side;
@@ -141,10 +141,6 @@ const lines: Line[] = [
 
 const explore = { x: 480, y: 300 };
 
-const underConstruction = lines.some(({ stations }) =>
-  stations.some(({ href }) => !href),
-);
-
 const lineBadge =
   "grid size-7 shrink-0 place-items-center rounded-full border-3 font-sans text-base font-extrabold tracking-normal text-pen";
 
@@ -255,25 +251,17 @@ const maps = [
             line.stations.map((station) => {
               const [x, y] = place([station.x, station.y]);
               const side = phone ? station.phoneSide : station.side;
-              const open = !!station.href;
-              const Tag = open ? "a" : "g";
               return (
-                <Tag
-                  href={station.href}
-                  class={open ? "group focus-ring" : undefined}
-                  aria-hidden={open ? undefined : "true"}
-                >
+                <a href={station.href} class="group focus-ring">
                   <circle
                     cx={x}
                     cy={y}
                     r={11 * scale}
                     class:list={[
-                      "fill-paper stroke-pen",
-                      open && ["scroll-m-12", line.hover],
+                      "scroll-m-12 fill-paper stroke-pen",
+                      line.hover,
                     ]}
                     stroke-width={3 * scale}
-                    pathLength={open ? undefined : 72}
-                    stroke-dasharray={open ? undefined : "5 4"}
                   />
                   <text
                     {...label([x, y], side, scale)}
@@ -281,7 +269,7 @@ const maps = [
                   >
                     {station.name}
                   </text>
-                </Tag>
+                </a>
               );
             }),
           )}
@@ -325,22 +313,6 @@ const maps = [
         Line {number}: {name}
       </li>
     ))}
-    <li class="flex items-center gap-2">
-      <span
-        class="size-7 rounded-full border-3 border-pen bg-paper"
-        aria-hidden="true"
-      />
-      Open
-    </li>
-    {underConstruction && (
-      <li class="flex items-center gap-2">
-        <span
-          class="size-7 rounded-full border-3 border-dashed border-pen bg-paper"
-          aria-hidden="true"
-        />
-        Under construction
-      </li>
-    )}
   </ul>
   <div class="mt-10 grid w-full max-w-4xl gap-6 md:grid-cols-2">
     {lines.map((line) => (
@@ -369,7 +341,6 @@ const maps = [
                 class:list={[
                   "absolute top-1 left-0 z-10 size-5 rounded-full border-3 border-pen",
                   stop === "explore" ? "bg-pen" : "bg-paper",
-                  stop !== "explore" && !stop.href && "border-dashed",
                 ]}
                 aria-hidden="true"
               />
@@ -396,16 +367,9 @@ const maps = [
                       : "font-semibold",
                   ]}
                 >
-                  {stop.href ? (
-                    <a href={stop.href} class="link">
-                      {stop.name}
-                    </a>
-                  ) : (
-                    <>
-                      {stop.name}{" "}
-                      <span class="font-normal">(under construction)</span>
-                    </>
-                  )}
+                  <a href={stop.href} class="link">
+                    {stop.name}
+                  </a>
                 </p>
               )}
             </li>
