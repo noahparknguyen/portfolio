@@ -45,11 +45,11 @@ const links = [
       <section>
         <h2>SUMMARY</h2>
         <p>
-          Software developer with an advanced diploma in computing science and
-          federal government experience. At National Defence, built most of a
-          Power Apps tool that replaced the team lead’s manual project tracking
-          and is still in use. At FINTRAC, wrote a Java program alone that cut
-          an API documentation update from about 8 hours to minutes.
+          Generalist software developer with an advanced diploma in computing
+          science and 16 months of public-sector experience in student jobs,
+          covering internal tools, web pages, reports, and testing. Built most
+          of a project tracker still in use at National Defence, and wrote a
+          Java program at FINTRAC that cut a task from about 8 hours to minutes.
         </p>
       </section>
       <section>
@@ -57,13 +57,11 @@ const links = [
         {jobs.map((job) => (
           <article>
             <div class="row">
-              <h3>
-                {job.title} ({job.program})
-              </h3>
+              <h3>{job.title}</h3>
               <p>{job.when}</p>
             </div>
             <p class="where">
-              {job.employer} · {job.workplace}
+              {job.fullName ?? job.employer} · {job.program} · {job.workplace}
             </p>
             <ul class="bullets">
               {job.bullets.map((bullet) => (
@@ -114,6 +112,7 @@ const links = [
           GPA {education.gpa} / 4.0 · Dean’s Honours List, all six terms ·
           Graduated with honours
         </p>
+        <p>Capstone: {education.capstone}</p>
       </section>
     </main>
   </body>
