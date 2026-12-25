@@ -20,6 +20,24 @@
   --color-paper: oklch(100% 0 0);
   --color-grid: oklch(87.3% 0.066 230.6);
 
+  --color-frappe-rosewater: #f2d5cf;
+  --color-frappe-flamingo: #eebebe;
+  --color-frappe-pink: #f4b8e4;
+  --color-frappe-mauve: #ca9ee6;
+  --color-frappe-red: #e78284;
+  --color-frappe-maroon: #ea999c;
+  --color-frappe-peach: #ef9f76;
+  --color-frappe-yellow: #e5c890;
+  --color-frappe-green: #a6d189;
+  --color-frappe-teal: #81c8be;
+  --color-frappe-sky: #99d1db;
+  --color-frappe-sapphire: #85c1dc;
+  --color-frappe-blue: #8caaee;
+  --color-frappe-lavender: #babbf1;
+  --color-frappe-text: #c6d0f5;
+  --color-frappe-subtext: #a5adce;
+  --color-frappe-base: #303446;
+
   --shadow-ink: 6px 6px 0 var(--color-pen);
   --shadow-ink-sm: 3px 3px 0 var(--color-pen);
   --shadow-ink-xs: 2px 2px 0 var(--color-pen);
@@ -115,6 +133,9 @@
   --font-sans: var(--font-nunito);
   --font-hand: var(--font-shantell-sans);
   --font-pixel: var(--font-silkscreen);
+  --font-mono: var(--font-jetbrains-mono);
+  /* Turns off the font's ligatures. */
+  --font-mono--font-feature-settings: "calt" 0;
 }
 
 @custom-variant no-mouse (@media not ((hover: hover) and (pointer: fine)));

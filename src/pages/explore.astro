@@ -5,7 +5,7 @@ import { fills } from "../lib/colours";
 
 type Point = [number, number];
 
-type Side = "below" | "left" | "right";
+type Side = "above" | "below" | "left" | "right";
 
 interface Station {
   name: string;
@@ -101,7 +101,7 @@ const lines: Line[] = [
       [630, 450],
       [630, 540],
     ],
-    exploreAt: 2,
+    exploreAt: 3,
     stations: [
       {
         name: "Uses",
@@ -109,13 +109,21 @@ const lines: Line[] = [
         x: 330,
         y: 45,
         side: "right",
-        phoneSide: "below",
+        phoneSide: "above",
+      },
+      {
+        name: "Terminal",
+        href: "/terminal/",
+        x: 388,
+        y: 208,
+        side: "left",
+        phoneSide: "left",
       },
       {
         name: "AI",
         href: "/ai/",
-        x: 405,
-        y: 225,
+        x: 434,
+        y: 254,
         side: "left",
         phoneSide: "left",
       },
@@ -166,6 +174,7 @@ const stops = ({ stations, exploreAt }: Line) => [
 
 const label = ([x, y]: Point, side: Side, scale: number) =>
   ({
+    above: { x, y: y - 24 * scale, "text-anchor": "middle" },
     below: { x, y: y + 42 * scale, "text-anchor": "middle" },
     left: {
       x: x - 30 * scale,

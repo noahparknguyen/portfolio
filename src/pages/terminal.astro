@@ -1,0 +1,232 @@
+---
+import { Font } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import CheatBox from "../components/CheatBox.astro";
+import WelcomeCard from "../components/WelcomeCard.astro";
+import Key from "../components/Key.astro";
+
+interface Row {
+  commands?: string[];
+  keys?: string[];
+  tool: string;
+  href: string;
+  what: string;
+}
+
+const boxes: { title: string; rows: Row[] }[] = [
+  {
+    title: "Getting around",
+    rows: [
+      {
+        commands: ["z chip8"],
+        tool: "zoxide",
+        href: "https://github.com/ajeetdsouza/zoxide",
+        what: "jumps to a folder you've been in.",
+      },
+      {
+        commands: ["ll", "lt"],
+        tool: "eza",
+        href: "https://eza.rocks",
+        what: "lists a folder in detail, or as a tree.",
+      },
+      {
+        commands: ["y"],
+        tool: "yazi",
+        href: "https://yazi-rs.github.io",
+        what: "browses files, with previews.",
+      },
+    ],
+  },
+  {
+    title: "Taking a look",
+    rows: [
+      {
+        commands: ["bat notes.md"],
+        tool: "bat",
+        href: "https://github.com/sharkdp/bat",
+        what: "shows a file in colour.",
+      },
+      {
+        commands: ["tldr tar"],
+        tool: "tealdeer",
+        href: "https://tealdeer-rs.github.io/tealdeer/",
+        what: "gives examples of a command.",
+      },
+      {
+        commands: ["btop"],
+        tool: "btop",
+        href: "https://github.com/aristocratos/btop",
+        what: "shows what's running.",
+      },
+    ],
+  },
+  {
+    title: "Shortcuts",
+    rows: [
+      {
+        keys: ["→"],
+        tool: "Zsh",
+        href: "https://www.zsh.org",
+        what: "auto-completes the rest of your command.",
+      },
+      {
+        keys: ["Ctrl", "R"],
+        tool: "fzf",
+        href: "https://junegunn.github.io/fzf/",
+        what: "searches the commands you've run.",
+      },
+      {
+        keys: ["Ctrl", "T"],
+        tool: "fzf",
+        href: "https://junegunn.github.io/fzf/",
+        what: "finds a file and types out its path.",
+      },
+    ],
+  },
+  {
+    title: "Git",
+    rows: [
+      {
+        commands: ["lazygit"],
+        tool: "lazygit",
+        href: "https://github.com/jesseduffield/lazygit",
+        what: "stages, commits, and pushes.",
+      },
+      {
+        commands: ["git diff"],
+        tool: "delta",
+        href: "https://dandavison.github.io/delta/",
+        what: "shows changes in colour.",
+      },
+      {
+        keys: ["n"],
+        tool: "delta",
+        href: "https://dandavison.github.io/delta/",
+        what: "jumps to the next change.",
+      },
+    ],
+  },
+];
+
+const tmuxKeys = [
+  { key: "%", what: "Split left and right" },
+  { key: '"', what: "Split top and bottom" },
+  { key: "c", what: "New window" },
+  { key: "n", what: "Next window" },
+  { key: "d", what: "Leave it running" },
+];
+
+const accents = [
+  "bg-frappe-rosewater",
+  "bg-frappe-flamingo",
+  "bg-frappe-pink",
+  "bg-frappe-mauve",
+  "bg-frappe-red",
+  "bg-frappe-maroon",
+  "bg-frappe-peach",
+  "bg-frappe-yellow",
+  "bg-frappe-green",
+  "bg-frappe-teal",
+  "bg-frappe-sky",
+  "bg-frappe-sapphire",
+  "bg-frappe-blue",
+  "bg-frappe-lavender",
+];
+---
+
+<BaseLayout
+  title="Terminal – Noah Park-Nguyen"
+  description="A showcase of my terminal setup and toolset, along with customizations like my theme and font choices."
+  colour="purple"
+>
+  <Font slot="head" cssVariable="--font-jetbrains-mono" preload />
+  <PageHeading wide>Terminally Online!</PageHeading>
+  <p class="mb-6 w-full max-w-4xl body-text">
+    A deep dive into my terminal setup and the command-line toolset I use in my
+    daily workflow.
+  </p>
+  <div class="grid w-full max-w-4xl gap-0.75 ink-box bg-pen md:grid-cols-2">
+    <h2 class="bg-paper px-4 py-3 text-center font-hand text-2xl font-bold md:col-span-2">
+      My Terminal cheat sheet
+    </h2>
+    <WelcomeCard />
+    <CheatBox title="Customizations">
+      <p class="font-bold">
+        <a href="https://catppuccin.com" class="link">
+          Catppuccin Frappé
+        </a>
+      </p>
+      <div
+        class="mt-2 grid w-fit grid-cols-7 gap-1 sm:grid-cols-14"
+        aria-hidden="true"
+      >
+        {accents.map((accent) => (
+          <span class:list={["size-6 border-2 border-pen", accent]} />
+        ))}
+      </div>
+      <p class="my-4 font-mono text-2xl tracking-normal">
+        <a href="https://www.jetbrains.com/lp/mono/" class="link">
+          JetBrains Mono
+        </a>
+      </p>
+      <p class="font-bold">
+        <a href="https://starship.rs" class="link">
+          Starship
+        </a>
+      </p>
+      <p class="mt-2 border-2 border-pen bg-frappe-base px-3 py-2 font-mono text-sm font-bold tracking-normal text-frappe-text">
+        <span class="text-frappe-lavender">chip8</span>{" "}
+        <span class="font-normal">on</span>{" "}
+        <span class="text-frappe-mauve">⎇ main</span>{" "}
+        <span class="text-frappe-green">❯</span>
+      </p>
+    </CheatBox>
+    {boxes.map(({ title, rows }) => (
+      <CheatBox title={title}>
+        <dl class="space-y-3">
+          {rows.map(({ commands, keys, tool, href, what }) => (
+            <div class="grid grid-cols-[8.75rem_1fr] items-baseline gap-x-4">
+              <dt class="flex items-center gap-2">
+                {commands?.map((command) => (
+                  <code class="border-2 border-pen bg-frappe-base px-2 py-0.5 font-mono text-sm tracking-normal whitespace-nowrap text-frappe-green">
+                    {command}
+                  </code>
+                ))}
+                {keys?.map((key, i) => (
+                  <>
+                    {i > 0 && "+"}
+                    <Key>{key}</Key>
+                  </>
+                ))}
+              </dt>
+              <dd>
+                <a href={href} class="link font-bold">
+                  {tool}
+                </a>{" "}
+                {what}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </CheatBox>
+    ))}
+    <CheatBox title="tmux: many terminals on one screen" class="md:col-span-2">
+      <ul
+        role="list"
+        class="grid items-center gap-x-6 gap-y-3 sm:grid-cols-2 md:grid-cols-3"
+      >
+        <li class="flex items-center gap-2">
+          <Key>Ctrl</Key>+<Key>B</Key>{" "}
+          <span class="ml-1">then one of these:</span>
+        </li>
+        {tmuxKeys.map(({ key, what }) => (
+          <li class="flex items-center gap-3">
+            <Key>{key}</Key>
+            {what}
+          </li>
+        ))}
+      </ul>
+    </CheatBox>
+  </div>
+</BaseLayout>

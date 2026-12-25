@@ -45,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--font-shantell-sans" preload />
     <Font cssVariable="--font-nunito" preload />
     <Font cssVariable="--font-silkscreen" preload />
+    <slot name="head" />
     <title>{title}</title>
   </head>
 

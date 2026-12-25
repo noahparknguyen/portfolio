@@ -77,5 +77,15 @@ export default defineConfig({
       display: "optional",
       fallbacks: ["monospace"],
     },
+    {
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
+      provider: fontProviders.google(),
+      weights: ["400 700"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      display: "optional",
+      fallbacks: ["monospace"],
+    },
   ],
 });

@@ -1,0 +1,69 @@
+---
+const facts = [
+  ["os", "Ubuntu"],
+  ["shell", "zsh"],
+  ["uptime", "16 h 22 min"],
+  ["memory", "883.50 MiB / 5.79 GiB"],
+];
+
+const dots = [
+  "bg-frappe-text",
+  "bg-frappe-subtext",
+  "bg-frappe-teal",
+  "bg-frappe-pink",
+  "bg-frappe-blue",
+  "bg-frappe-yellow",
+  "bg-frappe-green",
+  "bg-frappe-red",
+];
+
+// The logo is two drawings, one for each colour, stacked on top of each other.
+const ring = `
+       ..;,;
+    .,lool:
+   ;oo;:
+                  ,l;
+                  'oo.
+                  :oo'
+                  ,oo:
+   ,.,            co,
+    lo:;.          .
+     ':ooo;
+        '''`;
+
+const heads = `
+             .,;,.
+            .ooooo,
+            .coool.
+ ....         '''
+:oooo,
+looooc
+ '::'
+             ....
+            :oooo;
+            cooooc
+             ''''`;
+---
+
+<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-6 bg-frappe-base px-3 py-6 font-mono text-[13px] leading-snug text-frappe-text">
+  <div class="grid" aria-hidden="true">
+    <pre class="text-frappe-red [grid-area:1/1]">{ring}</pre>
+    <pre class="text-frappe-mauve [grid-area:1/1]">{heads}</pre>
+  </div>
+  <div class="space-y-4">
+    <p class="text-frappe-mauve">noah</p>
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4">
+      {facts.map(([name, value]) => (
+        <>
+          <dt class="text-frappe-blue">{name}</dt>
+          <dd>{value}</dd>
+        </>
+      ))}
+    </dl>
+    <div class="flex gap-2" aria-hidden="true">
+      {dots.map((dot) => (
+        <span class:list={["size-2.5 rounded-full", dot]} />
+      ))}
+    </div>
+  </div>
+</div>

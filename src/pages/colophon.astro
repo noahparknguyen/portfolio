@@ -55,6 +55,13 @@ const credits: { heading: string; items: Credit[] }[] = [
         licence: ofl,
       },
       {
+        what: "Code",
+        name: "JetBrains Mono",
+        href: "https://fonts.google.com/specimen/JetBrains+Mono",
+        by: "JetBrains, Philipp Nurullin & Konstantin Bulenkov",
+        licence: ofl,
+      },
+      {
         what: "Projects screenshot",
         name: "Inconsolata",
         href: "https://github.com/googlefonts/Inconsolata",
@@ -94,6 +101,15 @@ const credits: { heading: string; items: Credit[] }[] = [
         name: "BOSS Original Pastel",
         href: "https://www.stabilo.com/com/products/highlighting/pastel-highlighters/stabilo-boss-original-pastel/",
         by: "STABILO",
+      },
+      {
+        what: "Terminal page",
+        name: "Catppuccin Frappé",
+        href: "https://catppuccin.com/palette/",
+        licence: {
+          name: "MIT",
+          href: "https://github.com/catppuccin/catppuccin/blob/main/LICENSE",
+        },
       },
       {
         what: "Projects screenshot",
@@ -146,6 +162,7 @@ const credits: { heading: string; items: Credit[] }[] = [
         name: "Ubuntu",
         href: "https://design.ubuntu.com/brand",
         by: "Canonical",
+        note: "Drawn as text, in Catppuccin Frappé's colours, on the Terminal page.",
       },
       { name: "Java", href: "https://www.java.com", by: "Oracle" },
       {
@@ -196,6 +213,16 @@ const credits: { heading: string; items: Credit[] }[] = [
   {
     heading: "Art",
     items: [
+      {
+        what: "Ubuntu logo as text",
+        name: "Fastfetch",
+        href: "https://github.com/fastfetch-cli/fastfetch",
+        by: "Linus Dierheimer & Carter Li",
+        licence: {
+          name: "MIT",
+          href: "https://github.com/fastfetch-cli/fastfetch/blob/dev/LICENSE",
+        },
+      },
       {
         what: "Kirby badge",
         name: "Kirby 64: The Crystal Shards",
@@ -417,6 +444,12 @@ const credits: { heading: string; items: Credit[] }[] = [
         href: "https://wesbos.com/uses",
       },
       {
+        what: "Terminal page layout",
+        name: "Devhints",
+        href: "https://devhints.io",
+        by: "Rico Sta. Cruz",
+      },
+      {
         what: "Style page",
         name: "IndieWeb wiki",
         href: "https://indieweb.org/style-guide",
@@ -468,11 +501,11 @@ const credits: { heading: string; items: Credit[] }[] = [
   <div class="w-full max-w-2xl space-y-14 ink-box bg-paper p-6 text-center">
     <p class="body-text">
       Thank you for checking out my website. It was built with Astro, styled
-      with Tailwind CSS, and set in Shantell Sans, Nunito, and Silkscreen.
-      Everything here was made from scratch, with no templates, themes, or
-      component libraries. Beyond Astro, Tailwind CSS, and their build tools,
-      the only dependency is Matter.js, which powers the ball pit on the home
-      page. The site is hosted on Cloudflare Workers.
+      with Tailwind CSS, and set in Shantell Sans, Nunito, Silkscreen, and
+      JetBrains Mono. Everything here was made from scratch, with no templates,
+      themes, or component libraries. Beyond Astro, Tailwind CSS, and their
+      build tools, the only dependency is Matter.js, which powers the ball pit
+      on the home page. The site is hosted on Cloudflare Workers.
     </p>
     <Mark class="mx-auto size-28" aria-hidden="true" />
     <p class="body-text">
