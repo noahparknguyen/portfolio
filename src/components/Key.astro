@@ -1,3 +1,14 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
 <kbd class="inline-block min-w-8 border-2 border-pen bg-paper px-2 text-center font-mono text-sm leading-6 shadow-ink-xs">
-  <slot />
+  <span aria-hidden={label ? "true" : undefined}>
+    <slot />
+  </span>
+  {label && <span class="sr-only">{label}</span>}
 </kbd>

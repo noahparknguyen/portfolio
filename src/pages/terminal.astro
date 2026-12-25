@@ -111,7 +111,7 @@ const boxes: { title: string; rows: Row[] }[] = [
 
 const tmuxKeys = [
   { key: "%", what: "Split left and right" },
-  { key: '"', what: "Split top and bottom" },
+  { key: '"', label: "quotation mark", what: "Split top and bottom" },
   { key: "c", what: "New window" },
   { key: "n", what: "Next window" },
   { key: "d", what: "Leave it running" },
@@ -220,9 +220,9 @@ const accents = [
           <Key>Ctrl</Key>+<Key>B</Key>{" "}
           <span class="ml-1">then one of these:</span>
         </li>
-        {tmuxKeys.map(({ key, what }) => (
+        {tmuxKeys.map(({ key, label, what }) => (
           <li class="flex items-center gap-3">
-            <Key>{key}</Key>
+            <Key label={label}>{key}</Key>
             {what}
           </li>
         ))}
