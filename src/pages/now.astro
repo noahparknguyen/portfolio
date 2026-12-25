@@ -3,8 +3,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Highlight from "../components/Highlight.astro";
 import StickyNote from "../components/StickyNote.astro";
+import Calendar from "../components/Calendar.astro";
+import JournalBox from "../components/JournalBox.astro";
 import Bullet from "../components/Bullet.astro";
 import { bullets } from "../lib/bullets";
+
+// Without the time, the date is read as UTC, which is still the day before here.
+const updated = new Date("2026-12-25T00:00");
+const month = updated.toLocaleDateString("en-CA", {
+  month: "short",
+  year: "numeric",
+});
+const key = [bullets.task, bullets.note, bullets.event];
 ---
 
 <BaseLayout
@@ -12,120 +22,145 @@ import { bullets } from "../lib/bullets";
   description="What I'm up to at this very moment, from games I'm playing to software I'm learning."
   colour="turquoise"
 >
-  <PageHeading>What's going on?</PageHeading>
-  <div class="w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
-    <div class="flex flex-col gap-6 border-b-3 border-pen pb-3 md:flex-row md:items-start md:justify-between">
-      <div class="space-y-2">
-        <p class="font-hand text-3xl font-bold">Updated Dec&nbsp;2026</p>
-        <p>
-          Everything I'm up to at this very moment. Inspired by{" "}
-          <a href="https://nownownow.com" class="link">
-            Derek Sivers's nownownow.com
-          </a>
-          .
-        </p>
-      </div>
-      <StickyNote tilt={2} inline nested class="mb-3 min-h-0! max-md:mx-auto">
-        <p class="font-bold">Key</p>
-        <ul
-          role="list"
-          class="mt-2 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1"
+  <PageHeading class="mb-6 max-w-6xl!">What's going on?</PageHeading>
+  <div class="w-full max-w-6xl ink-box bg-page p-2 body-text sm:p-3 lg:p-5">
+    <div class="grid gap-0.75 border-3 border-pen bg-pen lg:grid-cols-2">
+      <div class="relative flex flex-col gap-12 bg-paper px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:pr-14">
+        <span
+          class="absolute bottom-9 left-5 font-hand text-base tracking-normal lg:bottom-4"
+          aria-hidden="true"
         >
-          {Object.values(bullets).map(({ symbol, label }) => (
-            <li class="flex items-baseline">
-              <span class="w-6 shrink-0 text-xl font-bold" aria-hidden="true">
-                {symbol}
-              </span>
-              {label}
-            </li>
-          ))}
-        </ul>
-      </StickyNote>
+          {updated.getMonth() + 1}
+        </span>
+        <div class="space-y-8">
+          <div class="flex flex-col justify-between gap-6 sm:flex-row">
+            <div class="space-y-4">
+              <p class="font-hand text-2xl font-bold sm:text-3xl">
+                Updated <span class="inline-block">{month}</span>
+              </p>
+              <p>
+                Everything I'm up to at this very moment. Inspired by{" "}
+                <a href="https://nownownow.com" class="link">
+                  Derek Sivers's nownownow.com
+                </a>
+                .
+              </p>
+            </div>
+            <StickyNote
+              tilt={3}
+              inline
+              nested
+              class="min-h-0! w-full! shrink-0 self-start sm:w-32!"
+            >
+              <p class="font-bold">Key</p>
+              <ul
+                role="list"
+                class="mt-1 flex flex-wrap justify-between sm:block"
+              >
+                {key.map(({ symbol, label }) => (
+                  <li class="flex items-baseline">
+                    <span
+                      class="w-6 shrink-0 text-xl font-bold"
+                      aria-hidden="true"
+                    >
+                      {symbol}
+                    </span>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </StickyNote>
+          </div>
+          <Calendar date={updated} />
+        </div>
+        <JournalBox title="Building">
+          <Bullet type="task">
+            I'm writing a <Highlight>Java course</Highlight> called{" "}
+            <a href="https://past-the-plateau.noahpn.dev" class="link">
+              Past the Plateau
+            </a>{" "}
+            that teaches you the ins and outs of both the Java language and
+            platform.
+          </Bullet>
+          <Bullet type="task">
+            <span>
+              I'm maintaining a website called{" "}
+              <a href="https://tallgrass.noahpn.dev" class="link">
+                Tallgrass
+              </a>
+              , a set of <Highlight>Pokémon tools</Highlight> that visualize
+              stats and type matchups, which I'm hoping will improve my
+              team-building skills.
+            </span>
+          </Bullet>
+        </JournalBox>
+        <JournalBox title="Living">
+          <Bullet type="note">
+            I've been trying to move a lot more recently. Whenever I sit down at
+            my desk for too long, I do some stretches or{" "}
+            <Highlight>go on a walk</Highlight> in an attempt to break my
+            sedentary lifestyle habits.
+          </Bullet>
+          <Bullet type="note">
+            Once or twice a week I go out and play some{" "}
+            <Highlight>volleyball</Highlight>. Wherever there's a drop-in, I'll
+            be there.
+          </Bullet>
+        </JournalBox>
+      </div>
+      <div class="relative flex flex-col gap-12 bg-paper px-4 py-16 sm:px-8 lg:pt-12 lg:pl-14">
+        <div class="absolute inset-x-2 -top-8.5 h-16 bg-[url(../assets/ring-tall.svg)] bg-repeat-space lg:inset-x-auto lg:inset-y-3 lg:-left-8.5 lg:h-auto lg:w-16 lg:bg-[url(../assets/ring.svg)]"></div>
+        <span
+          class="absolute right-5 bottom-4 font-hand text-base tracking-normal"
+          aria-hidden="true"
+        >
+          {updated.getFullYear() % 100}
+        </span>
+        <JournalBox title="Learning">
+          <Bullet type="task">
+            I'm currently teaching myself <Highlight>C</Highlight>. Right now
+            I'm reading C Programming: A Modern Approach to do so.
+          </Bullet>
+          <Bullet type="task">
+            I've been practising some <Highlight>Vim</Highlight> motions and
+            eventually would like Neovim to be part of my workflow.
+          </Bullet>
+          <Bullet type="task">
+            I want to get into <Highlight>competitive programming</Highlight>,
+            so I've been brushing up on my data structures and algorithms skills
+            to prepare.
+          </Bullet>
+          <Bullet type="note">
+            I'm learning more about <Highlight>open source</Highlight> and would
+            love to consistently contribute. I think what's holding me back is a
+            little imposter syndrome and thinking my code isn't good enough to
+            be pushed (relatable, amirite?).
+          </Bullet>
+        </JournalBox>
+        <JournalBox title="Consuming">
+          <Bullet type="event">
+            I'm rewatching <Highlight>Haikyuu</Highlight> for like the 10th time
+            because a new movie is coming out soon. I got two words for you:
+            Shōyō Hinata and Kōrai Hoshiumi, must-see TV.
+          </Bullet>
+          <Bullet type="note">
+            I've been hooked on <Highlight>jazz fusion</Highlight>. You get
+            recommended one song on YouTube, and all of a sudden it's all you
+            listen to.
+          </Bullet>
+          <Bullet type="note">
+            Adding to my roguelite addiction, I've been playing{" "}
+            <Highlight>Slay the Spire</Highlight> non-stop. I'm terrible at deck
+            building and have no clue what half the relics do, but I'm having a
+            blast.
+          </Bullet>
+          <Bullet type="note">
+            Big big fan of Dan Olson aka Folding Ideas, Kevan MacKay aka
+            BobbyBroccoli, and Sarah&nbsp;Z. Some of the best YouTube{" "}
+            <Highlight>video essays/documentaries</Highlight> I've ever seen.
+          </Bullet>
+        </JournalBox>
+      </div>
     </div>
-    <section class="space-y-4">
-      <h2 class="pixel-label">Building</h2>
-      <ul role="list" class="space-y-4 pl-7">
-        <Bullet type="task">
-          I'm writing a <Highlight>Java course</Highlight> called{" "}
-          <a href="https://past-the-plateau.noahpn.dev" class="link">
-            Past the Plateau
-          </a>{" "}
-          that teaches you the ins and outs of both the Java language and
-          platform.
-        </Bullet>
-        <Bullet type="task">
-          <span>
-            I'm maintaining a website called{" "}
-            <a href="https://tallgrass.noahpn.dev" class="link">
-              Tallgrass
-            </a>
-            , a set of <Highlight>Pokémon tools</Highlight> that visualize stats
-            and type matchups, which I'm hoping will improve my team-building
-            skills.
-          </span>
-        </Bullet>
-      </ul>
-    </section>
-    <section class="space-y-4">
-      <h2 class="pixel-label">Learning</h2>
-      <ul role="list" class="space-y-4 pl-7">
-        <Bullet type="task">
-          I'm currently teaching myself <Highlight>C</Highlight>. Right now I'm
-          reading C Programming: A Modern Approach to do so.
-        </Bullet>
-        <Bullet type="task">
-          I've been practising some <Highlight>Vim</Highlight> motions and
-          eventually would like Neovim to be part of my workflow.
-        </Bullet>
-        <Bullet type="task">
-          I want to get into <Highlight>competitive programming</Highlight>, so
-          I've been brushing up on my data structures and algorithms skills to
-          prepare.
-        </Bullet>
-        <Bullet type="note">
-          I'm learning more about <Highlight>open source</Highlight> and would
-          love to consistently contribute. I think what's holding me back is a
-          little imposter syndrome and thinking my code isn't good enough to be
-          pushed (relatable, amirite?).
-        </Bullet>
-      </ul>
-    </section>
-    <section class="space-y-4">
-      <h2 class="pixel-label">Consuming</h2>
-      <ul role="list" class="space-y-4 pl-7">
-        <Bullet type="event">
-          I'm rewatching <Highlight>Haikyuu</Highlight> for like the 10th time
-          because a new movie is coming out soon. I got two words for you: Shōyō
-          Hinata and Kōrai Hoshiumi, must-see TV.
-        </Bullet>
-        <Bullet type="note">
-          I've been hooked on <Highlight>jazz fusion</Highlight>. You get
-          recommended one song on YouTube, and all of a sudden it's all you
-          listen to.
-        </Bullet>
-        <Bullet type="note">
-          Adding to my roguelite addiction, I've been playing{" "}
-          <Highlight>Slay the Spire</Highlight> non-stop. I'm terrible at deck
-          building and have no clue what half the relics do, but I'm having a
-          blast.
-        </Bullet>
-      </ul>
-    </section>
-    <section class="space-y-4">
-      <h2 class="pixel-label">Living</h2>
-      <ul role="list" class="space-y-4 pl-7">
-        <Bullet type="note">
-          I've been trying to move a lot more recently. Whenever I sit down at
-          my desk for too long, I do some stretches or{" "}
-          <Highlight>go on a walk</Highlight> in an attempt to break my
-          sedentary lifestyle habits.
-        </Bullet>
-        <Bullet type="note">
-          Once or twice a week I go out and play some{" "}
-          <Highlight>volleyball</Highlight>. Wherever there's a drop-in, I'll be
-          there.
-        </Bullet>
-      </ul>
-    </section>
   </div>
 </BaseLayout>
