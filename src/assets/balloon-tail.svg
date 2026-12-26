@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" overflow="visible">
+  <path d="M-2 2H6V12H-2Z" fill="#fff" />
+  <path
+    d="M0 1Q14 2 26 7Q14 9 0 13"
+    fill="#fff"
+    stroke="#2b2a33"
+    stroke-width="3"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>

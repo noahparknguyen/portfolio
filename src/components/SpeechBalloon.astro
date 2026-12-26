@@ -1,0 +1,36 @@
+---
+import Tail from "../assets/balloon-tail.svg";
+
+interface Props {
+  face?: string;
+  tail?: "right" | "up";
+  class?: string;
+}
+
+const { face, tail = "right", class: className } = Astro.props;
+
+const tails = {
+  right: "top-1/2 left-full w-[1.5em]",
+  up: "w-12 origin-left max-sm:top-full max-sm:left-2/5 max-sm:rotate-90 sm:top-0.5 sm:left-3/4 sm:-rotate-82 sm:skew-y-37",
+};
+---
+
+<div
+  class:list={[
+    "flex min-w-0 items-center justify-end-safe gap-[1.7em] text-lg font-semibold",
+    className,
+  ]}
+>
+  <p class="relative rounded-[50%] border-3 border-pen bg-paper px-5.5 py-3.5 text-center font-hand leading-tight tracking-normal text-balance wrap-normal text-pen forced-color-adjust-none">
+    <slot />
+    <Tail
+      class:list={["absolute -translate-y-1/2", tails[tail]]}
+      aria-hidden="true"
+    />
+  </p>
+  {face && (
+    <span class="smiley text-2xl" aria-hidden="true">
+      {face}
+    </span>
+  )}
+</div>
