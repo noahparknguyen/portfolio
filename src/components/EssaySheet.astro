@@ -1,0 +1,40 @@
+---
+interface Props {
+  page: number;
+  right?: boolean;
+}
+
+const { page, right = false } = Astro.props;
+const holes = ["top-13", "top-1/2 -translate-y-1/2", "bottom-13"];
+---
+
+<div
+  class:list={[
+    "sheet relative flex w-full flex-col gap-7 ink-box bg-paper ruled-paper py-7 pr-4 pl-12 [--ruled-margin:2.25rem] md:pr-12 md:pl-23 md:[--ruled-margin:4.25rem] xl:w-3xl",
+    right && "right self-end",
+  ]}
+>
+  {holes.map((place) => (
+    <span
+      class:list={[
+        "absolute left-2 size-5 rounded-full border-3 border-pen bg-paper md:left-6",
+        place,
+      ]}
+    />
+  ))}
+  <p class="text-right">Park-Nguyen {page}</p>
+  <slot />
+</div>
+
+<style>
+  @reference "../styles/global.css";
+
+  /* On phones, a note is a whole number of lines tall, so the text below it stays on the lines. */
+  .sheet :global(aside) {
+    @apply mt-7 max-w-md py-[calc(0.5lh-3px)] leading-7 xl:absolute xl:left-full xl:mt-0 xl:ml-6 xl:w-72 xl:py-3.5 xl:leading-snug;
+  }
+
+  .right :global(aside) {
+    @apply xl:right-full xl:left-auto xl:mr-17 xl:ml-0;
+  }
+</style>

@@ -185,6 +185,7 @@
     calc(var(--graph-scale, 1) * 15px);
 }
 
+/* The lines are as far apart as the lines of text. */
 @utility ruled-paper {
   --margin: var(--ruled-margin, 2.5rem);
   background-image:
@@ -196,12 +197,12 @@
     ),
     linear-gradient(
       to bottom,
-      transparent calc(--spacing(8) - 1px),
-      var(--color-grid) calc(--spacing(8) - 1px)
+      transparent calc(1lh - 1px),
+      var(--color-grid) calc(1lh - 1px)
     );
   background-size:
     100% 100%,
-    100% --spacing(8);
+    100% 1lh;
   background-repeat: no-repeat, repeat-y;
   background-position:
     0 0,
