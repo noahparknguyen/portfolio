@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface Tile {
+  name: string;
+  href?: string;
+  why: string;
+  logo?: ImageMetadata;
+  stack?: { name: string; href: string; logo: ImageMetadata }[];
+  big?: "wide" | "tall";
+  dark?: boolean;
+}
+
+type Props = Tile;
+
+const { name, href, why, logo, stack, big, dark } = Astro.props;
+---
+
+<section
+  class:list={[
+    "flex gap-4 p-4 sm:flex-col sm:p-6",
+    dark ? "bg-pen text-paper" : "bg-paper",
+    stack && "max-sm:flex-col lg:col-span-2",
+    big === "wide" && "lg:col-span-2 lg:flex-row lg:items-center lg:gap-8",
+    big === "tall" && "lg:row-span-2 lg:justify-center lg:gap-6",
+  ]}
+>
+  {logo && (
+    <Image
+      src={logo}
+      alt=""
+      width={224}
+      class:list={[
+        "shrink-0 object-contain sm:h-20 sm:w-36 sm:object-left",
+        big ? "size-24" : "h-14 w-18",
+        big === "wide" && "lg:size-44",
+        big === "tall" && "lg:h-48 lg:w-auto lg:self-start xl:h-60",
+      ]}
+    />
+  )}
+  <div>
+    <h3
+      class:list={[
+        "font-hand text-2xl leading-tight font-bold tracking-normal",
+        big && "lg:text-5xl",
+      ]}
+    >
+      {href ? (
+        <a
+          href={href}
+          class:list={["link", dark && "focus-visible:outline-paper"]}
+        >
+          {name}
+        </a>
+      ) : (
+        name
+      )}
+    </h3>
+    <p class:list={["mt-1.5", big && "lg:body-text"]}>{why}</p>
+  </div>
+  {stack && (
+    <div class="order-first flex gap-4">
+      {stack.map(({ name, href, logo }) => (
+        <a href={href} class="max-w-40 min-w-0 focus-ring">
+          <Image
+            src={logo}
+            alt={name}
+            width={224}
+            class="h-14 w-auto object-contain sm:h-20"
+          />
+        </a>
+      ))}
+    </div>
+  )}
+</section>

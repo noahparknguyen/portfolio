@@ -1,23 +1,47 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import Highlight from "../components/Highlight.astro";
-import Scribble from "../components/Scribble.astro";
-import UsesList, { type Item } from "../components/UsesList.astro";
+import FlyerHeading from "../components/FlyerHeading.astro";
+import FlyerTile, { type Tile } from "../components/FlyerTile.astro";
+import Burst from "../assets/burst.svg";
 import zed from "../assets/logos/zed.svg";
+import intellijIdea from "../assets/logos/intellij-idea.svg";
 import obsidian from "../assets/logos/obsidian.svg";
+import onlyoffice from "../assets/logos/onlyoffice.svg";
 import bruno from "../assets/logos/bruno.png";
 import openTabletDriver from "../assets/logos/opentabletdriver.png";
 import scoop from "../assets/logos/scoop.svg";
 import ubuntu from "../assets/logos/ubuntu.svg";
-import java from "../assets/logos/java.svg";
-import javascript from "../assets/logos/javascript.svg";
 import zsh from "../assets/logos/zsh.svg";
+import duke from "../assets/logos/duke.svg";
+import springBoot from "../assets/logos/spring-boot.svg";
+import postgresql from "../assets/logos/postgresql.svg";
+import maven from "../assets/logos/maven.svg";
+import javascript from "../assets/logos/javascript.svg";
 import c from "../assets/logos/c.svg";
+import cloudflare from "../assets/logos/cloudflare.svg";
+import thinkpad from "../assets/logos/thinkpad.svg";
+import keyboard from "../assets/icons/keyboard.svg";
+import logitechG from "../assets/logos/logitech-g.svg";
+import wacom from "../assets/logos/wacom.png";
+
+const rules: Tile[] = [
+  {
+    name: "Free for me.",
+    why: "I'm not against people trying to make some cash. It's just that, in the world of tech, if there's a program or tool that costs money, chances are there's some free alternative out there that's just as good.",
+  },
+  {
+    name: "Open sesame.",
+    why: "A program being open source can do a lot. In most cases, once you download it, you get to own it. If something's broken, it's easy to roll back to a previous version, or send in feedback for fixes.",
+  },
+  {
+    name: "Don't mess with me.",
+    why: "I play around with a ton of new tools and software. All that installing, updating, and removing tends to leave a mess. Deleting something should remove it without a trace.",
+  },
+];
 
 const software: {
   heading: string;
-  items: Item[];
+  items: Tile[];
   also: { name: string; href: string }[];
 }[] = [
   {
@@ -27,39 +51,39 @@ const software: {
         name: "Zed",
         href: "https://zed.dev",
         why: "My everyday code editor, and a better way of pronouncing Z, eh.",
-        logo: { src: zed, side: "right", class: "-top-10 mx-36" },
+        logo: zed,
+        big: "wide",
       },
       {
         name: "IntelliJ IDEA",
         href: "https://www.jetbrains.com/idea/",
         why: "The best Java IDE that eclipsed the rest (get it?).",
+        logo: intellijIdea,
       },
       {
         name: "Obsidian",
         href: "https://obsidian.md",
         why: "My note-taking app. A few more pieces and we can reach the Nether.",
-        logo: { src: obsidian, side: "left", class: "-top-12 mx-20" },
+        logo: obsidian,
       },
       {
         name: "ONLYOFFICE",
         href: "https://www.onlyoffice.com",
         why: "Nice and simple. Also, I didn't want to pay a million dollars a year for Microsoft 365.",
+        logo: onlyoffice,
       },
       {
         name: "Bruno",
         href: "https://www.usebruno.com",
         why: "The easiest way to test your APIs. I'll talk about Bruno all day.",
-        logo: { src: bruno, side: "right", class: "-top-2 mx-40" },
+        logo: bruno,
       },
       {
-        name: "OpenTabletDriver",
+        // The \u200B lets this long name wrap in a narrow tile.
+        name: "OpenTablet\u200BDriver",
         href: "https://opentabletdriver.net",
         why: "It's so much easier to trace code by drawing it out.",
-        logo: {
-          src: openTabletDriver,
-          side: "left",
-          class: "top-2 mx-16",
-        },
+        logo: openTabletDriver,
       },
     ],
     also: [
@@ -77,19 +101,20 @@ const software: {
         name: "Scoop",
         href: "https://scoop.sh",
         why: "How I keep installs clean on the Windows side of things.",
-        logo: { src: scoop, side: "right", class: "-top-14 mx-24" },
+        logo: scoop,
       },
       {
         name: "Ubuntu",
         href: "https://ubuntu.com",
         why: "My WSL install, and a nice gateway Linux OS for a Windows head like me.",
-        logo: { src: ubuntu, side: "left", class: "-top-16 mx-40" },
+        logo: ubuntu,
       },
       {
         name: "Terminal",
         href: "/terminal/",
         why: "My terminal setup. Zsh for auto-complete, Starship for its speed, and fzf for history searching.",
-        logo: { src: zsh, side: "right", class: "-top-4 mx-32" },
+        logo: zsh,
+        dark: true,
       },
     ],
     also: [
@@ -118,28 +143,43 @@ const software: {
         name: "Java",
         href: "https://openjdk.org",
         why: "My main programming language. Java enjoyers, where you at?",
-        logo: { src: java, side: "left", class: "-top-4 mx-24" },
+        logo: duke,
+        big: "tall",
       },
       {
         name: "Spring Boot, PostgreSQL, and Maven",
         why: "My backend stack. An easy yet effective way of developing full enterprise apps.",
+        stack: [
+          {
+            name: "Spring Boot",
+            href: "https://spring.io/projects/spring-boot",
+            logo: springBoot,
+          },
+          {
+            name: "PostgreSQL",
+            href: "https://www.postgresql.org",
+            logo: postgresql,
+          },
+          { name: "Maven", href: "https://maven.apache.org", logo: maven },
+        ],
       },
       {
         name: "JavaScript",
         href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
         why: "You can't be a web developer without it, although sometimes I wish you could.",
-        logo: { src: javascript, side: "right", class: "-top-6 mx-36" },
+        logo: javascript,
       },
       {
         name: "C",
         href: "https://www.open-std.org/jtc1/sc22/wg14/",
         why: "I hope to get my C skills on par with my Java skills someday.",
-        logo: { src: c, side: "left", class: "-top-6 mx-36" },
+        logo: c,
       },
       {
         name: "Cloudflare Workers",
         href: "https://workers.cloudflare.com",
         why: "How I currently host all my projects.",
+        logo: cloudflare,
       },
     ],
     also: [
@@ -151,19 +191,26 @@ const software: {
   },
 ];
 
-const hardware: Item[] = [
-  { name: "Lenovo ThinkPad", why: "My laptop, going on four years now." },
+const hardware: Tile[] = [
+  {
+    name: "Lenovo ThinkPad",
+    why: "My laptop, going on four years now.",
+    logo: thinkpad,
+  },
   {
     name: "Varmilo VA108M",
     why: "My gaming keyboard for whenever I need a full-sized layout.",
+    logo: keyboard,
   },
   {
     name: "Logitech G PRO Wireless",
     why: "My gaming mouse. I just use it as a regular mouse, though.",
+    logo: logitechG,
   },
   {
     name: "Wacom Intuos Pen & Touch",
     why: "My drawing tablet for when I need to write down notes or draw out diagrams.",
+    logo: wacom,
   },
 ];
 ---
@@ -173,42 +220,52 @@ const hardware: Item[] = [
   description="Every single tool in my toolkit. All the software and hardware I actively use in my workflow."
   colour="orange"
 >
-  <PageHeading>Tools of the trade!</PageHeading>
-  <p class="w-full max-w-2xl body-text">
-    What I use, and why I use it. Inspired by{" "}
-    <a href="https://wesbos.com/uses" class="link">
-      Wes Bos's uses page
-    </a>
-    .
-  </p>
-  <div class="mt-2 w-full max-w-2xl space-y-10 ink-box bg-paper p-6 body-text">
-    <section class="space-y-4">
-      <h2 class="pixel-label">House rules</h2>
-      <p>
-        <Highlight>Free for me.</Highlight> I'm not against people trying to
-        make some cash. It's just that, in the world of tech, if there's a
-        program or tool that costs money, chances are there's some free
-        alternative out there that's just as good.
+  <div class="grid w-full max-w-6xl grid-cols-1 gap-0.75 ink-box bg-pen text-base tracking-wide wrap-anywhere sm:grid-cols-2 lg:grid-cols-4">
+    <div class="relative bg-page p-4 sm:col-span-full sm:p-6 lg:py-9">
+      <h1 class="font-hand text-6xl leading-none font-bold tracking-normal max-[22rem]:text-5xl sm:text-7xl xl:text-[5.5rem]">
+        Tools of <br class="lg:hidden" />
+        the trade!
+      </h1>
+      <p class="mt-4 body-text max-sm:pr-32">
+        What I use, and why I use it. Inspired by{" "}
+        <a href="https://wesbos.com/uses" class="link">
+          Wes Bos's uses page
+        </a>
+        .
       </p>
-      <p>
-        <Highlight>Open sesame.</Highlight> A program being open source can do a
-        lot. In most cases, once you download it, you get to own it. If
-        something's broken, it's easy to roll back to a previous version, or
-        send in feedback for fixes.
+      <div
+        role="img"
+        aria-label="$0.00 every day*"
+        class="absolute -right-2 -bottom-4 grid size-34 place-items-center font-hand font-bold tracking-normal forced-color-adjust-none sm:-top-4 sm:bottom-auto sm:size-48 lg:-top-6 lg:size-52 xl:-top-9 xl:-right-9 xl:size-60"
+      >
+        <Burst class="absolute size-full" />
+        <div class="relative rotate-10 text-center">
+          <p class="flex justify-center text-lg leading-none sm:text-2xl xl:text-3xl">
+            $
+            <span class="text-5xl leading-none sm:text-7xl xl:text-8xl">0</span>
+            <span class="underline decoration-2 underline-offset-2">00</span>
+          </p>
+          <p class="mt-1 text-sm leading-none sm:text-lg xl:text-xl">
+            every day*
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="grid gap-0.75 sm:col-span-full lg:grid-cols-3">
+      <h2 class="px-4 py-2 pixel-label text-paper sm:px-6 lg:col-span-3">
+        House rules
+      </h2>
+      {rules.map((rule) => (
+        <FlyerTile {...rule} />
+      ))}
+      <p class="bg-paper px-4 py-3 text-center font-hand tracking-normal lg:col-span-3">
+        This is how I pick out friends as well.
       </p>
-      <p>
-        <Highlight>Don't mess with me.</Highlight> I play around with a ton of
-        new tools and software. All that installing, updating, and removing
-        tends to leave a mess. Deleting something should remove it without a
-        trace.
-      </p>
-      <Scribble>This is how I pick out friends as well.</Scribble>
-    </section>
+    </div>
     {software.map(({ heading, items, also }) => (
-      <section class="space-y-4">
-        <h2 class="pixel-label">{heading}</h2>
-        <UsesList items={items} />
-        <p>
+      <Fragment>
+        {/* An even number of tools leaves a gap on tablets, so this fills it. */}
+        <FlyerHeading title={heading} wide={items.length % 2 === 0}>
           <span class="font-bold">Also:</span>{" "}
           {also.map(({ name, href }, i) => (
             <Fragment>
@@ -222,11 +279,16 @@ const hardware: Item[] = [
                   : "."}
             </Fragment>
           ))}
-        </p>
-      </section>
+        </FlyerHeading>
+        {items.map((item) => (
+          <FlyerTile {...item} />
+        ))}
+      </Fragment>
     ))}
-    <section class="space-y-4">
-      <h2 class="pixel-label">Desk</h2>
+    <FlyerHeading title="Desk" wide>
+      *Hardware sold separately.
+    </FlyerHeading>
+    <div class="space-y-3 bg-paper p-4 sm:col-span-2 sm:p-6">
       <p>
         I used to be a big accessory person: three huge monitors, multiple
         mechanical keyboards, and all these other fancy gadgets I thought made
@@ -238,10 +300,12 @@ const hardware: Item[] = [
         can work the exact same way wherever I go, whether that be at home, at a
         café, or on a plane.
       </p>
-      <Scribble>
-        That leaves room for more important things, like my Wii U.
-      </Scribble>
-      <UsesList items={hardware} />
-    </section>
+    </div>
+    <p class="grid place-items-center bg-paper p-6 text-center font-hand text-2xl leading-snug tracking-normal text-balance sm:max-lg:col-span-2">
+      That leaves room for more important things, like my Wii&nbsp;U.
+    </p>
+    {hardware.map((item) => (
+      <FlyerTile {...item} />
+    ))}
   </div>
 </BaseLayout>

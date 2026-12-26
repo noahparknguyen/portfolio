@@ -27,7 +27,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 ## A tool is added or dropped
 
-- **Uses page:** only tools used in more than one place. A tool that only one project uses stays off.
+- **Uses page:** only tools used in more than one place. A tool that only one project uses stays off. On a wide screen, its section has to fill every row of the grid, or the gap shows up dark.
 - **Terminal page:** the cheat sheet, if the tool runs in the terminal. Each tool is an entry in `src/pages/terminal.astro`.
 - **Home page:** the ball pit, if the tool is part of the current stack.
 - **Resume:** if the tool is a skill to list, the full list in `src/lib/resume.ts`, which the PDF shows, and the resume page's short groups if it belongs there. Then [export the PDF](#exporting) again.
