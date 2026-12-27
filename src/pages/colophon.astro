@@ -1,19 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import CreditLine, { type Credit } from "../components/CreditLine.astro";
 import Mark from "../assets/mark.svg";
-
-interface Link {
-  name: string;
-  href: string;
-}
-
-interface Credit extends Link {
-  what?: string;
-  by?: string;
-  licence?: Link;
-  note?: string;
-}
+import cassie from "../assets/images/cassie-sweater.jpg";
+import { fills, type Highlighter } from "../lib/colours";
 
 const ofl = { name: "SIL OFL 1.1", href: "https://openfontlicense.org" };
 const ccBy = {
@@ -88,16 +79,19 @@ const credits: { heading: string; items: Credit[] }[] = [
     heading: "Colour",
     items: [
       {
+        what: "Page colours",
         name: "Pastel Dreams",
         href: "https://coolors.co/palette/ff99c8-fcf6bd-d0f4de-a9def9-e4c1f9",
         by: "Coolors",
       },
       {
+        what: "Page colours",
         name: "Soft Pastels",
         href: "https://coolors.co/palette/ffd6ff-e7c6ff-c8b6ff-b8c0ff-bbd0ff",
         by: "Coolors",
       },
       {
+        what: "Page colours",
         name: "BOSS Original Pastel",
         href: "https://www.stabilo.com/com/products/highlighting/pastel-highlighters/stabilo-boss-original-pastel/",
         by: "STABILO",
@@ -149,149 +143,6 @@ const credits: { heading: string; items: Credit[] }[] = [
         by: "Mariella Steeb",
         licence: ccBySa,
         note: "Cropped and recoloured.",
-      },
-    ],
-  },
-  {
-    heading: "Logos",
-    items: [
-      { name: "Astro", href: "https://astro.build/press" },
-      {
-        name: "Tailwind CSS",
-        href: "https://tailwindcss.com/brand",
-        by: "Tailwind Labs",
-      },
-      { name: "Vite", href: "https://vite.dev" },
-      {
-        name: "IndieWeb",
-        href: "https://github.com/indieweb/branding",
-        by: "IndieWebCamp",
-        licence: cc0,
-      },
-      {
-        name: "Zed",
-        href: "https://zed.dev/brand",
-        by: "Zed Industries",
-      },
-      { name: "Obsidian", href: "https://obsidian.md/brand" },
-      {
-        name: "Ubuntu",
-        href: "https://design.ubuntu.com/brand",
-        by: "Canonical",
-        note: "Drawn as text, in Catppuccin Frappé's colours, on the Terminal page.",
-      },
-      {
-        what: "Java's mascot",
-        name: "Duke",
-        href: "https://openjdk.org/projects/duke/",
-        by: "Joe Palrang",
-        licence: { name: "BSD", href: "https://dev.java/duke/" },
-      },
-      {
-        name: "Firefox",
-        href: "https://brand.mozilla.com",
-        by: "Mozilla",
-      },
-      {
-        name: "Zsh",
-        href: "https://github.com/Zsh-art/logo",
-        by: "Justin Dorfman & Guist",
-        licence: ccBySa,
-      },
-      {
-        name: "C",
-        href: "https://commons.wikimedia.org/wiki/File:C1stEdition.svg",
-        by: "Cobaiahackers",
-        licence: ccBySa,
-      },
-      {
-        name: "Bruno",
-        href: "https://github.com/usebruno/bruno#trademark",
-        by: "OpenMoji",
-        licence: ccBySa,
-      },
-      { name: "OpenTabletDriver", href: "https://opentabletdriver.net" },
-      { name: "Scoop", href: "https://scoop.sh" },
-      {
-        name: "JavaScript",
-        href: "https://github.com/voodootikigod/logo.js",
-        by: "Chris Williams",
-        licence: {
-          name: "MIT",
-          href: "https://github.com/voodootikigod/logo.js",
-        },
-      },
-      {
-        name: "IntelliJ IDEA",
-        href: "https://www.jetbrains.com/company/brand/",
-        by: "JetBrains",
-        note: "Copyright © 2026 JetBrains s.r.o. IntelliJ IDEA and the IntelliJ IDEA logo are trademarks of JetBrains s.r.o.",
-      },
-      {
-        name: "ONLYOFFICE",
-        href: "https://www.onlyoffice.com/press-downloads",
-        by: "Ascensio System SIA",
-        licence: {
-          name: "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
-          href: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-        },
-      },
-      {
-        name: "Spring Boot",
-        href: "https://spring.io/projects/spring-boot",
-        by: "Broadcom",
-        note: "Spring is a trademark of Broadcom Inc. and/or its subsidiaries.",
-      },
-      {
-        name: "PostgreSQL",
-        href: "https://wiki.postgresql.org/wiki/Logo",
-        note: "Postgres, PostgreSQL, and the Slonik Logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada.",
-      },
-      {
-        name: "Maven",
-        href: "https://maven.apache.org",
-        by: "the Apache Software Foundation",
-        licence: {
-          name: "Apache License 2.0",
-          href: "https://www.apache.org/licenses/LICENSE-2.0",
-        },
-        note: "Apache Maven, Maven, and the Maven logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by the Apache Software Foundation is implied by the use of these marks.",
-      },
-      {
-        name: "Cloudflare",
-        href: "https://www.cloudflare.com/trademark/",
-        note: "Cloudflare, the Cloudflare logo, and Cloudflare Workers are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.",
-      },
-      {
-        name: "ThinkPad",
-        href: "https://commons.wikimedia.org/wiki/File:ThinkPad_Logo.svg",
-        by: "Lenovo",
-        note: "Lenovo and ThinkPad are trademarks of Lenovo in the United States, other countries, or both.",
-      },
-      {
-        name: "Logitech G",
-        href: "https://www.logitechg.com",
-        by: "Logitech",
-        note: "Logitech, Logi, and their logos are trademarks or registered trademarks of Logitech Europe S.A. and/or its affiliates in the U.S. and other countries.",
-      },
-      { name: "Wacom", href: "https://community.wacom.com" },
-      {
-        name: "Spotify",
-        href: "https://developer.spotify.com/documentation/design",
-      },
-      {
-        name: "Steam",
-        href: "https://partner.steamgames.com/doc/marketing/branding",
-        by: "Valve",
-        note: "©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
-      },
-      { name: "GitHub", href: "https://brand.github.com" },
-      { name: "LinkedIn", href: "https://brand.linkedin.com" },
-      {
-        name: "Algonquin Wolves",
-        href: "https://www.algonquinsa.com/about-us/algonquin-wolves-story/",
-        by: "Algonquin Students' Association",
-        note: "The Algonquin Wolves name and logos are trademarks of the Algonquin Students' Association or its affiliates or licensors.",
       },
     ],
   },
@@ -361,7 +212,8 @@ const credits: { heading: string; items: Credit[] }[] = [
         href: "https://github.com/PokeAPI/sprites",
         by: "the PokéAPI contributors",
         licence: cc0,
-        note: "Pokémon and its names, sprites, and artwork belong to Nintendo, Game Freak, and The Pokémon Company.",
+        trademark:
+          "Pokémon and its names, sprites, and artwork belong to Nintendo, Game Freak, and The Pokémon Company.",
       },
       {
         what: "Hornet animation",
@@ -617,11 +469,192 @@ const credits: { heading: string; items: Credit[] }[] = [
       },
       {
         what: "This page",
-        name: "The Merrymount Press",
-        href: "https://commons.wikimedia.org/wiki/File:Merrymount_Press_-_Against_War_by_Erasmus_(colophon).jpg",
+        name: "The Ultimate Guide to Film Credits Order Hierarchy",
+        href: "https://www.studiobinder.com/blog/where-credit-is-due-film-credits-order-hierarchy-with-free-film-credits-template/",
+        by: "Arnon Shorr",
+      },
+      {
+        what: "This page's audience",
+        name: "Mystery Science Theater 3000",
+        href: "https://en.wikipedia.org/wiki/Mystery_Science_Theater_3000",
+        by: "Joel Hodgson",
       },
     ],
   },
+  {
+    heading: "Crew",
+    items: [
+      { what: "Best boy", name: "Cassie" },
+      { what: "Best girl", name: "Mimi" },
+    ],
+  },
+];
+
+const logos: Credit[] = [
+  { name: "Astro", href: "https://astro.build/press" },
+  {
+    name: "Tailwind CSS",
+    href: "https://tailwindcss.com/brand",
+    by: "Tailwind Labs",
+  },
+  { name: "Vite", href: "https://vite.dev" },
+  {
+    name: "IndieWeb",
+    href: "https://github.com/indieweb/branding",
+    by: "IndieWebCamp",
+    licence: cc0,
+  },
+  {
+    name: "Zed",
+    href: "https://zed.dev/brand",
+    by: "Zed Industries",
+  },
+  { name: "Obsidian", href: "https://obsidian.md/brand" },
+  {
+    name: "Ubuntu",
+    href: "https://design.ubuntu.com/brand",
+    by: "Canonical",
+    note: "Drawn as text, in Catppuccin Frappé's colours, on the Terminal page.",
+  },
+  {
+    what: "Java's mascot",
+    name: "Duke",
+    href: "https://openjdk.org/projects/duke/",
+    by: "Joe Palrang",
+    licence: { name: "BSD", href: "https://dev.java/duke/" },
+  },
+  {
+    name: "Firefox",
+    href: "https://brand.mozilla.com",
+    by: "Mozilla",
+  },
+  {
+    name: "Zsh",
+    href: "https://github.com/Zsh-art/logo",
+    by: "Justin Dorfman & Guist",
+    licence: ccBySa,
+  },
+  {
+    name: "C",
+    href: "https://commons.wikimedia.org/wiki/File:C1stEdition.svg",
+    by: "Cobaiahackers",
+    licence: ccBySa,
+  },
+  {
+    name: "Bruno",
+    href: "https://github.com/usebruno/bruno#trademark",
+    by: "OpenMoji",
+    licence: ccBySa,
+  },
+  { name: "OpenTabletDriver", href: "https://opentabletdriver.net" },
+  { name: "Scoop", href: "https://scoop.sh" },
+  {
+    name: "JavaScript",
+    href: "https://github.com/voodootikigod/logo.js",
+    by: "Chris Williams",
+    licence: {
+      name: "MIT",
+      href: "https://github.com/voodootikigod/logo.js",
+    },
+  },
+  {
+    name: "IntelliJ IDEA",
+    href: "https://www.jetbrains.com/company/brand/",
+    by: "JetBrains",
+    trademark:
+      "Copyright © 2026 JetBrains s.r.o. IntelliJ IDEA and the IntelliJ IDEA logo are trademarks of JetBrains s.r.o.",
+  },
+  {
+    name: "ONLYOFFICE",
+    href: "https://www.onlyoffice.com/press-downloads",
+    by: "Ascensio System SIA",
+    licence: {
+      name: "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+      href: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    },
+  },
+  {
+    name: "Spring Boot",
+    href: "https://spring.io/projects/spring-boot",
+    by: "Broadcom",
+    trademark:
+      "Spring is a trademark of Broadcom Inc. and/or its subsidiaries.",
+  },
+  {
+    name: "PostgreSQL",
+    href: "https://wiki.postgresql.org/wiki/Logo",
+    trademark:
+      "Postgres, PostgreSQL, and the Slonik Logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada.",
+  },
+  {
+    name: "Maven",
+    href: "https://maven.apache.org",
+    by: "the Apache Software Foundation",
+    licence: {
+      name: "Apache License 2.0",
+      href: "https://www.apache.org/licenses/LICENSE-2.0",
+    },
+    trademark:
+      "Apache Maven, Maven, and the Maven logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by the Apache Software Foundation is implied by the use of these marks.",
+  },
+  {
+    name: "Cloudflare",
+    href: "https://www.cloudflare.com/trademark/",
+    trademark:
+      "Cloudflare, the Cloudflare logo, and Cloudflare Workers are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.",
+  },
+  {
+    name: "ThinkPad",
+    href: "https://commons.wikimedia.org/wiki/File:ThinkPad_Logo.svg",
+    by: "Lenovo",
+    trademark:
+      "Lenovo and ThinkPad are trademarks of Lenovo in the United States, other countries, or both.",
+  },
+  {
+    name: "Logitech G",
+    href: "https://www.logitechg.com",
+    by: "Logitech",
+    trademark:
+      "Logitech, Logi, and their logos are trademarks or registered trademarks of Logitech Europe S.A. and/or its affiliates in the U.S. and other countries.",
+  },
+  { name: "Wacom", href: "https://community.wacom.com" },
+  {
+    name: "Spotify",
+    href: "https://developer.spotify.com/documentation/design",
+  },
+  {
+    name: "Steam",
+    href: "https://partner.steamgames.com/doc/marketing/branding",
+    by: "Valve",
+    trademark:
+      "©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+  },
+  { name: "GitHub", href: "https://brand.github.com" },
+  { name: "LinkedIn", href: "https://brand.linkedin.com" },
+  {
+    name: "Algonquin Wolves",
+    href: "https://www.algonquinsa.com/about-us/algonquin-wolves-story/",
+    by: "Algonquin Students' Association",
+    trademark:
+      "The Algonquin Wolves name and logos are trademarks of the Algonquin Students' Association or its affiliates or licensors.",
+  },
+];
+
+const trademarks = [...credits.flatMap(({ items }) => items), ...logos]
+  .map(({ trademark }) => trademark)
+  .filter(Boolean)
+  .join(" ");
+
+const audience: Highlighter[] = [
+  "yellow",
+  "pink",
+  "blue",
+  "orange",
+  "purple",
+  "turquoise",
+  "lime",
+  "red",
+  "yellow",
 ];
 ---
 
@@ -630,46 +663,110 @@ const credits: { heading: string; items: Credit[] }[] = [
   description="Credit to everyone and everything that helped make the site, including inspirations, assets, and ideas."
   colour="mint"
 >
-  <PageHeading>Roll credits!</PageHeading>
-  <div class="w-full max-w-2xl space-y-14 ink-box bg-paper p-6 text-center">
-    <p class="body-text">
-      Thank you for checking out my website. It was built with Astro, styled
-      with Tailwind CSS, and set in Shantell Sans, Nunito, Silkscreen, and
-      JetBrains Mono. Everything here was made from scratch, with no templates,
-      themes, or component libraries. Beyond Astro, Tailwind CSS, and their
-      build tools, the only dependency is Matter.js, which powers the ball pit
-      on the home page. The site is hosted on Cloudflare Workers.
-    </p>
-    <Mark class="mx-auto size-28" aria-hidden="true" />
-    <p class="body-text">
-      Made by Noah Park-Nguyen in British Columbia, Canada, in the months of
-      November and December MMXXVI.
-    </p>
-    {credits.map(({ heading, items }) => (
-      <section class="space-y-4">
-        <h2 class="pixel-label">{heading}</h2>
-        <ul role="list" class="space-y-3 body-text">
-          {items.map(({ what, name, href, by, licence, note }) => (
+  <p class="-mb-0.75 border-3 border-pen bg-page px-5 py-1 text-center pixel-label text-xl">
+    Now showing
+  </p>
+  <div class="relative z-1 w-full max-w-2xl ink-box bg-pen text-pen forced-color-adjust-none">
+    <h1 class="board border-12 border-dotted border-paper p-2 text-center font-hand text-[min(13vw,6.5rem)] leading-none font-extrabold wrap-break-word uppercase">
+      Roll credits<span class="inline-block translate-1/10 rotate-15">!</span>
+    </h1>
+  </div>
+  <div class="relative -mt-8 w-full max-w-6xl ink-box bg-pen text-paper max-lg:w-[calc(100%+2rem)] max-lg:border-x-0">
+    <div class="curtain"></div>
+    <div class="curtain right-0 -scale-x-100"></div>
+    <div class="space-y-14 px-7 pt-22 pb-14 text-center text-pretty wrap-anywhere lg:px-28">
+      <p class="mx-auto max-w-2xl body-text">
+        Thank you for checking out my website. It was built with Astro, styled
+        with Tailwind CSS, and set in Shantell Sans, Nunito, Silkscreen, and
+        JetBrains Mono. Everything here was made from scratch, with no
+        templates, themes, or component libraries. Beyond Astro, Tailwind CSS,
+        and their build tools, the only dependency is Matter.js, which powers
+        the ball pit on the home page. The site is hosted on Cloudflare Workers.
+      </p>
+      {credits.map(({ heading, items }) => (
+        <section>
+          <h2>{heading}</h2>
+          <dl class="grid grid-cols-[2fr_3fr] gap-x-4 gap-y-2.5 text-left leading-6 lg:grid-cols-2 lg:gap-x-7">
+            {items.map((credit, i) => (
+              <>
+                {credit.what !== items[i - 1]?.what && (
+                  <dt class="col-start-1 text-right">{credit.what}</dt>
+                )}
+                <dd class="col-start-2">
+                  <CreditLine {...credit} />
+                </dd>
+              </>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <section>
+        <h2>Logos</h2>
+        <ul role="list" class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+          {logos.map((credit) => (
             <li>
-              {what && <span class="font-semibold">{what} </span>}
-              <a href={href} class="link">
-                {name}
-              </a>
-              {by && ` by ${by}`}
-              {licence && (
-                <>
-                  {" ("}
-                  <a href={licence.href} class="link">
-                    {licence.name}
-                  </a>
-                  {")"}
-                </>
-              )}
-              {note && <p class="text-sm">{note}</p>}
+              {credit.what} <CreditLine {...credit} />
             </li>
           ))}
         </ul>
       </section>
-    ))}
+      <div class="space-y-4">
+        <Mark class="mx-auto size-28" aria-hidden="true" />
+        <p class="body-text text-balance">
+          Coded on location in British Columbia, Canada.
+          <br />© MMXXVI Noah Park-Nguyen.
+          <br />
+          All rights reserved.
+        </p>
+      </div>
+      <p class="mx-auto max-w-3xl text-sm leading-6">{trademarks}</p>
+      <div class="mx-auto max-w-xl pt-20">
+        <Image
+          src={cassie}
+          alt="Cassie the cat looking quite angry in his sweater."
+          width={768}
+          class="aspect-video w-full object-cover object-[50%_27%]"
+        />
+        <p class="mt-4 font-hand text-3xl font-extrabold lg:text-4xl">
+          Cassie will return.
+        </p>
+      </div>
+    </div>
+    <div
+      class="pointer-events-none sticky bottom-0 flex gap-[0.5em] px-[0.25em] pt-[2.2em] text-[min(3vw,1.875rem)] text-pen"
+      aria-hidden="true"
+    >
+      {audience.map((colour) => (
+        <div class="flex h-[1.6em] flex-1 justify-center rounded-t-[0.6em] border-3 border-b-0 border-pen bg-page">
+          <span class:list={["-z-1 mt-[-2.2em] smiley", fills[colour]]}>
+            {colour === "lime" && ":)"}
+          </span>
+        </div>
+      ))}
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  h2 {
+    @apply mb-4 pixel-label text-xl text-page;
+  }
+
+  /* One rail for each line, raised so that the letters stand on it. */
+  .board {
+    background: linear-gradient(var(--color-paper) 95%, var(--color-grid) 0)
+      0 -0.09em / 100% 1lh content-box;
+  }
+
+  .curtain {
+    @apply absolute inset-y-0 w-4 bg-size-[1rem] lg:w-21 lg:bg-size-[1.75rem];
+    background-image: linear-gradient(
+      to right,
+      var(--color-page) 65%,
+      oklch(from var(--color-page) calc(l - 0.13) calc(c + 0.025) h) 0 89%,
+      var(--color-pen) 0
+    );
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+export interface Credit {
+  what?: string;
+  name: string;
+  href?: string;
+  by?: string;
+  licence?: { name: string; href: string };
+  note?: string;
+  trademark?: string;
+}
+
+type Props = Credit;
+
+const { name, href, by, licence, note } = Astro.props;
+const Name = href ? "a" : "span";
+---
+
+<Name href={href} class="font-extrabold">
+  {name}
+</Name>
+{by && ` by ${by}`}{" "}
+{licence && (
+  <span class="inline-block text-sm">
+    {"("}
+    <a href={licence.href}>{licence.name}</a>
+    {")"}
+  </span>
+)}
+{note && <p class="text-sm">{note}</p>}
+<style>
+  @reference "../styles/global.css";
+
+  /* The margin keeps a link you tab to above the audience. */
+  a {
+    @apply scroll-mb-40 link decoration-page focus-visible:outline-paper;
+  }
+</style>
