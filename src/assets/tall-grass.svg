@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 100" fill="#c5e0a4" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round">
+  <path d="M20 100Q20 56 14 26Q34 63 38 100Z" />
+  <path d="M42 100Q45 45 46 8Q59 54 60 100Z" />
+  <path d="M74 100Q75 50 70 16Q89 58 92 100Z" />
+  <path d="M132 100Q136 47 140 12Q151 56 150 100Z" />
+  <path d="M158 100Q161 42 162 4Q175 52 176 100Z" />
+  <path d="M178 100Q184 57 196 28Q198 64 194 100Z" />
+  <circle cx="106" cy="48" r="27.5" fill="#fcea7f" />
+  <text x="106" y="54" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="22" text-anchor="middle">:)</text>
+  <path d="M16 100Q15 70 4 50Q29 75 34 100Z" />
+  <path d="M30 100Q32 60 30 34Q48 67 50 100Z" />
+  <path d="M52 100Q56 65 58 42Q72 71 72 100Z" />
+  <path d="M70 100Q70 78 64 64Q86 82 90 100Z" />
+  <path d="M90 100Q94 84 98 74Q110 87 110 100Z" />
+  <path d="M110 100Q114 81 118 68Q130 84 130 100Z" />
+  <path d="M124 100Q128 65 134 42Q145 71 144 100Z" />
+  <path d="M146 100Q148 59 144 32Q163 66 166 100Z" />
+  <path d="M164 100Q170 64 178 40Q186 70 184 100Z" />
+  <path d="M176 100Q184 74 202 56Q200 78 194 100Z" />
+</svg>

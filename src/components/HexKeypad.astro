@@ -1,0 +1,11 @@
+<div class="ink-box-sm bg-page p-2.5">
+  <div
+    class="mb-2.5 grid grid-cols-4 gap-1.25 font-pixel leading-5.5"
+    aria-hidden="true"
+  >
+    {[..."123C456D789EA0BF"].map((key) => (
+      <span class="border-2 border-pen bg-paper">{key}</span>
+    ))}
+  </div>
+  <slot />
+</div>

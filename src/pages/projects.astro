@@ -2,7 +2,11 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import HexKeypad from "../components/HexKeypad.astro";
+import TallGrass from "../components/TallGrass.astro";
+import GymFloor from "../assets/gym-floor.svg";
+import Table from "../assets/table.svg";
+import TriFold from "../assets/tri-fold.svg";
 import chip8 from "../assets/images/chip8.png";
 import chip8Panels from "../assets/images/chip8-panels.png";
 import tallgrassBanner from "../assets/images/tallgrass-banner.png";
@@ -18,6 +22,7 @@ interface Project {
   why: string;
   steps: string[];
   tools: string[];
+  demo: typeof HexKeypad;
   live: string;
   liveLabel: string;
   source: string;
@@ -38,6 +43,7 @@ const projects: Project[] = [
       "Built the page in plain HTML, CSS, and JavaScript, with retro themes.",
     ],
     tools: ["C", "Emscripten", "WebAssembly", "JavaScript", "Cloudflare"],
+    demo: HexKeypad,
     live: "https://chip8.noahpn.dev",
     liveLabel: "Play it",
     source: "https://github.com/noahparknguyen/chip8",
@@ -57,15 +63,21 @@ const projects: Project[] = [
       "Hosted on Cloudflare.",
     ],
     tools: ["Astro", "Tailwind CSS", "PokéAPI", "Cloudflare"],
+    demo: TallGrass,
     live: "https://tallgrass.noahpn.dev",
     liveLabel: "Try it",
     source: "https://github.com/noahparknguyen/tallgrass",
   },
 ];
 
-const button =
-  "inline-block ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs focus-ring active:translate-x-0.75 active:translate-y-0.75 active:shadow-none";
-const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
+const press =
+  "transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs focus-ring active:translate-x-0.75 active:translate-y-0.75 active:shadow-none";
+// In contrast themes, the drawn paper takes the theme's colours, like the text on it.
+const paper =
+  "absolute inset-0 -z-1 size-full forced-colors:fill-[Canvas] forced-colors:stroke-current";
+const label = "w-fit border-3 border-pen bg-page px-2 pixel-label";
+const wing =
+  "flex flex-col gap-5 text-lg tracking-wide sm:max-lg:contents lg:row-span-2 lg:row-start-1 lg:justify-between lg:px-4 lg:pt-7 lg:pb-10 lg:max-xl:text-base";
 ---
 
 <BaseLayout
@@ -73,80 +85,178 @@ const sheet = "space-y-3 bg-paper p-4 shadow-ink-sm";
   description="A science-fair-inspired showcase of my projects."
   colour="lime"
 >
-  <PageHeading wide>Showtime!</PageHeading>
-  <div class="w-full max-w-4xl space-y-16">
-    {projects.map(
-      (
-        {
-          name,
-          image,
-          alt,
-          sideImage,
-          sideAlt,
-          made,
-          why,
-          steps,
-          tools,
-          live,
-          liveLabel,
-          source,
-        },
-        index,
-      ) => (
-        <article class="grid ink-box bg-page lg:grid-cols-[1fr_1.6fr_1fr]">
-          <div class="space-y-5 border-pen p-4 max-lg:border-b-3 lg:order-2 lg:border-x-3">
-            <h2 class="bg-paper px-4 py-3 text-center font-hand text-4xl font-bold shadow-ink-sm">
-              {name}
-            </h2>
-            <Image
-              src={image}
-              alt={alt}
-              priority={index === 0}
-              class="w-full ink-box-sm"
-            />
-            <div class="flex flex-wrap justify-center gap-4">
-              <a href={live} class={button}>
-                {liveLabel} <span class="sr-only">({name})</span>
-              </a>
-              <a href={source} class={button}>
-                Source code <span class="sr-only">({name})</span>
-              </a>
+  <div class="@container w-full max-w-6xl ink-box bg-paper wrap-anywhere">
+    <div class="bg-page/40">
+      <h1 class="flex flex-col items-center gap-[4cqw] overflow-hidden pt-[4.4cqw] pb-3 sm:flex-row sm:justify-center sm:gap-0">
+        <span class="sr-only">Showtime!</span>
+        {/* One string of flags, or two on a phone. */}
+        {["Show", "time!"].map((word, i) => (
+          <span class="flex" aria-hidden="true">
+            {[...word].map((letter, j) => (
+              <svg
+                viewBox="0 0 100 124"
+                class="flag"
+                style={`--in-title: ${i * 4 + j - 4}; --in-word: ${j - (word.length - 1) / 2}`}
+              >
+                <path
+                  d="M1.5 3H98.5V122L50 98L1.5 122Z"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  d="M-3 3H103"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                />
+                <text
+                  x="50"
+                  y="74"
+                  font-size="74"
+                  text-anchor="middle"
+                  stroke="none"
+                  class="fill-pen font-hand font-extrabold"
+                >
+                  {letter}
+                </text>
+              </svg>
+            ))}
+          </span>
+        ))}
+      </h1>
+      <div class="h-5 border-y-3 border-pen bg-page"></div>
+      <div class="h-28 border-b-12 border-pen"></div>
+    </div>
+    <div class="relative isolate grid gap-10 bg-page px-1 pb-10 sm:px-4 lg:px-8">
+      {projects.map(
+        (
+          {
+            name,
+            image,
+            alt,
+            sideImage,
+            sideAlt,
+            made,
+            why,
+            steps,
+            tools,
+            demo: Demo,
+            live,
+            liveLabel,
+            source,
+          },
+          index,
+        ) => (
+          <article class="first:-mt-19">
+            <div class="relative z-1 mx-[3.5%] -mb-14 grid gap-5 max-lg:ink-box max-lg:bg-paper max-lg:px-4 max-lg:pb-5 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-[1fr_2fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-0">
+              <TriFold
+                class:list={[paper, "drop-shadow-(--shadow-ink) max-lg:hidden"]}
+                aria-hidden="true"
+              />
+              <h2 class="col-span-full -mx-6.5 -mt-5 border-3 border-pen bg-page px-4 pt-3.5 pb-4 text-center font-hand text-[min(2.5rem,12cqw)] leading-none font-extrabold sm:text-5xl lg:col-span-1 lg:col-start-2 lg:mx-0">
+                {name}
+              </h2>
+              <div class="col-span-full lg:col-span-1 lg:col-start-2 lg:self-center lg:p-5 lg:pb-9">
+                <Image
+                  src={image}
+                  alt={alt}
+                  priority={index === 0}
+                  class="w-full border-3 border-pen"
+                />
+              </div>
+              <div class:list={[wing, "lg:col-start-1"]}>
+                <section>
+                  <h3 class={label}>What I made</h3>
+                  <p class="mt-2">{made}</p>
+                </section>
+                <section>
+                  <h3 class={label}>Why I made it</h3>
+                  <p class="mt-2">{why}</p>
+                </section>
+              </div>
+              <div class:list={[wing, "lg:col-start-3"]}>
+                <section>
+                  <h3 class={label}>How I made it</h3>
+                  <ol class="mt-2 list-decimal space-y-1 pl-6">
+                    {steps.map((step) => (
+                      <li>{step}</li>
+                    ))}
+                  </ol>
+                </section>
+                <Image
+                  src={sideImage}
+                  alt={sideAlt}
+                  class="w-full border-3 border-pen"
+                />
+              </div>
             </div>
-            <ul
-              role="list"
-              aria-label="Tools"
-              class="flex flex-wrap justify-center gap-2"
-            >
-              {tools.map((tool) => (
-                <li class="border-3 border-pen bg-paper px-2 py-0.5 pixel-label">
-                  {tool}
-                </li>
+            <div class="relative isolate flex flex-wrap items-end justify-evenly gap-4 px-5 pt-19 pb-4.5 md:gap-6 md:px-10">
+              <Table
+                class:list={[paper, "drop-shadow-[0_12px_0_var(--color-pen)]"]}
+                aria-hidden="true"
+              />
+              <div class="max-w-52 flex-1 basis-32 text-center md:basis-36">
+                <Demo>
+                  <a
+                    href={live}
+                    class:list={[
+                      "inline-block ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold",
+                      press,
+                    ]}
+                  >
+                    {liveLabel} <span class="sr-only">({name})</span>
+                  </a>
+                </Demo>
+              </div>
+              <a
+                href={source}
+                class:list={[
+                  "grid h-38 w-28 place-items-center ink-box-sm border-l-24 bg-page sm:h-44 sm:w-36",
+                  press,
+                ]}
+              >
+                <span class="border-3 border-pen bg-paper px-2 py-1.5 text-center font-hand text-lg leading-snug font-bold sm:text-xl">
+                  Source code <span class="sr-only">({name})</span>
+                </span>
+              </a>
+              <section class="max-w-84 flex-1 basis-52 ink-box-sm bg-page px-4 pt-3 pb-4">
+                <h3 class="pixel-label">Materials</h3>
+                <ul role="list" class="mt-2 flex flex-wrap gap-2">
+                  {tools.map((tool) => (
+                    <li class="border-3 border-pen bg-paper px-2 py-0.5 pixel-label">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+            <div class="flex justify-between px-[5%] pt-3">
+              {[1, 2].map(() => (
+                <div class="h-12 w-4 border-3 border-t-0 border-pen bg-paper" />
               ))}
-            </ul>
-          </div>
-          <div class="space-y-5 p-4 lg:order-1">
-            <section class={sheet}>
-              <h3 class="pixel-label">What I made</h3>
-              <p class="body-text">{made}</p>
-            </section>
-            <section class={sheet}>
-              <h3 class="pixel-label">Why I made it</h3>
-              <p class="body-text">{why}</p>
-            </section>
-          </div>
-          <div class="space-y-5 p-4 max-lg:pt-0 lg:order-3">
-            <section class={sheet}>
-              <h3 class="pixel-label">How I made it</h3>
-              <ol class="list-decimal space-y-2 pl-6 body-text">
-                {steps.map((step) => (
-                  <li>{step}</li>
-                ))}
-              </ol>
-            </section>
-            <Image src={sideImage} alt={sideAlt} class="w-full ink-box-sm" />
-          </div>
-        </article>
-      ),
-    )}
+            </div>
+          </article>
+        ),
+      )}
+      <GymFloor class="absolute inset-0 -z-1 size-full" aria-hidden="true" />
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  /* Flags farther from the middle tilt more and hang higher, so their strings meet. */
+  .flag {
+    @apply w-[18.5cqw] overflow-visible fill-page stroke-pen stroke-3 even:fill-paper sm:w-[10.25cqw];
+    --from-middle: var(--in-word);
+    --bend: 5;
+    translate: 0
+      calc(var(--from-middle) * var(--from-middle) * var(--bend) * -0.7%);
+    rotate: calc(var(--from-middle) * var(--bend) * -1deg);
+
+    @variant sm {
+      --from-middle: var(--in-title);
+      --bend: 2.75;
+    }
+  }
+</style>

@@ -4,7 +4,7 @@ Where each kind of change appears, so that the site and every profile say the sa
 
 ## A project is finished
 
-- **Projects page:** add it, with its two screenshots. Credit anything the screenshots show on the colophon.
+- **Projects page:** add it, with its two screenshots and something to put on its table, like `HexKeypad.astro`. Credit anything the screenshots show on the colophon.
 - **Now page:** take it out of Building, and change the date.
 - **Resume:** add it to the projects in `src/lib/resume.ts`, then [export the PDF](#exporting) again.
 - **GitHub:** set the repository's description, website, topics, and social preview, and pin it.

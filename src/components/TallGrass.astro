@@ -1,0 +1,13 @@
+---
+import Grass from "../assets/tall-grass.svg";
+---
+
+<p class="font-hand leading-snug font-bold sm:text-xl">A wild :) appeared!</p>
+<Grass
+  class="w-full"
+  role="img"
+  aria-label="A smiley face peeking out of a tray of tall grass."
+/>
+<div class="border-3 border-pen bg-pen p-2 *:focus-visible:outline-paper">
+  <slot />
+</div>
