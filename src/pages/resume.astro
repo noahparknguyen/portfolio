@@ -1,12 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import Highlight from "../components/Highlight.astro";
+import Sail from "../components/Sail.astro";
 import headshot from "../assets/images/headshot.jpg";
 import MapPin from "../assets/icons/contact/map-pin.svg";
 import Mail from "../assets/icons/contact/mail.svg";
 import GitHub from "../assets/logos/github.svg";
 import linkedin from "../assets/logos/linkedin.png";
+import Pennant from "../assets/pennant.svg";
+import Ripples from "../assets/ripples.svg";
+import Ship from "../assets/ship.svg";
 import { title, location, contact, jobs, education } from "../lib/resume";
 
 const contactList = [
@@ -40,114 +44,161 @@ const skills = [
   description="The more traditional content for the site: work, education, and skills in a typical resume format."
   colour="pink"
 >
-  <PageHeading wide>Captain's Log!</PageHeading>
-  <p class="w-full max-w-4xl body-text">
-    A summarized version of my resume. For the real deal,{" "}
-    <a href="/noah-park-nguyen-resume.pdf" class="link">
-      click here
-    </a>
-    .
-  </p>
-  <div class="mt-2 grid w-full max-w-4xl grid-cols-1 ink-box bg-paper md:grid-cols-[20rem_1fr] md:grid-rows-[auto_auto_1fr]">
-    <div class="grid place-items-center bg-page p-6 md:row-span-2 md:border-r-3 md:border-pen">
-      <div class="size-56 overflow-hidden rounded-full ink-box-sm">
-        <Image
-          src={headshot}
-          alt="Me in a grey sweater, smiling slightly, with bare trees behind me."
-          width={720}
-          priority
-          class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
-        />
-      </div>
-    </div>
-    <header class="flex flex-col gap-1 bg-page px-6 pb-6 text-center md:bg-paper md:p-6 md:text-left">
-      <p class="font-hand text-3xl font-bold min-[22rem]:text-4xl">
-        Noah <span class="whitespace-nowrap">Park-Nguyen</span>
-      </p>
-      <p class="pixel-label">{title}</p>
-    </header>
-    <div class="space-y-6 border-y-3 border-pen bg-page p-6 md:col-start-1 md:row-start-3 md:border-y-0 md:border-r-3">
-      <section class="space-y-4">
-        <h2 class="pixel-label">Contact</h2>
-        <ul role="list" class="space-y-1">
-          {contactList.map(({ icon: Icon, logo, label, href }) => (
-            <li class="flex items-center gap-2">
-              {Icon && <Icon class="size-4 shrink-0" aria-hidden="true" />}
-              {logo && (
-                <Image
-                  src={logo}
-                  alt=""
-                  width={32}
-                  loading="eager"
-                  class="w-4 shrink-0"
-                />
-              )}
-              {href ? (
-                <a href={href} class="link wrap-anywhere">
-                  {label}
-                </a>
-              ) : (
-                label
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-      {skills.map(({ heading, items }) => (
-        <section class="space-y-4">
-          <h2 class="pixel-label">{heading}</h2>
-          <ul
-            role="list"
-            class="grid grid-cols-2 gap-x-5 gap-y-1 text-lg tracking-wide"
-          >
-            {items.map((item) => (
-              <li>{item}</li>
+  <div class="@container w-full max-w-6xl overflow-hidden ink-box bg-paper wrap-anywhere forced-color-adjust-none">
+    <div class="relative isolate grid grid-cols-1 gap-x-10 gap-y-9 bg-page/40 px-[4.5%] pt-20 md:grid-cols-[18rem_1fr] lg:grid-cols-[22rem_1fr] lg:gap-x-13">
+      {/* Each mast stands behind its own column, and ends inside the ship. */}
+      {["col-[1/2]", "col-[2/3] max-md:hidden"].map((column) => (
+        <div
+          class:list={[
+            "absolute inset-x-0 top-5 -bottom-[10cqw] -z-1 mx-auto w-4.5 border-3 border-pen bg-page",
+            column,
+          ]}
+        >
+          <Pennant
+            class="absolute -top-0.75 left-full w-24"
+            aria-hidden="true"
+          />
+        </div>
+      ))}
+      <Sail top class="@container md:col-start-2 md:mx-4 lg:mx-7">
+        <h1 class="ink-text font-hand text-[min(16cqw,5.4rem)] leading-[1.08] font-extrabold wrap-normal">
+          Captain's Log!
+        </h1>
+        <p class="mx-auto max-w-82 text-center text-lg tracking-wide text-balance">
+          A summarized version of my&nbsp;resume. For the real deal,{" "}
+          <a href="/noah-park-nguyen-resume.pdf" class="link">
+            click here
+          </a>
+          .
+        </p>
+      </Sail>
+      <Sail top class="justify-self-center md:col-start-1 md:row-start-1">
+        <div class="size-[min(48cqw,10.5rem)] overflow-hidden rounded-full border-3 border-pen md:size-50 lg:size-58">
+          <Image
+            src={headshot}
+            alt="Me in a grey sweater, smiling slightly, with bare trees behind me."
+            width={720}
+            priority
+            class="size-full origin-[59%_38.6%] scale-124 object-cover object-[50%_66.7%]"
+          />
+        </div>
+      </Sail>
+      <Sail>
+        <header>
+          <p class="font-hand text-[min(7.7cqw,1.8rem)] leading-tight font-bold">
+            Noah <span class="whitespace-nowrap">Park-Nguyen</span>
+          </p>
+          <p class="pixel-label">{title}</p>
+        </header>
+        <section class="space-y-3">
+          <h2 class="pixel-label">Contact</h2>
+          <ul role="list" class="space-y-2">
+            {contactList.map(({ icon: Icon, logo, label, href }) => (
+              <li class="flex items-center gap-2">
+                {Icon && <Icon class="size-4 shrink-0" aria-hidden="true" />}
+                {logo && (
+                  <Image
+                    src={logo}
+                    alt=""
+                    width={32}
+                    loading="eager"
+                    class="w-4 shrink-0"
+                  />
+                )}
+                {href ? (
+                  <a href={href} class="link">
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
+              </li>
             ))}
           </ul>
         </section>
-      ))}
+        {skills.map(({ heading, items }) => (
+          <section class="space-y-3">
+            <h2 class="pixel-label">{heading}</h2>
+            <ul
+              role="list"
+              class="grid grid-cols-2 gap-x-5 text-lg tracking-wide md:max-lg:grid-cols-[2fr_3fr]"
+            >
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </Sail>
+      <Sail class="text-lg tracking-wide lg:leading-8">
+        <section class="space-y-3">
+          <h2 class="pixel-label">Summary</h2>
+          <p>
+            I'm a 2026 computing science graduate and developer who builds
+            internal tools at work and websites for fun. With experience in the
+            federal government, I've worked across different Agile environments
+            to build and test software for several teams.
+          </p>
+        </section>
+        <section class="space-y-3">
+          <h2 class="pixel-label">Timeline</h2>
+          <ol role="list" class="space-y-6 pl-8">
+            {jobs.map((job) => (
+              <li class="relative after:absolute after:top-3 after:left-[calc(-1.5rem-1.5px)] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
+                <span
+                  class="absolute top-1 -left-8 z-10 size-4 rounded-full border-3 border-pen bg-page"
+                  aria-hidden="true"
+                />
+                <p class="pixel-label">{job.when}</p>
+                <h3 class="font-bold">
+                  {job.title}, {job.employer}
+                </h3>
+                <p>{job.note}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="space-y-3">
+          <h2 class="pixel-label">Education</h2>
+          <div>
+            <p class="pixel-label">{education.when}</p>
+            <h3 class="font-bold">
+              <a href={education.href} class="link">
+                {education.short}
+              </a>
+              , {education.school}
+            </h3>
+            <p>Graduated with honours and a {education.gpa} GPA.</p>
+          </div>
+        </section>
+      </Sail>
     </div>
-    <div class="space-y-8 p-6 body-text md:col-start-2 md:row-span-2 md:row-start-2">
-      <section class="space-y-4">
-        <h2 class="pixel-label">Summary</h2>
-        <p>
-          I'm a 2026 computing science graduate and developer who builds
-          internal tools at work and websites for fun. With experience in the
-          federal government, I've worked across different Agile environments to
-          build and test software for several teams.
+    <figure class="bg-page/40">
+      <div
+        class="relative"
+        role="img"
+        aria-label="A ship named The Internship, towing a log with a smiley face on a knotted rope."
+      >
+        {/* Phones show only the back half of the ship, at twice the size. */}
+        <Ship class="-ml-[100%] w-2/1 sm:ml-0 sm:w-full" />
+        <p class="absolute top-[62%] right-[48%] left-0 ink-text font-hand text-[6cqw] leading-none font-extrabold whitespace-nowrap sm:right-[23%] sm:left-[9%] sm:text-[4.6cqw]">
+          The Internship
         </p>
-      </section>
-      <section class="space-y-4">
-        <h2 class="pixel-label">Timeline</h2>
-        <ol role="list" class="space-y-6 pl-6">
-          {jobs.map((job) => (
-            <li class="relative space-y-1 after:absolute after:top-3 after:left-[-17.5px] after:h-[calc(100%+1.5rem)] after:border-l-3 after:border-pen last:after:h-[calc(100%-0.75rem)]">
-              <span
-                class="absolute top-1 -left-6 z-10 size-4 rounded-full border-3 border-pen bg-page"
-                aria-hidden="true"
-              />
-              <p class="pixel-label">{job.when}</p>
-              <h3 class="font-bold">
-                {job.title}, {job.employer}
-              </h3>
-              <p>{job.note}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section class="space-y-4">
-        <h2 class="pixel-label">Education</h2>
-        <div class="space-y-1">
-          <p class="pixel-label">{education.when}</p>
-          <h3 class="font-bold">
-            <a href={education.href} class="link">
-              {education.short}
-            </a>
-            , {education.school}
-          </h3>
-          <p>Graduated with honours and a {education.gpa} GPA.</p>
-        </div>
-      </section>
-    </div>
+      </div>
+      <figcaption class="relative -mt-px bg-page px-[4.5%] py-7">
+        <p class="relative ml-auto max-w-136 border-3 border-pen bg-paper px-4 py-3 font-hand leading-snug font-medium forced-color-adjust-auto">
+          <Ripples
+            class="absolute right-full bottom-0 mr-10 w-120"
+            aria-hidden="true"
+          />
+          <strong>
+            <Highlight>Ship's logs</Highlight>
+          </strong>{" "}
+          are named after a real log. Sailors tossed it off the back on a
+          knotted rope, and counted the knots to tell their speed. (That's where
+          knots come from,&nbsp;too.)
+        </p>
+      </figcaption>
+    </figure>
   </div>
 </BaseLayout>

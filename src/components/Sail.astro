@@ -1,0 +1,41 @@
+---
+import SailFoot from "../assets/sail-foot.svg";
+
+interface Props {
+  top?: boolean;
+  class?: string;
+}
+
+const { top = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex flex-col drop-shadow-(--shadow-ink) forced-color-adjust-auto",
+    className,
+  ]}
+>
+  <div
+    class:list={[
+      "relative grid grow border-x-3 border-pen px-4 pt-7 pb-2 lg:px-7",
+      top ? "content-center gap-3 bg-page" : "content-between gap-6 bg-paper",
+    ]}
+  >
+    <div
+      class:list={[
+        "absolute -inset-x-3 -top-2.25 h-4.5 border-3 border-pen lg:-inset-x-5.5",
+        top ? "bg-paper" : "bg-page",
+      ]}
+    ></div>
+    <slot />
+  </div>
+  <div class="h-8 overflow-hidden border-x-3 border-pen">
+    <SailFoot
+      class:list={[
+        "size-full overflow-visible forced-colors:fill-[Canvas] forced-colors:stroke-current",
+        top ? "fill-page" : "fill-paper",
+      ]}
+      aria-hidden="true"
+    />
+  </div>
+</div>
