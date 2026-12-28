@@ -1,17 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import StickyNote from "../components/StickyNote.astro";
+import BrokenFace from "../assets/broken-face.svg";
+
+const tabs = ["Home", "About", "Now", "Projects", "Resume", "Explore"];
 ---
 
 <BaseLayout title="404 Not Found – Noah Park-Nguyen" colour="mint">
-  <PageHeading class="text-center">Something broke!</PageHeading>
-  <StickyNote tilt={2} class="mt-10 min-h-56 w-56">
-    This page has been moved or deleted, or never existed in the first place.
-    Make sure to get{" "}
-    <a href="/" class="link">
-      home
-    </a>{" "}
-    safely before everything else falls apart!
-  </StickyNote>
+  <div class="@container relative w-[calc(100%-1rem)] max-w-4xl font-hand">
+    <div class="ink-box [border-bottom-style:dashed] bg-page px-4 pt-4 pb-6 md:px-10 md:pb-8">
+      <h1 class="text-center text-[17cqw] leading-none font-extrabold tracking-wide uppercase">
+        Missing
+      </h1>
+      <div class="mt-3 grid gap-5 md:grid-cols-[2fr_3fr] md:gap-9">
+        <figure class="mx-auto w-full max-w-80 text-center text-xl font-bold">
+          <BrokenFace role="img" aria-label="A frowny face, torn in two." />
+          <figcaption class="mt-1.5">Something broke!</figcaption>
+        </figure>
+        <div>
+          <h2 class="text-4xl font-extrabold">This page</h2>
+          <p class="mt-1 font-sans body-text">
+            It's been moved or deleted, or never existed in the first place.
+            Make sure to get{" "}
+            <a href="/" class="link">
+              home
+            </a>{" "}
+            safely before everything else falls apart!
+          </p>
+          <div class="mt-4 space-y-1 text-lg leading-snug font-semibold md:text-xl">
+            <p class="line-clamp-2 break-all">
+              <strong>Name:</strong> <span data-link>Unknown</span>
+            </p>
+            <p>
+              <strong>Last seen:</strong> Right here, I swear.
+            </p>
+            <p>
+              <strong>Reward:</strong> 404 not found.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {/* A tilted ink-box shows a light line beside its shadow, so the tabs don't use it. */}
+    <ul role="list" class="grid grid-cols-7 drop-shadow-(--shadow-ink)">
+      {tabs.map((tab) => (
+        <li class="-ml-0.75 first:ml-0 last:origin-top-right last:-rotate-6 last:*:border-t-3 nth-5:col-start-6">
+          <a
+            href={tab === "Home" ? "/" : `/${tab.toLowerCase()}/`}
+            class="block h-30 border-3 border-t-0 border-pen bg-pen focus-ring focus-visible:-outline-offset-8 md:h-36"
+          >
+            <span class="grid size-full place-items-center bg-page text-lg leading-none font-bold [writing-mode:vertical-rl] md:text-2xl">
+              {tab}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <span class="absolute top-2.75 left-3 h-1 w-7 -rotate-38 bg-pen"></span>
+    <span class="absolute top-2.75 right-3 h-1 w-7 rotate-38 bg-pen"></span>
+  </div>
 </BaseLayout>
+
+<script>
+  // As plain text, so a link can't add HTML to the page.
+  document.querySelector("[data-link]")!.textContent = location.pathname;
+</script>

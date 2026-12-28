@@ -12,7 +12,7 @@ The checks to run before a deployment. Fix anything broken first; anything left 
 
 Run `pnpm preview`, which serves the built site. Stop the dev server before building, since a build breaks its fonts.
 
-- [ ] **Pages:** every page loads with its fonts and images, and an unknown address returns the 404 page.
+- [ ] **Pages:** every page loads with its fonts and images, and an unknown address returns the 404 page with that address on it.
 - [ ] **Widgets:** the clock, weather, song, and game load.
 - [ ] **Keyboard:** the skip link works, and everything can be reached with a visible focus.
 - [ ] **Phone:** every page works on a narrow screen, with nothing scrolling sideways.

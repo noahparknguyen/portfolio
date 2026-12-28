@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 247" fill="none" stroke="#2b2a33">
+  <defs>
+    <g id="photo" stroke-width="4" stroke-linejoin="round">
+      <rect x="2" y="2" width="276" height="196" fill="#9ce0ff" />
+      <circle cx="147" cy="105" r="74" fill="#2b2a33" />
+      <circle cx="140" cy="98" r="74" fill="#fcea7f" />
+      <ellipse cx="108" cy="95" rx="5" ry="4" fill="#2b2a33" />
+      <ellipse cx="108" cy="114" rx="5" ry="4" fill="#2b2a33" />
+      <path d="M178 77C163 94 159 125 180 130" stroke-width="10" stroke-linecap="round" />
+      <path d="M156 0L130 34L150 62L130 98L150 134L128 166L146 200" stroke-width="8" />
+    </g>
+    <clipPath id="left-piece">
+      <path d="M156 0L130 34L150 62L130 98L150 134L128 166L146 200H0V0Z" />
+    </clipPath>
+    <clipPath id="right-piece">
+      <path d="M156 0L130 34L150 62L130 98L150 134L128 166L146 200H280V0Z" />
+    </clipPath>
+  </defs>
+  <rect x="1.5" y="1.5" width="323" height="244" fill="#fff" stroke-width="3" />
+  <use href="#photo" clip-path="url(#left-piece)" transform="translate(15 15)" />
+  <use href="#photo" clip-path="url(#right-piece)" transform="translate(31 29) rotate(4 140 100)" />
+</svg>
