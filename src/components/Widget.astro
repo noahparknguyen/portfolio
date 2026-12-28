@@ -1,26 +1,32 @@
 ---
 interface Props {
+  number: number;
   label: string;
   square?: boolean;
-  short?: boolean;
   class?: string;
 }
 
-const { label, square = false, short = false, class: className } = Astro.props;
+const { number, label, square = false, class: className } = Astro.props;
 ---
 
-<section class:list={["flex flex-col gap-3", className]}>
-  <h2 class="font-hand text-lg leading-snug">{label}</h2>
+<section
+  class:list={[
+    "row-span-3 grid grid-cols-1 grid-rows-subgrid gap-0 ink-box-sm bg-paper",
+    className,
+  ]}
+>
+  <h2 class="flex bg-pen pixel-label text-xs text-paper sm:text-sm">
+    <span class="grid place-items-center border-r-3 border-pen bg-page px-2 text-pen">
+      {number}
+    </span>
+    <span class="self-center px-2 py-1">{label}</span>
+  </h2>
   <div
-    class:list={[
-      "ink-box bg-paper",
-      square ? "aspect-square" : "min-h-80 flex-1 xl:max-h-80 xl:min-h-0",
-      short && "max-[36rem]:grid max-[36rem]:aspect-auto max-[36rem]:min-h-45",
-    ]}
+    class:list={[square && "aspect-square w-full max-w-64 place-self-center"]}
   >
     <slot />
   </div>
-  <p class="text-sm">
+  <p class="flex gap-x-3 gap-y-1 border-t-3 border-pen px-4 py-2 text-sm max-sm:flex-col max-sm:justify-center sm:items-center">
     <slot name="below" />
   </p>
 </section>

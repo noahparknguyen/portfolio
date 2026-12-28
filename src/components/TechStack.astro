@@ -25,7 +25,10 @@ const techs: { name: string; logo: ImageMetadata }[] = [
 ];
 ---
 
-<div class="relative h-full overflow-hidden contain-size" data-tech-pit>
+<div
+  class="relative h-full min-h-52 overflow-hidden contain-size lg:min-h-64"
+  data-tech-pit
+>
   <ul
     role="list"
     class="flex h-full flex-wrap content-end justify-center gap-1 p-1 [@media(scripting:enabled)]:invisible"
@@ -33,7 +36,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
     {techs.map(({ name, logo }) => (
       <li
         title={name}
-        class="grid size-18 place-items-center rounded-full border-3 border-pen bg-page select-none"
+        class="grid size-14 place-items-center rounded-full border-3 border-pen bg-page text-pen forced-color-adjust-none select-none"
       >
         <img
           src={logo.src}
@@ -41,7 +44,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
           width={logo.width}
           height={logo.height}
           draggable="false"
-          class="pointer-events-none size-10 object-contain"
+          class="pointer-events-none size-8 object-contain"
         />
       </li>
     ))}

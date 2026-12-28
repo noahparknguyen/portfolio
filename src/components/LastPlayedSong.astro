@@ -62,11 +62,11 @@ if (track) Astro.response.headers.set("Cache-Control", "public, max-age=60");
 const line = track && `${track.title} by ${track.artists}`;
 ---
 
-<Widget label="Last played song" square>
+<Widget number={3} label="Last played song" square>
   {track ? (
     <a
       href={track.url}
-      class="block size-full p-4 focus-ring focus-visible:outline-offset-7"
+      class="grid h-full place-items-center p-2.5 focus-ring focus-visible:-outline-offset-7 sm:p-4"
     >
       <span class="sr-only">{track.title} on Spotify</span>
       {track.art.length > 0 && (
@@ -75,11 +75,11 @@ const line = track && `${track.title} by ${track.artists}`;
           srcset={track.art
             .map(({ url, width }) => `${url} ${width}w`)
             .join(", ")}
-          sizes="(min-width: 80rem) 14rem, (min-width: 36rem) 20rem, 100vw"
+          sizes="(min-width: 40rem) 14rem, 45vw"
           alt=""
           width={track.art[0].width}
           height={track.art[0].height}
-          class="size-full rounded-sm object-contain lg:rounded-lg"
+          class="aspect-square w-full max-w-56 rounded-sm object-contain lg:rounded-lg"
         />
       )}
     </a>
@@ -89,15 +89,13 @@ const line = track && `${track.title} by ${track.artists}`;
     </p>
   )}
   <Fragment slot="below">
-    <span class="flex items-center gap-3">
-      <img
-        src={spotify.src}
-        alt="Spotify"
-        width={spotify.width}
-        height={spotify.height}
-        class="w-20 shrink-0"
-      />
-      {line && <Marquee text={line} />}
-    </span>
+    <img
+      src={spotify.src}
+      alt="Spotify"
+      width={spotify.width}
+      height={spotify.height}
+      class="w-20 shrink-0"
+    />
+    {line && <Marquee text={line} />}
   </Fragment>
 </Widget>

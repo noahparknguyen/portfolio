@@ -6,7 +6,7 @@ interface Props {
 const { text } = Astro.props;
 ---
 
-<span class="@container flex min-w-0 flex-1 overflow-hidden mask-x-from-[calc(100%-1rem)]">
+<span class="@container flex min-w-0 flex-1 items-center overflow-hidden mask-x-from-[calc(100%-1rem)]">
   <span
     class="flex shrink-0 animate-marquee"
     style={`animation-duration: ${Math.max(text.length, 24) * 0.3}s`}

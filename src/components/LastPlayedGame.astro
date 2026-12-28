@@ -53,11 +53,11 @@ const game = await getLastPlayed().catch((error) => {
 if (game) Astro.response.headers.set("Cache-Control", "public, max-age=60");
 ---
 
-<Widget label="Last played game">
+<Widget number={4} label="Last played game" square>
   {game ? (
     <a
       href={game.url}
-      class="block size-full p-4 contain-size focus-ring focus-visible:outline-offset-7"
+      class="block h-full p-2.5 focus-ring contain-size focus-visible:-outline-offset-7 sm:p-4"
     >
       <span class="sr-only">{game.name} on Steam</span>
       {game.poster ? (
@@ -66,7 +66,7 @@ if (game) Astro.response.headers.set("Cache-Control", "public, max-age=60");
           alt=""
           width="600"
           height="900"
-          class="size-full object-contain"
+          class="mx-auto h-full w-auto border-3 border-pen object-contain"
         />
       ) : (
         <img

@@ -26,12 +26,12 @@ const icons = {
 };
 ---
 
-<div class="flex h-full flex-col justify-between p-4" data-time-weather>
+<div class="flex h-full flex-col justify-between gap-4 p-4" data-time-weather>
   <div>
     <p class="pixel-label" data-date>
       &nbsp;
     </p>
-    <p class="text-4xl font-extrabold" data-time>
+    <p class="text-4xl font-extrabold xl:text-[2.5rem]" data-time>
       --:--
     </p>
   </div>
@@ -43,7 +43,7 @@ const icons = {
       <span data-condition>Rendering outside…</span>
     </p>
     <span
-      class="grid size-16 place-items-center rounded-full ink-box-sm bg-page"
+      class="grid size-16 shrink-0 place-items-center rounded-full ink-box-sm bg-page"
       aria-hidden="true"
       hidden
       data-sticker
