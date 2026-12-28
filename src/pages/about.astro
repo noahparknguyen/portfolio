@@ -393,18 +393,13 @@ import wolves from "../assets/logos/algonquin-wolves.png";
   }
 
   .lettering {
-    @apply text-center font-hand font-extrabold text-paper;
+    @apply ink-text font-hand font-extrabold;
     line-height: 1.1;
     letter-spacing: 0.02em;
-    text-shadow: 0.055em 0.055em 0 var(--color-pen);
-    paint-order: stroke fill;
-    -webkit-text-stroke: 0.13em var(--color-pen);
 
     @media (forced-colors: active) {
       /* High-contrast modes put a solid box behind text, which hides borders when tilted. */
       rotate: none;
-      /* They also paint the outline and the letters the same colour. */
-      -webkit-text-stroke: 0;
     }
   }
 
