@@ -1,215 +1,109 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import { fills } from "../lib/colours";
 
-type Point = [number, number];
-
-type Side = "above" | "below" | "left" | "right";
-
-interface Station {
-  name: string;
-  href: string;
-  x: number;
-  y: number;
-  side: Side;
-  phoneSide: Side;
-}
-
-interface Line {
-  number: number;
-  name: string;
-  stroke: string;
-  segment: string;
-  badge: string;
-  hover: string;
-  route: Point[];
-  exploreAt: number;
-  stations: Station[];
-}
-
-const lines: Line[] = [
+// Each stop's x and y are its place on the wide map, which is 900 by 240.
+const lines = [
   {
     number: 1,
     name: "Home to work",
-    stroke: "stroke-highlight-blue",
-    segment: "after:border-highlight-blue",
-    badge: fills.blue,
-    hover: "group-hover:fill-highlight-blue",
-    route: [
-      [75, 450],
-      [240, 450],
-      [390, 300],
-      [660, 300],
-      [780, 180],
-      [840, 180],
-    ],
-    exploreAt: 3,
-    stations: [
+    colour: "blue",
+    column: "col-start-1",
+    heading: "lg:bottom-7",
+    track:
+      "M0 240H181Q215 240 239 216L311 144Q335 120 369 120H550L646 24Q670 0 704 0H900",
+    stops: [
       {
         name: "Home",
         href: "/",
-        x: 75,
-        y: 450,
-        side: "below",
-        phoneSide: "right",
+        about: "Thanks for stopping by!",
+        x: 0,
+        y: 240,
       },
       {
         name: "About",
         href: "/about/",
-        x: 180,
-        y: 450,
-        side: "below",
-        phoneSide: "right",
+        about: "My journey, from the beginning.",
+        x: 200,
+        y: 240,
       },
       {
         name: "Now",
         href: "/now/",
-        x: 315,
-        y: 375,
-        side: "right",
-        phoneSide: "right",
+        about: "What I'm up to at this very moment.",
+        x: 350,
+        y: 120,
       },
       {
         name: "Projects",
         href: "/projects/",
-        x: 600,
-        y: 300,
-        side: "below",
-        phoneSide: "left",
+        about: "A science-fair-inspired showcase.",
+        x: 700,
+        y: 0,
       },
       {
         name: "Resume",
         href: "/resume/",
-        x: 840,
-        y: 180,
-        side: "below",
-        phoneSide: "right",
+        about: "The more traditional content.",
+        x: 900,
+        y: 0,
       },
     ],
   },
   {
     number: 2,
     name: "How it's made",
-    stroke: "stroke-highlight-orange",
-    segment: "after:border-highlight-orange",
-    badge: fills.orange,
-    hover: "group-hover:fill-highlight-orange",
-    route: [
-      [330, 45],
-      [330, 150],
-      [630, 450],
-      [630, 540],
-    ],
-    exploreAt: 3,
-    stations: [
+    colour: "orange",
+    column: "col-start-2",
+    heading: "lg:top-7",
+    track: "M0 0H396Q430 0 454 24L646 216Q670 240 704 240H900",
+    stops: [
       {
         name: "Uses",
         href: "/uses/",
-        x: 330,
-        y: 45,
-        side: "right",
-        phoneSide: "above",
+        about: "Every single tool in my toolkit.",
+        x: 0,
+        y: 0,
       },
       {
         name: "Terminal",
         href: "/terminal/",
-        x: 388,
-        y: 208,
-        side: "left",
-        phoneSide: "left",
+        about: "My setup, theme, and font choices.",
+        x: 200,
+        y: 0,
       },
       {
         name: "AI",
         href: "/ai/",
-        x: 434,
-        y: 254,
-        side: "left",
-        phoneSide: "left",
+        about: "My personal stance on AI.",
+        x: 400,
+        y: 0,
       },
       {
         name: "Style",
         href: "/style/",
-        x: 555,
-        y: 375,
-        side: "left",
-        phoneSide: "right",
+        about: "The paper, ink, colours, and fonts.",
+        x: 700,
+        y: 240,
       },
       {
         name: "Colophon",
         href: "/colophon/",
-        x: 630,
-        y: 540,
-        side: "right",
-        phoneSide: "below",
+        about: "Credit to everyone and everything.",
+        x: 900,
+        y: 240,
       },
     ],
   },
 ];
 
-const explore = { x: 480, y: 300 };
+const badge =
+  "grid shrink-0 place-items-center rounded-full border-3 bg-(--line) leading-none font-extrabold text-pen";
 
-const lineBadge =
-  "grid size-7 shrink-0 place-items-center rounded-full border-3 font-sans text-base font-extrabold tracking-normal text-pen";
+const dot =
+  "before:absolute before:top-3.5 before:left-4 before:size-7 before:-translate-1/2 before:rounded-full before:border-3 before:border-pen before:bg-paper";
 
-const toward = ([x, y]: Point, [tx, ty]: Point, distance: number) => {
-  const length = Math.hypot(tx - x, ty - y);
-  return `${x + ((tx - x) / length) * distance},${y + ((ty - y) / length) * distance}`;
-};
-
-const track = (route: Point[], radius = 45) => {
-  const bends = route.slice(1, -1).map((corner, i) => {
-    const before = toward(corner, route[i], radius);
-    const after = toward(corner, route[i + 2], radius);
-    return `L${before} Q${corner.join(",")} ${after}`;
-  });
-  return `M${route[0].join(",")} ${bends.join(" ")} L${route.at(-1)!.join(",")}`;
-};
-
-const stops = ({ stations, exploreAt }: Line) => [
-  ...stations.slice(0, exploreAt),
-  "explore" as const,
-  ...stations.slice(exploreAt),
-];
-
-const label = ([x, y]: Point, side: Side, scale: number) =>
-  ({
-    above: { x, y: y - 24 * scale, "text-anchor": "middle" },
-    below: { x, y: y + 42 * scale, "text-anchor": "middle" },
-    left: {
-      x: x - 30 * scale,
-      y,
-      "text-anchor": "end",
-      "dominant-baseline": "central",
-    },
-    right: { x: x + 30 * scale, y, "dominant-baseline": "central" },
-  })[side];
-
-const maps = [
-  {
-    phone: false,
-    viewBox: "0 0 900 580",
-    scale: 1,
-    place: (point: Point): Point => point,
-    visible: "max-lg:hidden",
-    text: "text-lg",
-    here: { title: "text-2xl", note: "text-base", x: 25, y: [-50, -28] },
-  },
-  {
-    phone: true,
-    viewBox: "0 0 610 880",
-    scale: 1.5,
-    place: ([x, y]: Point): Point => [y, x],
-    visible: "mx-auto max-w-md lg:hidden",
-    text: "text-[28px]",
-    here: {
-      title: "text-[40px]",
-      note: "text-[27px]",
-      x: 40,
-      y: [-25, 10],
-    },
-  },
-];
+const rail =
+  "before:absolute before:top-3.5 before:left-2 before:h-full before:w-4 before:border-x-3 before:border-pen before:bg-(--line) last:before:hidden lg:before:hidden";
 ---
 
 <BaseLayout
@@ -217,182 +111,157 @@ const maps = [
   description="A sitemap that lets you explore every single page."
   colour="blue"
 >
-  <PageHeading wide>All aboard!</PageHeading>
-  <p class="w-full max-w-4xl body-text">
-    Explore some of the more unusual pages on my site, like{" "}
-    <a href="/uses/" class="link">
-      /uses
-    </a>
-    , which shows off the software and hardware I use, or{" "}
-    <a href="/style/" class="link">
-      /style
-    </a>
-    , which explains my style guide. Inspired by{" "}
-    <a href="https://kevquirk.com/sitemap" class="link">
-      Kev Quirk's interactive sitemap
-    </a>
-    , with page ideas from{" "}
-    <a href="https://slashpages.net/" class="link">
-      slashpages.net
-    </a>
-    .
-  </p>
-  <div class="mt-2 w-full max-w-4xl">
-    {maps.map(({ phone, viewBox, scale, place, visible, text, here }) => {
-      const [hx, hy] = place([explore.x, explore.y]);
-      return (
-        <svg
-          viewBox={viewBox}
-          class:list={["w-full", visible]}
-          role="group"
-          aria-label="Map of every page on this site"
+  <div class="wall @container w-full max-w-6xl ink-box border-t-24">
+    <div class="relative mx-auto mt-7 flex w-fit flex-wrap items-center justify-center gap-2.5 bg-pen px-5.5 pt-4 pb-4.5 text-paper outline-3 -outline-offset-9 outline-paper before:absolute before:inset-x-[12%] before:bottom-full before:h-7 before:border-x-8 before:border-pen sm:gap-4 sm:px-10">
+      {lines.map(({ number, colour }) => (
+        <span
+          class:list={[
+            badge,
+            "size-8 border-paper text-lg sm:size-14 sm:text-3xl",
+          ]}
+          style={`--line: var(--color-highlight-${colour})`}
+          aria-hidden="true"
         >
-          {lines.map(({ route, stroke }) => (
-            <path
-              d={track(route.map(place), 45 * scale)}
-              fill="none"
-              class={stroke}
-              stroke-width={12 * scale}
-              stroke-linecap="round"
-            />
-          ))}
-          {lines.map((line) =>
-            line.stations.map((station) => {
-              const [x, y] = place([station.x, station.y]);
-              const side = phone ? station.phoneSide : station.side;
-              return (
-                <a href={station.href} class="group focus-ring">
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={11 * scale}
-                    class:list={[
-                      "scroll-m-12 fill-paper stroke-pen",
-                      line.hover,
-                    ]}
-                    stroke-width={3 * scale}
-                  />
-                  <text
-                    {...label([x, y], side, scale)}
-                    class:list={["fill-pen font-sans tracking-wide", text]}
-                  >
-                    {station.name}
-                  </text>
-                </a>
-              );
-            }),
-          )}
-          <g aria-hidden="true">
-            <circle
-              cx={hx}
-              cy={hy}
-              r={20 * scale}
-              class="fill-paper stroke-pen"
-              stroke-width={3 * scale}
-            />
-            <circle cx={hx} cy={hy} r={8 * scale} class="fill-pen" />
-            <text
-              x={hx + here.x}
-              y={hy + here.y[0]}
-              class:list={["fill-pen font-hand font-bold", here.title]}
-            >
-              Explore
-            </text>
-            <text
-              x={hx + here.x}
-              y={hy + here.y[1]}
-              class:list={["fill-pen font-pixel uppercase", here.note]}
-            >
-              You are here
-            </text>
-          </g>
-        </svg>
-      );
-    })}
-  </div>
-  <ul
-    role="list"
-    class="mt-6 flex w-full max-w-4xl flex-wrap gap-x-8 gap-y-3 text-lg tracking-wide"
-  >
-    {lines.map(({ number, name, badge }) => (
-      <li class="flex items-center gap-2">
-        <span class:list={[lineBadge, "border-pen", badge]} aria-hidden="true">
           {number}
         </span>
-        Line {number}: {name}
-      </li>
-    ))}
-  </ul>
-  <div class="mt-10 grid w-full max-w-4xl gap-6 md:grid-cols-2">
-    {lines.map((line) => (
-      <section class="ink-box bg-paper">
-        <h2 class="flex items-center gap-3 bg-pen px-6 py-3 pixel-label text-paper">
-          <span
-            class:list={[lineBadge, "border-paper", line.badge]}
-            aria-hidden="true"
-          >
-            {line.number}
+      ))}
+      <h1 class="font-hand text-[min(9cqw,5rem)] leading-none font-extrabold">
+        All aboard!
+      </h1>
+    </div>
+    <div class="mx-2.5 mt-5 mb-7 ink-box-sm bg-paper wrap-anywhere lg:mx-8 lg:mt-7 lg:mb-9">
+      <p class="px-4 pt-4 body-text lg:px-9 lg:pt-6 lg:text-center lg:text-balance">
+        Explore some of the more unusual pages on my site. Inspired by{" "}
+        <a href="https://kevquirk.com/sitemap" class="link">
+          Kev Quirk's interactive sitemap
+        </a>
+        , with page ideas from{" "}
+        <a href="https://slashpages.net/" class="link">
+          slashpages.net
+        </a>
+        .
+      </p>
+      <div class="pt-5 pr-1 pb-1 pl-3 min-[22rem]:grid min-[22rem]:grid-cols-2 min-[22rem]:grid-rows-[auto_repeat(5,1fr)_auto] lg:relative lg:mt-33 lg:mr-40 lg:mb-31 lg:ml-14 lg:block lg:aspect-900/240 lg:p-0">
+        <div
+          class="relative col-span-full row-start-5 ml-4 w-1/2 pb-6 text-center before:absolute before:inset-x-0 before:top-1.75 before:h-3.5 before:border-y-3 before:border-pen before:bg-paper max-[22rem]:hidden lg:absolute lg:top-1/2 lg:left-11/18 lg:z-1 lg:-ml-7.5 lg:flex lg:w-max lg:-translate-y-1/2 lg:items-center lg:gap-6 lg:p-0 lg:text-left lg:before:hidden"
+          aria-hidden="true"
+        >
+          <span class="mx-auto -mt-4 smiley bg-highlight-yellow text-2xl lg:m-0">
+            :)
           </span>
-          <span>
-            <span class="sr-only">Line {line.number}: </span>
-            {line.name}
-          </span>
-        </h2>
-        <ol role="list" class="space-y-4 p-6 text-lg tracking-wide">
-          {stops(line).map((stop, i, all) => (
-            <li
+          <p>
+            <span class="block font-hand text-[1.6rem] leading-tight font-extrabold">
+              Explore
+            </span>
+            <span class="pixel-label text-sm lg:text-base">You are here</span>
+          </p>
+        </div>
+        {lines.map(
+          ({ number, name, colour, column, heading, track, stops }) => (
+            <section
               class:list={[
-                "relative pl-9 after:absolute after:top-3.5 after:left-1.75 after:h-[calc(100%+1rem)] after:border-l-[6px] last:after:hidden",
-                line.segment,
+                "row-span-full min-[22rem]:grid min-[22rem]:grid-rows-subgrid",
+                column,
               ]}
+              style={`--line: var(--color-highlight-${colour})`}
             >
-              <span
-                class:list={[
-                  "absolute top-1 left-0 z-10 size-5 rounded-full border-3 border-pen",
-                  stop === "explore" ? "bg-pen" : "bg-paper",
-                ]}
+              <svg
+                viewBox="0 0 900 240"
+                fill="none"
+                class="pointer-events-none absolute inset-0 size-full overflow-visible max-lg:hidden"
                 aria-hidden="true"
-              />
-              {stop === "explore" ? (
-                <p class="flex flex-wrap items-center gap-x-2 font-bold">
-                  <span class="bg-pen px-2 text-paper">Explore</span>
-                  {lines
-                    .filter((other) => other !== line)
-                    .map((other) => (
-                      <span class:list={[lineBadge, "border-pen", other.badge]}>
-                        <span aria-hidden="true">{other.number}</span>
-                        <span class="sr-only">
-                          Transfer to Line {other.number}
-                        </span>
-                      </span>
-                    ))}
-                  You are here
-                </p>
-              ) : (
-                <p
-                  class:list={[
-                    i === 0 || i === all.length - 1
-                      ? "font-black"
-                      : "font-semibold",
-                  ]}
+              >
+                <path d={track} stroke-width="18" class="stroke-pen" />
+                <path d={track} stroke-width="12" class="stroke-(--line)" />
+              </svg>
+              <h2
+                class:list={[
+                  "flex items-center gap-2 pb-4 pixel-label text-sm leading-none lg:absolute lg:-left-4 lg:pb-0 lg:text-base",
+                  heading,
+                ]}
+              >
+                <span
+                  class:list={[badge, "size-8 border-pen font-sans text-lg"]}
                 >
-                  <a href={stop.href} class="link">
-                    {stop.name}
-                  </a>
-                </p>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-    ))}
+                  <span class="sr-only">Line </span>
+                  {number}
+                </span>
+                {name}
+              </h2>
+              <ol
+                role="list"
+                class="row-span-6 grid auto-rows-fr grid-cols-1 grid-rows-subgrid text-balance"
+              >
+                {stops.map((stop, i) => (
+                  <>
+                    {i === 3 && (
+                      <li class:list={["relative pb-6 pl-10 lg:sr-only", rail]}>
+                        <span class={dot} />
+                        <p class="text-xl font-extrabold min-[22rem]:sr-only">
+                          Explore (you are here)
+                        </p>
+                      </li>
+                    )}
+                    <li
+                      class:list={[
+                        "relative pb-6 pl-10 lg:absolute lg:top-(--y) lg:left-(--x) lg:-ml-4 lg:w-36 lg:py-6 lg:pl-0",
+                        rail,
+                        stop.y === 0 && "lg:-translate-y-full",
+                      ]}
+                      style={`--x: ${(stop.x / 900) * 100}%; --y: ${(stop.y / 240) * 100}%`}
+                    >
+                      <a
+                        href={stop.href}
+                        class:list={[
+                          "block w-fit text-xl font-extrabold link hover:before:bg-(--line)",
+                          dot,
+                          stop.y === 0
+                            ? "lg:before:top-full"
+                            : "lg:before:top-0",
+                        ]}
+                      >
+                        {stop.name}
+                      </a>
+                      {stop.about}
+                    </li>
+                  </>
+                ))}
+              </ol>
+            </section>
+          ),
+        )}
+      </div>
+    </div>
+    <div class="platform"></div>
   </div>
-
-  <script>
-    // Firefox scrolls to the map, not the focused station, so scroll the station into view.
-    document.addEventListener("focusin", ({ target }) => {
-      if (target instanceof SVGAElement)
-        target.querySelector("circle")?.scrollIntoView({ block: "nearest" });
-    });
-  </script>
 </BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  /* --joint is the upright line beside a tile, and each copy covers every second row. */
+  .wall {
+    --grout: color-mix(in oklab, var(--color-page), var(--color-paper) 55%);
+    --joint: conic-gradient(
+      from 270deg at 3px 50%,
+      var(--grout) 25%,
+      transparent 0
+    );
+    background:
+      var(--joint) 0 0 / 5rem 5rem,
+      var(--joint) 2.5rem 2.5rem / 5rem 5rem,
+      linear-gradient(var(--grout) 3px, transparent 0) 0 0 / 100% 2.5rem,
+      var(--color-page);
+  }
+
+  .platform {
+    @apply h-12 border-t-3 border-pen;
+    background: radial-gradient(
+        circle,
+        color-mix(in oklab, var(--color-highlight-yellow), var(--color-pen) 30%)
+          0.25rem,
+        transparent 0.28rem
+      )
+      center / 1rem 1rem var(--color-highlight-yellow);
+  }
+</style>
