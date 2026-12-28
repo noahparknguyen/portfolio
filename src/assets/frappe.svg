@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 292" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round">
+  <clipPath id="cup">
+    <path d="M13 90H137L119 290H31Z" />
+  </clipPath>
+  <path d="M84 74L104 5L118 9L99 74Z" fill="#fff" />
+  <path d="M89 57H103M94 40H108M99 23H113" stroke="#e7c6ff" stroke-width="7" />
+  <path d="M84 74L104 5L118 9L99 74Z" />
+  <path d="M24 74Q24 34 75 34T126 74Z" fill="#fff" fill-opacity="0.75" />
+  <rect x="5" y="74" width="140" height="16" fill="#fff" />
+  <g stroke="none" clip-path="url(#cup)">
+    <rect y="90" width="150" height="200" fill="#f2d5cf" />
+    <rect y="104.3" width="150" height="200" fill="#eebebe" />
+    <rect y="118.6" width="150" height="200" fill="#f4b8e4" />
+    <rect y="132.9" width="150" height="200" fill="#ca9ee6" />
+    <rect y="147.1" width="150" height="200" fill="#e78284" />
+    <rect y="161.4" width="150" height="200" fill="#ea999c" />
+    <rect y="175.7" width="150" height="200" fill="#ef9f76" />
+    <rect y="190" width="150" height="200" fill="#e5c890" />
+    <rect y="204.3" width="150" height="200" fill="#a6d189" />
+    <rect y="218.6" width="150" height="200" fill="#81c8be" />
+    <rect y="232.9" width="150" height="200" fill="#99d1db" />
+    <rect y="247.1" width="150" height="200" fill="#85c1dc" />
+    <rect y="261.4" width="150" height="200" fill="#8caaee" />
+    <rect y="275.7" width="150" height="200" fill="#babbf1" />
+  </g>
+  <path d="M13 90H137L119 290H31Z" />
+  <rect x="38" y="150" width="74" height="62" fill="#fff" />
+  <circle cx="75" cy="181" r="21" fill="#e7c6ff" />
+  <text x="75" y="186" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="18" text-anchor="middle">:)</text>
+</svg>

@@ -1,0 +1,41 @@
+---
+interface Props {
+  colours: Record<string, string>;
+}
+
+const { colours } = Astro.props;
+
+// An underscore is a blank key, and the number after a colon is a key's width.
+const keys = `
+  Esc 1 2 3 4 % 6 7 8 9 0 - = _:2 _
+  Tab:1.5 Q W E R T Y U I O P [ ] \\:1.5 _
+  Caps:1.75 A S d F G H J K L ; " Enter:2.25 _
+  Shift:2.25 Z X c V B n M , . / Shift:1.75 ↑ _
+  Ctrl:1.25 _:1.25 Alt:1.25 _:6.25 Alt _ _ ← ↓ →
+`
+  .trim()
+  .split(/\s+/)
+  .map((key) => key.split(":"));
+---
+
+<div class="@container" aria-hidden="true">
+  <div class="grid auto-rows-[6.25cqw] grid-cols-64 font-mono text-[1.35cqw] leading-none">
+    {keys.map(([cap, width = 1]) => (
+      <span
+        class:list={[
+          "m-[0.24cqw] border-[0.32cqw] border-b-[0.8cqw] border-pen",
+          colours[cap]
+            ? [
+                "grid place-items-center font-bold",
+                cap.length > 1 ? "text-[1.9cqw]" : "text-[2.5cqw]",
+                colours[cap],
+              ]
+            : "bg-paper px-[0.9cqw] py-[0.8cqw]",
+        ]}
+        style={`grid-column: span ${Number(width) * 4}`}
+      >
+        {cap.replace("_", "")}
+      </span>
+    ))}
+  </div>
+</div>

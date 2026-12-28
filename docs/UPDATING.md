@@ -28,14 +28,14 @@ Where each kind of change appears, so that the site and every profile say the sa
 ## A tool is added or dropped
 
 - **Uses page:** only tools used in more than one place. A tool that only one project uses stays off. On a wide screen, its section has to fill every row of the grid, or the gap shows up dark.
-- **Terminal page:** the cheat sheet, if the tool runs in the terminal. Each tool is an entry in `src/pages/terminal.astro`.
+- **Terminal page:** if the tool runs in the terminal. Each tool is an entry in `src/pages/terminal.astro`. A new shortcut's keys need a colour in `colours`, and light up on the keyboard if they're written the same way in `src/components/Keyboard.astro`.
 - **Home page:** the ball pit, if the tool is part of the current stack.
 - **Resume:** if the tool is a skill to list, the full list in `src/lib/resume.ts`, which the PDF shows, and the resume page's short groups if it belongs there. Then [export the PDF](#exporting) again.
 - **Colophon:** the logo's credit, if the tool's logo is shown.
 
 ## The terminal's look changes
 
-- **Terminal page:** the welcome card, in `src/components/WelcomeCard.astro`, and "Customizations". A new theme also changes the `frappe` colours in `src/styles/global.css`.
+- **Terminal page:** the welcome card, in `src/components/WelcomeCard.astro`, and "Customizations". A new theme also changes the `frappe` colours in `src/styles/global.css`, and the drink in `src/assets/frappe.svg`.
 - **Style page:** the font sample, if the font changes.
 - **Colophon:** the font's name in the intro, and the credits for the font, the theme, and the logo on the card.
 

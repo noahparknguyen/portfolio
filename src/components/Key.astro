@@ -1,12 +1,18 @@
 ---
 interface Props {
   label?: string;
+  class?: string;
 }
 
-const { label } = Astro.props;
+const { label, class: className } = Astro.props;
 ---
 
-<kbd class="inline-block min-w-8 border-2 border-pen bg-paper px-2 text-center font-mono text-sm leading-6 shadow-ink-xs">
+<kbd
+  class:list={[
+    "inline-block min-w-8 shrink-0 border-2 border-pen px-2 text-center font-mono text-sm leading-6 font-bold tracking-normal text-pen shadow-ink-xs",
+    className,
+  ]}
+>
   <span aria-hidden={label ? "true" : undefined}>
     <slot />
   </span>

@@ -1,22 +1,23 @@
 ---
 import { Font } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import CheatBox from "../components/CheatBox.astro";
 import WelcomeCard from "../components/WelcomeCard.astro";
 import Key from "../components/Key.astro";
+import Keyboard from "../components/Keyboard.astro";
+import Frappe from "../assets/frappe.svg";
 
 interface Row {
   commands?: string[];
-  keys?: string[];
+  key?: string;
   tool: string;
   href: string;
   what: string;
 }
 
-const boxes: { title: string; rows: Row[] }[] = [
+const panes: { title: string; tint: string; rows: Row[] }[] = [
   {
     title: "Getting around",
+    tint: "yellow",
     rows: [
       {
         commands: ["z chip8"],
@@ -40,6 +41,7 @@ const boxes: { title: string; rows: Row[] }[] = [
   },
   {
     title: "Taking a look",
+    tint: "sky",
     rows: [
       {
         commands: ["bat notes.md"],
@@ -62,30 +64,8 @@ const boxes: { title: string; rows: Row[] }[] = [
     ],
   },
   {
-    title: "Shortcuts",
-    rows: [
-      {
-        keys: ["→"],
-        tool: "Zsh",
-        href: "https://www.zsh.org",
-        what: "auto-completes the rest of your command.",
-      },
-      {
-        keys: ["Ctrl", "R"],
-        tool: "fzf",
-        href: "https://junegunn.github.io/fzf/",
-        what: "searches the commands you've run.",
-      },
-      {
-        keys: ["Ctrl", "T"],
-        tool: "fzf",
-        href: "https://junegunn.github.io/fzf/",
-        what: "finds a file and types out its path.",
-      },
-    ],
-  },
-  {
     title: "Git",
+    tint: "pink",
     rows: [
       {
         commands: ["lazygit"],
@@ -100,12 +80,33 @@ const boxes: { title: string; rows: Row[] }[] = [
         what: "shows changes in colour.",
       },
       {
-        keys: ["n"],
+        key: "n",
         tool: "delta",
         href: "https://dandavison.github.io/delta/",
         what: "jumps to the next change.",
       },
     ],
+  },
+];
+
+const shortcuts = [
+  {
+    keys: ["→"],
+    tool: "Zsh",
+    href: "https://www.zsh.org",
+    what: "auto-completes the rest of your command.",
+  },
+  {
+    keys: ["Ctrl", "R"],
+    tool: "fzf",
+    href: "https://junegunn.github.io/fzf/",
+    what: "searches the commands you've run.",
+  },
+  {
+    keys: ["Ctrl", "T"],
+    tool: "fzf",
+    href: "https://junegunn.github.io/fzf/",
+    what: "finds a file and types out its path.",
   },
 ];
 
@@ -116,6 +117,20 @@ const tmuxKeys = [
   { key: "n", what: "Next window" },
   { key: "d", what: "Leave it running" },
 ];
+
+// Each key has the same colour on the cheat sheet and on the keyboard.
+const colours: Record<string, string> = {
+  Ctrl: "bg-frappe-mauve",
+  R: "bg-frappe-sky",
+  T: "bg-frappe-green",
+  "→": "bg-frappe-yellow",
+  B: "bg-frappe-pink",
+  "%": "bg-frappe-peach",
+  '"': "bg-frappe-maroon",
+  c: "bg-frappe-teal",
+  n: "bg-frappe-blue",
+  d: "bg-frappe-flamingo",
+};
 
 const accents = [
   "bg-frappe-rosewater",
@@ -133,6 +148,9 @@ const accents = [
   "bg-frappe-blue",
   "bg-frappe-lavender",
 ];
+
+const heading = "border-b-3 pb-1.5 pixel-label";
+const tintLink = "text-(--tint) link focus-visible:outline-current";
 ---
 
 <BaseLayout
@@ -141,92 +159,168 @@ const accents = [
   colour="purple"
 >
   <Font slot="head" cssVariable="--font-jetbrains-mono" preload />
-  <PageHeading wide>Terminally Online!</PageHeading>
-  <p class="mb-6 w-full max-w-4xl body-text">
-    A deep dive into my terminal setup and the command-line toolset I use in my
-    daily workflow.
-  </p>
-  <div class="grid w-full max-w-4xl gap-0.75 ink-box bg-pen md:grid-cols-2">
-    <h2 class="bg-paper px-4 py-3 text-center font-hand text-2xl font-bold md:col-span-2">
-      My Terminal cheat sheet
-    </h2>
-    <WelcomeCard />
-    <CheatBox title="Customizations">
-      <p class="font-bold">
-        <a href="https://catppuccin.com" class="link">
-          Catppuccin Frappé
-        </a>
-      </p>
-      <div
-        class="mt-2 grid w-fit grid-cols-7 gap-1 sm:grid-cols-14"
-        aria-hidden="true"
-      >
-        {accents.map((accent) => (
-          <span class:list={["size-6 border-2 border-pen", accent]} />
-        ))}
-      </div>
-      <p class="my-4 font-mono text-2xl tracking-normal">
-        <a href="https://www.jetbrains.com/lp/mono/" class="link">
-          JetBrains Mono
-        </a>
-      </p>
-      <p class="font-bold">
-        <a href="https://starship.rs" class="link">
-          Starship
-        </a>
-      </p>
-      <p class="mt-2 border-2 border-pen bg-frappe-base px-3 py-2 font-mono text-sm font-bold tracking-normal text-frappe-text">
-        <span class="text-frappe-lavender">chip8</span>{" "}
-        <span class="font-normal">on</span>{" "}
-        <span class="text-frappe-mauve">⎇ main</span>{" "}
-        <span class="text-frappe-green">❯</span>
-      </p>
-    </CheatBox>
-    {boxes.map(({ title, rows }) => (
-      <CheatBox title={title}>
-        <dl class="space-y-3">
-          {rows.map(({ commands, keys, tool, href, what }) => (
-            <div class="grid grid-cols-[8.75rem_1fr] items-baseline gap-x-4">
-              <dt class="flex items-center gap-2">
-                {commands?.map((command) => (
-                  <code class="border-2 border-pen bg-frappe-base px-2 py-0.5 font-mono text-sm tracking-normal whitespace-nowrap text-frappe-green">
-                    {command}
-                  </code>
+  <div class="flex w-full max-w-6xl flex-col items-center">
+    <div class="w-full ink-box bg-page px-3 pt-3 sm:px-6 sm:pt-6">
+      <div class="space-y-8 border-3 border-pen bg-frappe-base px-3.5 py-4 font-mono text-sm leading-6 wrap-anywhere text-frappe-text sm:p-8 sm:text-[0.9375rem]">
+        <WelcomeCard>
+          <h1 class="text-[min(2.75rem,12vw)] leading-none font-bold tracking-tight text-frappe-mauve sm:text-[6.5vw] lg:text-[min(4.5rem,5.6vw)]">
+            Terminally{" "}
+            <span class="whitespace-nowrap after:ml-[0.12em] after:inline-block after:h-[1em] after:w-[1ch] after:animate-blink after:bg-frappe-rosewater after:align-[-0.14em]">
+              online!
+            </span>
+          </h1>
+          <p class="mt-4 text-sm text-frappe-subtext">
+            <span aria-hidden="true">#</span> A deep dive into my terminal setup
+            and the command-line toolset I use in my daily workflow.
+          </p>
+        </WelcomeCard>
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {panes.map(({ title, tint, rows }) => (
+            <section style={`--tint: var(--color-frappe-${tint})`}>
+              <h2 class:list={[heading, "text-(--tint)"]}>{title}</h2>
+              <dl class="mt-4 space-y-4">
+                {rows.map(({ commands, key, tool, href, what }) => (
+                  <div>
+                    <dt class="text-frappe-subtext">
+                      {commands && (
+                        <span class="text-frappe-green" aria-hidden="true">
+                          {"❯ "}
+                        </span>
+                      )}
+                      {commands?.map((command, i) => (
+                        <>
+                          {i > 0 && " or "}
+                          <code class="font-bold text-frappe-text">
+                            {command}
+                          </code>
+                        </>
+                      ))}
+                      {key && <Key class={colours[key]}>{key}</Key>}
+                    </dt>
+                    <dd>
+                      <a href={href} class={tintLink}>
+                        {tool}
+                      </a>{" "}
+                      {what}
+                    </dd>
+                  </div>
                 ))}
-                {keys?.map((key, i) => (
-                  <>
-                    {i > 0 && "+"}
-                    <Key>{key}</Key>
-                  </>
-                ))}
-              </dt>
-              <dd>
-                <a href={href} class="link font-bold">
-                  {tool}
-                </a>{" "}
-                {what}
-              </dd>
-            </div>
+              </dl>
+            </section>
           ))}
-        </dl>
-      </CheatBox>
-    ))}
-    <CheatBox title="tmux: many terminals on one screen" class="md:col-span-2">
-      <ul
-        role="list"
-        class="grid items-center gap-x-6 gap-y-3 sm:grid-cols-2 md:grid-cols-3"
-      >
-        <li class="flex items-center gap-2">
-          <Key>Ctrl</Key>+<Key>B</Key>{" "}
-          <span class="ml-1">then one of these:</span>
-        </li>
-        {tmuxKeys.map(({ key, label, what }) => (
-          <li class="flex items-center gap-3">
-            <Key label={label}>{key}</Key>
-            {what}
-          </li>
-        ))}
-      </ul>
-    </CheatBox>
+          <section
+            class="lg:col-span-3"
+            style="--tint: var(--color-frappe-peach)"
+          >
+            <h2 class:list={[heading, "text-(--tint)"]}>Customizations</h2>
+            <ul role="list" class="mt-4 grid gap-x-8 gap-y-6 lg:grid-cols-3">
+              <li>
+                <a href="https://catppuccin.com" class={tintLink}>
+                  Catppuccin Frappé
+                </a>
+                <div class="mt-2.5 flex h-7" aria-hidden="true">
+                  {accents.map((accent) => (
+                    <span class:list={["flex-1", accent]} />
+                  ))}
+                </div>
+              </li>
+              <li>
+                <a href="https://www.jetbrains.com/lp/mono/" class={tintLink}>
+                  JetBrains Mono
+                </a>
+                <p class="mt-2 text-xl" aria-hidden="true">
+                  Aa Bb Cc 123
+                </p>
+              </li>
+              <li>
+                <a href="https://starship.rs" class={tintLink}>
+                  Starship
+                </a>
+                <p class="mt-2 border-2 border-frappe-subtext px-3 py-1.5 text-sm font-bold">
+                  <span class="text-frappe-lavender">chip8</span>{" "}
+                  <span class="font-normal">on</span>{" "}
+                  <span class="text-frappe-mauve">⎇ main</span>{" "}
+                  <span class="text-frappe-green">❯</span>
+                </p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="my-2 ml-auto size-7 border-3 border-pen bg-frappe-green sm:my-3"></div>
+    </div>
+    <div class="h-5 w-2/5 border-x-3 border-pen bg-page"></div>
+    <div class="flex w-full items-center gap-3 ink-box bg-page p-3 sm:gap-6 sm:px-6 sm:py-4">
+      <div class="h-9.75 flex-1 bg-[linear-gradient(var(--color-pen)_3px,transparent_3px)] bg-size-[100%_12px] max-sm:hidden"></div>
+      {[1, 2].map(() => (
+        <div class="grid h-8 flex-1 place-items-center border-3 border-pen bg-paper before:h-1.5 before:w-4/5 before:bg-pen sm:h-12 sm:max-w-56" />
+      ))}
+    </div>
+    <div class="mt-8 flex w-full flex-col items-center gap-6 xl:flex-row xl:items-end">
+      <div class="w-full min-w-0 space-y-4 ink-box bg-page p-2.5 sm:p-4.5">
+        <section class="border-3 border-pen bg-paper px-3 pt-3 pb-4 tracking-wide sm:px-4.5 sm:pt-4 sm:pb-5">
+          <h2 class="text-center font-hand text-[1.75rem] leading-tight font-extrabold tracking-normal text-balance wrap-anywhere">
+            My Terminal Cheat Sheet
+          </h2>
+          <div class="mt-3 grid gap-x-7 gap-y-6 lg:grid-cols-[auto_1fr]">
+            <div>
+              <h3 class={heading}>Shortcuts</h3>
+              <dl class="mt-3.5 space-y-3">
+                {shortcuts.map(({ keys, tool, href, what }) => (
+                  <div class="flex flex-wrap gap-x-2.5">
+                    <dt class="flex items-center gap-1.5 self-start">
+                      {keys.map((key, i) => (
+                        <>
+                          {i > 0 && "+"}
+                          <Key class={colours[key]}>{key}</Key>
+                        </>
+                      ))}
+                    </dt>
+                    <dd class="mt-0.5 flex-1 basis-24">
+                      <a href={href} class="link">
+                        {tool}
+                      </a>{" "}
+                      {what}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h3 class={heading}>tmux: many terminals on one screen</h3>
+              <ul
+                role="list"
+                class="mt-3.5 grid gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]"
+              >
+                <li class="flex flex-wrap items-center gap-x-2.5">
+                  <span class="flex items-center gap-1.5">
+                    <Key class={colours.Ctrl}>Ctrl</Key>+
+                    <Key class={colours.B}>B</Key>
+                  </span>
+                  then one of these:
+                </li>
+                {tmuxKeys.map(({ key, label, what }) => (
+                  <li class="flex items-center gap-2.5">
+                    <Key label={label} class={colours[key]}>
+                      {key}
+                    </Key>
+                    {what}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+        <Keyboard colours={colours} />
+      </div>
+      <div class="flex shrink-0 items-center gap-6 font-hand text-xl font-bold xl:w-34 xl:flex-col xl:text-center xl:text-[1.375rem] xl:leading-snug">
+        <p>Look ma, no mouse!</p>
+        <Frappe
+          class="w-24 xl:w-34"
+          role="img"
+          aria-label="A frappé in Catppuccin's colours, where the mouse would be."
+        />
+      </div>
+    </div>
   </div>
 </BaseLayout>
