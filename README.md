@@ -18,12 +18,12 @@ Anyway, thanks for stopping by.
 
 ## Building
 
-| Command        | Result                                      |
-| -------------- | ------------------------------------------- |
-| `pnpm install` | Installs the dependencies.                  |
-| `pnpm dev`     | Serves the site at `http://localhost:4321`. |
-| `pnpm build`   | Builds the site in `dist/`.                 |
-| `pnpm preview` | Serves the built site.                      |
+| Command        | Result                                             |
+| -------------- | -------------------------------------------------- |
+| `pnpm install` | Installs the dependencies.                         |
+| `pnpm dev`     | Serves the site at `http://localhost:4321`.        |
+| `pnpm build`   | Checks the types, then builds the site in `dist/`. |
+| `pnpm preview` | Serves the built site.                             |
 
 Building needs Node, at the version in `.node-version`, and pnpm. A push to `main` deploys the site through Cloudflare Workers Builds.
 
