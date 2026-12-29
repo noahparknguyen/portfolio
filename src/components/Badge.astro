@@ -33,12 +33,12 @@ const Tag = href ? "a" : "span";
 <Tag
   href={href}
   class:list={[
-    "relative h-7.75 w-22 shrink-0 overflow-hidden border-2 border-pen shadow-ink-xs zoom-[1.5]",
+    "relative h-7.75 w-22 shrink-0 zoom-[1.5] overflow-hidden border-2 border-pen shadow-ink-xs",
     swap
       ? "grid place-items-center *:col-start-1 *:row-start-1 *:animate-swap *:last:[animation-delay:-2s]"
       : "flex items-center justify-evenly",
     href &&
-      "transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_var(--color-pen)] focus-ring focus-visible:outline-offset-2 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+      "focus-ring transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_var(--color-pen)] focus-visible:outline-offset-2 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
     colour ? fills[colour] : "bg-paper",
     className,
   ]}
@@ -57,7 +57,7 @@ const Tag = href ? "a" : "span";
   {Astro.slots.has("default") && (
     <span
       class:list={[
-        "whitespace-nowrap text-center tracking-normal",
+        "text-center tracking-normal whitespace-nowrap",
         fonts[font],
       ]}
     >
