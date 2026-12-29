@@ -19,7 +19,7 @@ const links = [
 ---
 
 <footer class="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-8 border-t-3 border-pen bg-paper px-4 py-10 sm:px-10">
-  <ul role="list" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+  <ul role="list" class="flex max-w-68 flex-wrap gap-2 sm:max-w-138">
     <li>
       <Badge colour="purple" logo={astroLogo} href="https://astro.build/">
         Made <span class="animate-reveal-quarter">with</span>
@@ -69,7 +69,7 @@ const links = [
       <Badge label="Kirby">
         <span
           slot="art"
-          class="absolute inset-0 animate-kirby-drift bg-size-[20px_22px]"
+          class="absolute inset-0 animate-kirby-drift bg-size-[1.25rem_1.375rem]"
           style={`background-image: url(${kirby.src})`}
           aria-hidden="true"
         />
@@ -79,7 +79,7 @@ const links = [
       <Badge colour="pink" label="Celeste">
         <span
           slot="art"
-          class="grid grid-cols-[repeat(3,10px)_22px_repeat(3,10px)] grid-rows-[repeat(2,12px)] place-items-center text-[9px] leading-none"
+          class="grid grid-cols-[repeat(3,0.625rem)_1.375rem_repeat(3,0.625rem)] grid-rows-[repeat(2,0.75rem)] place-items-center text-[0.5625rem] leading-none"
           aria-hidden="true"
         >
           {Array.from({ length: 12 }, () => (
