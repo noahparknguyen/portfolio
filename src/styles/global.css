@@ -140,6 +140,9 @@
 
 @custom-variant no-mouse (@media not ((hover: hover) and (pointer: fine)));
 
+/* Rems follow the reader's text size, so only enlarged text makes a phone this narrow. */
+@custom-variant large-text (@media (width < 20rem));
+
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid var(--color-pen);
