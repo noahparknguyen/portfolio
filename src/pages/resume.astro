@@ -50,7 +50,7 @@ const skills = [
       {["col-[1/2]", "col-[2/3] max-md:hidden"].map((column) => (
         <div
           class:list={[
-            "absolute inset-x-0 top-5 -bottom-[10cqw] -z-1 mx-auto w-4.5 border-3 border-pen bg-page",
+            "absolute inset-x-0 top-5 bottom-[-10cqw] -z-1 mx-auto w-4.5 border-3 border-pen bg-page",
             column,
           ]}
         >
@@ -180,7 +180,7 @@ const skills = [
         aria-label="A ship named The Internship, towing a log with a smiley face on a knotted rope."
       >
         {/* Phones show only the back half of the ship, at twice the size. */}
-        <Ship class="-ml-[100%] w-2/1 sm:ml-0 sm:w-full" />
+        <Ship class="ml-[-100%] w-2/1 sm:ml-0 sm:w-full" />
         <p class="absolute top-[62%] right-[48%] left-0 ink-text font-hand text-[6cqw] leading-none font-extrabold whitespace-nowrap sm:right-[23%] sm:left-[9%] sm:text-[4.6cqw]">
           The Internship
         </p>
