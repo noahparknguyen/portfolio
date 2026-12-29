@@ -5,7 +5,7 @@
   <path d="M132 100Q136 47 140 12Q151 56 150 100Z" />
   <path d="M158 100Q161 42 162 4Q175 52 176 100Z" />
   <path d="M178 100Q184 57 196 28Q198 64 194 100Z" />
-  <circle cx="106" cy="48" r="27.5" fill="#fcea7f" />
+  <circle cx="106" cy="48" r="27.5" fill="#bff5d4" />
   <text x="106" y="54" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="22" text-anchor="middle">:)</text>
   <path d="M16 100Q15 70 4 50Q29 75 34 100Z" />
   <path d="M30 100Q32 60 30 34Q48 67 50 100Z" />

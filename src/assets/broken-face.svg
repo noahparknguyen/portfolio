@@ -3,7 +3,7 @@
     <g id="photo" stroke-width="4" stroke-linejoin="round">
       <rect x="2" y="2" width="276" height="196" fill="#9ce0ff" />
       <circle cx="147" cy="105" r="74" fill="#2b2a33" />
-      <circle cx="140" cy="98" r="74" fill="#fcea7f" />
+      <circle cx="140" cy="98" r="74" fill="#bff5d4" />
       <text y="120" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="59" text-anchor="middle"><tspan x="108">:</tspan><tspan x="172">)</tspan></text>
       <path d="M156 0L130 34L150 62L130 98L150 134L128 166L146 200" stroke-width="8" />
     </g>

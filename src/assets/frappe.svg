@@ -25,6 +25,6 @@
   </g>
   <path d="M13 90H137L119 290H31Z" />
   <rect x="38" y="150" width="74" height="62" fill="#fff" />
-  <circle cx="75" cy="181" r="21" fill="#e7c6ff" />
+  <circle cx="75" cy="181" r="21" fill="#bff5d4" />
   <text x="75" y="186" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="18" text-anchor="middle">:)</text>
 </svg>

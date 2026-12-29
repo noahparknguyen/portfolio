@@ -17,7 +17,7 @@
     <path d="M126 26H152M107 38H131M141 48H158M112 61H146M133 74H150" />
     <path d="M83 9C93 32 93 61 83 83H94C104 61 104 32 94 9Z" fill="#fff" />
     <circle cx="40" cy="46" r="37" fill="#fff" />
-    <circle cx="40" cy="46" r="30" fill="#fcea7f" />
+    <circle cx="40" cy="46" r="30" fill="#bff5d4" />
     <text x="40" y="52.6" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="24" text-anchor="middle">:)</text>
   </g>
   <g fill="#fff" stroke-linecap="round">

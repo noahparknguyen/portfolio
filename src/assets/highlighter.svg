@@ -8,6 +8,6 @@
   </g>
   <path d="M374 45V65M387 45V65M400 45V65" />
   <rect x="312" y="15" width="186" height="17" rx="8.5" />
-  <circle cx="236" cy="40" r="23" fill="#fcea7f" />
+  <circle cx="236" cy="40" r="23" fill="#bff5d4" />
   <text x="236" y="45.6" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="18.5" text-anchor="middle">:)</text>
 </svg>

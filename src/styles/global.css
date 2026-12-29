@@ -168,9 +168,9 @@
   @apply font-pixel text-base tracking-normal uppercase;
 }
 
-/* A round face for an emoticon. Its size and shadow follow its text. */
+/* A round face in the favicon's mint. Its size and shadow follow its text. */
 @utility smiley {
-  @apply grid size-[2.5em] shrink-0 place-items-center rounded-full border-3 border-pen bg-page font-hand leading-none font-extrabold tracking-normal;
+  @apply grid size-[2.5em] shrink-0 place-items-center rounded-full border-3 border-pen bg-highlight-mint font-hand leading-none font-extrabold tracking-normal;
   filter: drop-shadow(0.12em 0.12em 0 var(--color-pen));
 }
 
