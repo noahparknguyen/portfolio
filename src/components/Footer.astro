@@ -11,9 +11,9 @@ import hornet from "../assets/animations/silksong-hornet.webp";
 import { contact } from "../lib/resume";
 
 const links = [
-  { href: `mailto:${contact.email}`, label: "Email" },
-  { href: contact.linkedin.href, label: "LinkedIn" },
-  { href: contact.github.href, label: "GitHub" },
+  { href: `mailto:${contact.email}`, label: "Email", rel: "me" },
+  { href: contact.linkedin.href, label: "LinkedIn", rel: "me" },
+  { href: contact.github.href, label: "GitHub", rel: "me" },
   { href: "/colophon/", label: "Colophon" },
 ];
 ---
@@ -137,9 +137,9 @@ const links = [
       role="list"
       class="flex flex-wrap justify-between gap-x-1.5 gap-y-2 sm:gap-x-6"
     >
-      {links.map(({ href, label }) => (
+      {links.map(({ href, label, rel }) => (
         <li>
-          <a href={href} class="link">
+          <a href={href} rel={rel} class="link">
             {label}
           </a>
         </li>
