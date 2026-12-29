@@ -4,9 +4,7 @@
       <rect x="2" y="2" width="276" height="196" fill="#9ce0ff" />
       <circle cx="147" cy="105" r="74" fill="#2b2a33" />
       <circle cx="140" cy="98" r="74" fill="#fcea7f" />
-      <ellipse cx="108" cy="95" rx="5" ry="4" fill="#2b2a33" />
-      <ellipse cx="108" cy="114" rx="5" ry="4" fill="#2b2a33" />
-      <path d="M178 77C163 94 159 125 180 130" stroke-width="10" stroke-linecap="round" />
+      <text y="120" class="font-hand font-extrabold" fill="#2b2a33" stroke="none" font-size="59" text-anchor="middle"><tspan x="108">:</tspan><tspan x="172">)</tspan></text>
       <path d="M156 0L130 34L150 62L130 98L150 134L128 166L146 200" stroke-width="8" />
     </g>
     <clipPath id="left-piece">
