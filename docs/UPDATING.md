@@ -39,6 +39,11 @@ Where each kind of change appears, so that the site and every profile say the sa
 - **Style page:** the font sample, if the font changes.
 - **Colophon:** the font's name in the intro, and the credits for the font, the theme, and the logo on the card.
 
+## A page is added
+
+- **Explore page:** its stop on the map, in `src/pages/explore.astro`, since the header doesn't link to every page.
+- **Colophon:** a credit for everything on it that isn't mine, inspirations included.
+
 ## What I'm doing changes
 
 - **Now page:** the item, and the date.
