@@ -17,17 +17,20 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   >
     Noah Park-Nguyen
   </a>
-  <nav aria-label="Main">
-    <ul role="list" class="flex flex-wrap gap-x-2 gap-y-3 sm:gap-4">
+  <nav aria-label="Main" class="max-sm:w-full">
+    <ul
+      role="list"
+      class="flex flex-wrap gap-x-1.5 gap-y-3 sm:gap-x-2 lg:gap-x-4"
+    >
       {links.map(({ href, label }) => {
         const current = path === href;
         return (
-          <li>
+          <li class="grow">
             <a
               href={current ? undefined : href}
               aria-current={current ? "page" : undefined}
               class:list={[
-                "block ink-box-sm px-2 py-1 font-hand text-base font-semibold sm:px-4 sm:text-lg",
+                "block ink-box-sm p-1 text-center font-hand text-base font-semibold sm:px-2 lg:px-4 lg:text-lg",
                 current
                   ? "cursor-default bg-page select-none forced-colors:underline forced-colors:decoration-2 forced-colors:underline-offset-4"
                   : "bg-paper transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs focus-ring active:translate-x-0.75 active:translate-y-0.75 active:shadow-none",
