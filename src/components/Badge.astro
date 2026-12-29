@@ -5,7 +5,7 @@ import { fills, type Highlighter } from "../lib/colours";
 interface Props {
   href?: string;
   logo?: ImageMetadata;
-  colour?: Highlighter | "paper";
+  colour?: Highlighter;
   font?: "bold" | "pixel";
   label?: string;
   swap?: boolean;
@@ -15,7 +15,7 @@ interface Props {
 const {
   href,
   logo,
-  colour = "paper",
+  colour,
   font = "bold",
   label,
   swap = false,
@@ -39,7 +39,7 @@ const Tag = href ? "a" : "span";
       : "flex items-center justify-evenly",
     href &&
       "transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_var(--color-pen)] focus-ring focus-visible:outline-offset-2 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
-    colour === "paper" ? "bg-paper" : fills[colour],
+    colour ? fills[colour] : "bg-paper",
     className,
   ]}
 >

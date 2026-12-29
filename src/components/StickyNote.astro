@@ -1,18 +1,16 @@
 ---
 interface Props {
   tilt?: number;
-  nested?: boolean;
   class?: string;
 }
 
-const { tilt = 0, nested = false, class: className } = Astro.props;
+const { tilt = 0, class: className } = Astro.props;
 ---
 
 <aside
   role="note"
   class:list={[
-    "bg-page px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
-    nested ? "ink-box-sm" : "ink-box",
+    "ink-box-sm bg-page px-4 py-3.5 font-hand text-base leading-snug tracking-normal",
     className,
   ]}
   style={`rotate: ${tilt}deg`}
