@@ -168,6 +168,11 @@
   @apply font-pixel text-base tracking-normal uppercase;
 }
 
+/* A highlighter's stroke, which sticks out past its words. */
+@utility highlight {
+  @apply mr-[-0.25em] ml-[-0.15em] rounded-[0.8em_0.3em] bg-linear-to-r from-page to-page/45 box-decoration-clone py-[0.1em] pr-[0.25em] pl-[0.15em];
+}
+
 /* A round face in the favicon's mint. Its size and shadow follow its text. */
 @utility smiley {
   @apply grid size-[2.5em] shrink-0 place-items-center rounded-full border-3 border-pen bg-highlight-mint font-hand leading-none font-extrabold tracking-normal;

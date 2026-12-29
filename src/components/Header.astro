@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   <a
     href="/"
     aria-current={path === "/" ? "page" : undefined}
-    class="font-hand text-2xl font-bold focus-ring sm:text-3xl"
+    class="highlight font-hand text-2xl font-bold focus-ring sm:text-3xl"
   >
     Noah Park-Nguyen
   </a>
@@ -41,3 +41,4 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     </ul>
   </nav>
 </header>
+<div class="h-3.75 border-b-3 border-pen bg-page"></div>
