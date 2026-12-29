@@ -1,33 +1,91 @@
 ---
 import { Font, Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import StyleCard from "../components/StyleCard.astro";
-import Highlight from "../components/Highlight.astro";
-import StickyNote from "../components/StickyNote.astro";
-import Polaroid from "../components/Polaroid.astro";
-import PenNote from "../components/PenNote.astro";
-import Scribble from "../components/Scribble.astro";
 import Badge from "../components/Badge.astro";
 import Bullet from "../components/Bullet.astro";
+import Highlight from "../components/Highlight.astro";
+import SpeechBalloon from "../components/SpeechBalloon.astro";
+import StickyNote from "../components/StickyNote.astro";
+import StyleCard from "../components/StyleCard.astro";
+import Barcode from "../assets/barcode.svg";
+import TriFold from "../assets/tri-fold.svg";
 import cassie from "../assets/images/cassie-sweater.jpg";
 import chip8 from "../assets/images/chip8.png";
-import { fills } from "../lib/colours";
+import { fills, type Highlighter } from "../lib/colours";
 
-const swatches = [
-  { name: "Mint", fill: fills.mint, label: "Home" },
-  { name: "Purple", fill: fills.purple, label: "About" },
-  { name: "Pink", fill: fills.pink, label: "Resume" },
-  { name: "Blue", fill: fills.blue, label: "Explore" },
-  { name: "Orange", fill: fills.orange, label: "Uses" },
-  { name: "Yellow", fill: fills.yellow, label: "Style" },
-  { name: "Red", fill: fills.red, label: "AI" },
-  { name: "Turquoise", fill: fills.turquoise, label: "Now" },
-  { name: "Lime", fill: fills.lime, label: "Projects" },
+const contents = [
+  {
+    page: 2,
+    id: "look",
+    title: "Get the look",
+    about: "The pieces most pages share.",
+  },
+  {
+    page: 4,
+    id: "colours",
+    title: "Page colours",
+    about: "Every pastel on the site.",
+  },
+  {
+    page: 5,
+    id: "fonts",
+    title: "Fonts",
+    about: "For headings, writing, labels, and code.",
+  },
+  {
+    page: 6,
+    id: "seen",
+    title: "As seen on",
+    about: "The pieces that belong to one page.",
+  },
 ];
 
-const miniSheet =
-  "h-14 bg-paper p-1.5 font-pixel text-[9px] uppercase shadow-ink-xs";
+const pieces = [
+  { number: 1, name: "Buttons", about: "Those are buttons, alright." },
+  {
+    number: 2,
+    name: "Graph paper",
+    about:
+      "The graph paper background was made so that every line of text would look like handwritten notes. I went with dots over lines so there was more white space, which made the text easier to read.",
+  },
+  { number: 3, name: "Badges", about: "Remember when websites were fun?" },
+  {
+    number: 4,
+    name: "Highlights",
+    about:
+      "A marker that starts strong and fades as it goes. It helps make certain text more colourful and fun.",
+  },
+  {
+    number: 5,
+    name: "Ink",
+    about:
+      "Thick outlines and big shadows, like a cartoon. Heavily inspired by the neobrutalist style.",
+  },
+  {
+    number: 6,
+    name: "Sticky notes",
+    about: "A way to add context without disrupting the flow.",
+  },
+];
+
+const pastels: { colour: Highlighter; page: string }[] = [
+  { colour: "mint", page: "Home" },
+  { colour: "purple", page: "About" },
+  { colour: "pink", page: "Resume" },
+  { colour: "blue", page: "Explore" },
+  { colour: "orange", page: "Uses" },
+  { colour: "yellow", page: "Style" },
+  { colour: "red", page: "AI" },
+  { colour: "turquoise", page: "Now" },
+  { colour: "lime", page: "Projects" },
+];
+
+const heading = "font-hand text-4xl leading-none font-extrabold lg:text-5xl";
+const folio = "font-pixel text-xs uppercase";
+const coverLine =
+  "w-fit border-3 border-pen bg-paper px-[2cqw] py-[1cqw] text-[max(3.7cqw,0.875rem)] leading-tight font-bold";
+const dot =
+  "grid size-8 place-items-center rounded-full bg-pen font-hand text-lg leading-none font-bold text-paper";
 ---
 
 <BaseLayout
@@ -36,178 +94,339 @@ const miniSheet =
   colour="yellow"
 >
   <Font slot="head" cssVariable="--font-jetbrains-mono" preload />
-  <PageHeading wide>Stylish move!</PageHeading>
-  <p class="w-full max-w-4xl body-text">
-    The main design choices and components, explained. Inspired by the{" "}
-    <a href="https://indieweb.org/style-guide" class="link">
-      IndieWeb's style guides
-    </a>
-    . A lot of these designs were directly influenced by various people, so
-    please check out the{" "}
-    <a href="/colophon/" class="link">
-      colophon
-    </a>{" "}
-    for the full set of credits.
-  </p>
-  <div class="mt-2 grid w-full max-w-4xl grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-8">
-    <div class="space-y-6 md:space-y-8">
-      <StyleCard title="Graph paper" class="h-40 [--graph-scale:2]">
-        The graph paper background was made so that every line of text would
-        look like handwritten notes. I went with dots over lines so there was
-        more white space, which made the text easier to read.
-      </StyleCard>
-      <StyleCard title="Ink" class="gap-8 py-12">
-        <Fragment slot="sample">
-          <div class="size-28 ink-box bg-page" />
-          <div class="size-16 ink-box-sm bg-page" />
-        </Fragment>
-        Thick outlines and big shadows, like a cartoon. Heavily inspired by the
-        neobrutalist style.
-      </StyleCard>
-      <StyleCard title="Page colours">
-        <ul role="list" slot="sample" class="grid w-full grid-cols-3 gap-4">
-          {swatches.map(({ name, fill, label }) => (
-            <li class="flex flex-col items-center gap-2 text-center font-hand text-sm">
-              <span class:list={["size-16 ink-box-sm", fill]} />
-              <span class="sr-only">{name}:</span> {label}
+  <div class="w-full max-w-6xl space-y-10 wrap-anywhere">
+    <div class="mx-auto grid max-w-xl gap-10 xl:max-w-none xl:grid-cols-2 xl:gap-0">
+      <div class="@container relative aspect-3/4 ink-box font-hand">
+        <Image
+          src={cassie}
+          alt="Cassie the cat looking quite angry in his sweater."
+          width={1024}
+          priority
+          class="absolute inset-0 size-full"
+        />
+        <h1 class="font-extrabold text-page">
+          <span class="absolute inset-x-0 top-[3%] text-center text-[27.5cqw] leading-none tracking-tight">
+            Stylish
+          </span>{" "}
+          <span class="absolute top-[21%] left-[5%] border-3 border-pen bg-page px-[3cqw] pb-[1cqw] text-[9.5cqw] leading-none text-pen">
+            move!
+          </span>
+        </h1>
+        <Image
+          src={cassie}
+          alt=""
+          width={1024}
+          priority
+          class="ears absolute inset-0 size-full"
+        />
+        <div class="absolute bottom-[4%] left-[5%] space-y-[2cqw]">
+          <p class={coverLine}>
+            Dots or lines?
+            <br />
+            We pick a side.
+          </p>
+          <p class={coverLine}>
+            {pastels.length} pastels that
+            <br />
+            just look neat
+          </p>
+          <p class="ink-text text-left text-[12cqw] leading-[0.95] font-extrabold">
+            The sweater
+            <br />
+            issue
+          </p>
+        </div>
+        <span
+          class="absolute right-[5%] bottom-[24%] smiley rotate-8 text-[6cqw]"
+          aria-hidden="true"
+        >
+          :)
+        </span>
+        <div
+          class="absolute right-[5%] bottom-[4%] border-3 border-pen bg-paper px-[1.5cqw] pt-[1.5cqw] pb-[0.5cqw] text-center font-pixel text-[2.5cqw] leading-none"
+          aria-hidden="true"
+        >
+          <Barcode class="mb-[0.5cqw] w-[18cqw]" />
+          88 31
+        </div>
+      </div>
+      <div class="relative flex flex-col justify-between gap-8 ink-box bg-paper p-6 sm:p-10 xl:-ml-0.75">
+        <div>
+          <h2 class={heading}>In this issue</h2>
+          <p class="mt-5 body-text">
+            The main design choices and components, explained. Inspired by the{" "}
+            <a href="https://indieweb.org/style-guide" class="link">
+              IndieWeb's style guides
+            </a>
+            . A lot of these designs were directly influenced by various people,
+            so please check out the{" "}
+            <a href="/colophon/" class="link">
+              colophon
+            </a>{" "}
+            for the full set of credits.
+          </p>
+        </div>
+        <ul role="list" class="divide-y-3 divide-pen border-y-3 border-pen">
+          {contents.map(({ page, id, title, about }) => (
+            <li class="flex flex-wrap items-center gap-x-4 py-4">
+              <span
+                class="w-14 ink-text text-left font-hand text-6xl leading-none font-extrabold text-page"
+                aria-hidden="true"
+              >
+                {page}
+              </span>
+              <div class="flex-1 basis-32">
+                <a href={`#${id}`} class="font-hand text-2xl font-bold link">
+                  {title}
+                </a>
+                <p class="mt-1 leading-6">{about}</p>
+              </div>
             </li>
           ))}
         </ul>
-        A palette of pastel colours. I just think they look neat.
-      </StyleCard>
-      <StyleCard title="Fonts" class="flex-col gap-2 py-8">
-        <Fragment slot="sample">
-          <p class="font-hand text-4xl font-bold">Shantell Sans</p>
-          <p class="text-3xl">Nunito</p>
-          <p class="font-pixel text-2xl uppercase">Silkscreen</p>
-          <p class="font-mono text-2xl">JetBrains Mono</p>
-        </Fragment>
-        A handwritten look for my headings, a more readable font for my writing,
-        a retro-looking one for labels, and a monospace one for code.
-      </StyleCard>
-      <StyleCard title="Sticky notes" class="py-8">
-        <StickyNote slot="sample" tilt={-3} class="min-h-56 w-56">
-          I've been here the whole time!
-        </StickyNote>
-        A way to add context without disrupting the flow.
-      </StyleCard>
-      <StyleCard title="Science fair board" class="py-8">
-        <div
-          slot="sample"
-          class="grid w-full grid-cols-[1fr_1.6fr_1fr] ink-box-sm bg-page"
-          aria-hidden="true"
-        >
-          <div class="space-y-2 p-2">
-            <div class={miniSheet}>What</div>
-            <div class={miniSheet}>Why</div>
-          </div>
-          <div class="space-y-2 border-x-3 border-pen p-2">
-            <div class="bg-paper py-1 text-center font-hand text-sm font-bold shadow-ink-xs">
-              Project
-            </div>
-            <Image
-              src={chip8}
-              alt=""
-              width={300}
-              class="w-full border-2 border-pen"
-            />
-            <div class="flex justify-center gap-1.5">
-              <span class="h-3 w-8 border-2 border-pen bg-paper" />
-              <span class="h-3 w-8 border-2 border-pen bg-paper" />
-            </div>
-          </div>
-          <div class="space-y-2 p-2">
-            <div class={miniSheet}>How</div>
-            <div class={miniSheet} />
-          </div>
-        </div>
-        Forces me to summarize all my projects down to the essentials.
-      </StyleCard>
-    </div>
-    <div class="space-y-6 md:space-y-8">
-      <StyleCard title="Highlights" class="py-10">
-        <p slot="sample" class="font-hand text-4xl font-bold">
-          <Highlight>Important!</Highlight>
+        <p class:list={[folio, "text-right"]} aria-hidden="true">
+          Stylish move! 1
         </p>
-        A marker that starts strong and fades as it goes. It helps make certain
-        text more colourful and fun.
-      </StyleCard>
-      <StyleCard title="Polaroids" class="py-10">
-        <Polaroid
-          slot="sample"
-          inline
-          nested
-          src={cassie}
-          alt="Cassie the cat looking quite angry in his sweater."
-          position="top"
-          tilt={2}
-        >
-          Merry Christmas :)
-        </Polaroid>
-        They make the photos on my site a little more interesting.
-      </StyleCard>
-      <StyleCard
-        title="Pen notes & scribbles"
-        class="flex-col items-stretch gap-6"
-      >
-        <Fragment slot="sample">
-          <div class="relative w-fit body-text max-xl:self-center">
-            <PenNote note="not really">A serious phrase</PenNote>
-          </div>
-          <Scribble>Insert joke here.</Scribble>
-        </Fragment>
-        These are for little comments here and there to keep things
-        light-hearted.
-      </StyleCard>
-      <StyleCard title="Ruled paper" class="py-8">
-        <div
-          slot="sample"
-          class="w-full ink-box-sm bg-paper ruled-paper pt-8 pr-4 pb-8 pl-13 body-text"
-        >
-          <p>Noah Park-Nguyen</p>
-          <p>English 404</p>
-          <p>December 21st, 2026</p>
-        </div>
-        For pages that are all text. Makes it feel like I'm writing an essay.
-      </StyleCard>
-      <StyleCard title="Bullet journal" class="py-8">
-        <div
-          slot="sample"
-          class="w-full space-y-4 ink-box-sm bg-paper p-6 body-text"
-        >
-          <p class="border-b-3 border-pen pb-3 font-hand text-3xl font-bold">
-            Updated Dec&nbsp;2026
-          </p>
-          <p class="pixel-label">Building</p>
-          <ul role="list" class="space-y-2 pl-7">
-            <Bullet type="task">Something new</Bullet>
-            <Bullet type="done">Something else</Bullet>
-          </ul>
-        </div>
-        A nice way to organize different ideas in one place.
-      </StyleCard>
-      <StyleCard title="Buttons" class="gap-4 py-10">
-        <Fragment slot="sample">
-          <span class="ink-box-sm bg-paper px-4 py-1 font-hand text-lg font-semibold transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs">
-            Press me
-          </span>
-          <span class="ink-box-sm bg-page px-4 py-1 font-hand text-lg font-semibold">
-            You are here
-          </span>
-        </Fragment>
-        Those are buttons, alright.
-      </StyleCard>
-      <StyleCard title="Badges" class="flex-wrap gap-4 py-10">
-        <Fragment slot="sample">
-          <Badge colour="yellow">
-            Made with
-            <br />
-            pastels
-          </Badge>
-          <Badge font="pixel">88x31</Badge>
-        </Fragment>
-        Remember when websites were fun?
-      </StyleCard>
+      </div>
     </div>
+    <section
+      id="look"
+      class="scroll-mt-6 overflow-x-clip ink-box bg-page p-6 sm:p-10"
+    >
+      <h2 class={heading}>Get the look</h2>
+      <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-[1fr_27rem_1fr]">
+        <div
+          class="@container mx-auto flex w-full max-w-108 flex-col ink-box bg-paper graph-paper [--graph-scale:1.5] sm:col-span-full xl:col-span-1 xl:col-start-2 xl:row-start-1"
+          role="img"
+          aria-label="A small page with each of the numbered pieces on it."
+        >
+          <div class="flex flex-wrap items-center gap-2.5 border-b-3 border-pen bg-paper px-2.5 py-3.5 font-hand font-semibold sm:gap-4 sm:px-4">
+            <span class={dot}>1</span>
+            <span class="ink-box-sm bg-paper px-1.5 py-0.5 transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-ink-xs sm:px-3">
+              Press me
+            </span>
+            <span class="ink-box-sm bg-page px-1.5 py-0.5 sm:px-3">
+              You are here
+            </span>
+          </div>
+          <div class="flex grow flex-col justify-between gap-16 px-6 pt-7 pb-6 sm:px-9">
+            <div class="relative ink-box bg-paper px-5 pt-5 pb-28">
+              <p class="font-hand text-[min(2.25rem,9.5cqw)] leading-tight font-bold">
+                <Highlight>Important!</Highlight>
+              </p>
+              <div class="mt-6 space-y-3.5 *:h-1.5 *:bg-grid">
+                <div></div>
+                <div class="w-11/12"></div>
+                <div class="w-2/5"></div>
+              </div>
+              <StickyNote
+                tilt={-4}
+                class="absolute -right-3 -bottom-8 min-h-34 w-42"
+              >
+                I've been here the whole time!
+              </StickyNote>
+              <span class:list={[dot, "absolute bottom-8 -left-9 sm:-left-11"]}>
+                2
+              </span>
+              <span class:list={[dot, "absolute -top-4 right-4"]}>4</span>
+              <span class:list={[dot, "absolute top-22 -right-5"]}>5</span>
+              <span class:list={[dot, "absolute right-34 -bottom-9"]}>6</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class={dot}>3</span>
+              <div class="flex flex-1 basis-32 flex-wrap gap-3">
+                <Badge colour="yellow">
+                  Made with
+                  <br />
+                  pastels
+                </Badge>
+                <Badge font="pixel">88x31</Badge>
+              </div>
+            </div>
+          </div>
+        </div>
+        {[pieces.slice(0, 3), pieces.slice(3)].map((side) => (
+          <div class="flex flex-col justify-between gap-8 xl:py-2">
+            {side.map(({ number, name, about }) => (
+              <section class="flex flex-wrap gap-x-3">
+                <span class={dot}>{number}</span>
+                <div class="flex-1 basis-32">
+                  <h3 class="font-hand text-2xl font-bold">{name}</h3>
+                  <p class="mt-1 leading-7">{about}</p>
+                </div>
+              </section>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p
+        class:list={[folio, "mt-8 flex flex-wrap justify-between"]}
+        aria-hidden="true"
+      >
+        <span>2 Stylish move!</span>
+        <span class="ml-auto">Stylish move! 3</span>
+      </p>
+    </section>
+    <div class="grid divide-pen ink-box bg-paper max-lg:divide-y-3 lg:grid-cols-2 lg:divide-x-3">
+      <section id="colours" class="flex scroll-mt-6 flex-col p-6 sm:p-10">
+        <h2 class={heading}>Page colours</h2>
+        <p class="mt-4 body-text">
+          A palette of pastel colours. I just think they look neat.
+        </p>
+        <ul
+          role="list"
+          class="mt-6 grid grow grid-cols-[repeat(auto-fit,minmax(1.4rem,1fr))] divide-x-3 divide-pen border-3 border-pen"
+        >
+          {pastels.map(({ colour, page }) => (
+            <li
+              class:list={[
+                "flex min-h-56 items-end justify-center pb-3 font-hand text-xl leading-none font-bold",
+                fills[colour],
+              ]}
+            >
+              <span class="sr-only">{colour}:</span>
+              <span class="rotate-180 [writing-mode:vertical-rl]">{page}</span>
+            </li>
+          ))}
+        </ul>
+        <p class:list={[folio, "mt-6"]} aria-hidden="true">
+          4 Stylish move!
+        </p>
+      </section>
+      <section id="fonts" class="flex scroll-mt-6 flex-col p-6 sm:p-10">
+        <h2 class={heading}>Fonts</h2>
+        <p class="mt-4 body-text">
+          A handwritten look for my headings, a more readable font for my
+          writing, a retro-looking one for labels, and a monospace one for code.
+        </p>
+        <div class="mt-6 grow divide-y-3 divide-pen border-y-3 border-pen">
+          <p class="py-3 font-hand text-4xl font-bold sm:text-5xl">
+            Shantell Sans
+          </p>
+          <p class="py-3 text-4xl sm:text-5xl">Nunito</p>
+          <p class="py-4 font-pixel text-3xl uppercase sm:text-4xl">
+            Silkscreen
+          </p>
+          <p class="py-3.5 font-mono text-3xl sm:text-4xl">JetBrains Mono</p>
+        </div>
+        <p class:list={[folio, "mt-6 text-right"]} aria-hidden="true">
+          Stylish move! 5
+        </p>
+      </section>
+    </div>
+    <section
+      id="seen"
+      class="scroll-mt-6 overflow-x-clip ink-box bg-paper p-6 sm:p-10"
+    >
+      <h2 class={heading}>As seen on</h2>
+      <div class="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+        <StyleCard title="Comic panels" page="About" colour="purple">
+          <div
+            slot="sample"
+            class="relative w-full self-stretch border-3 border-pen max-sm:aspect-4/3"
+          >
+            <Image
+              src={cassie}
+              alt="Cassie again, just as angry."
+              width={1024}
+              class="absolute inset-0 size-full object-cover object-[50%_25%]"
+            />
+            <SpeechBalloon class="absolute top-2 left-2 text-base!">
+              Merry
+              <br />
+              Christmas :)
+            </SpeechBalloon>
+          </div>
+          They make the photos on my site a little more interesting, with little
+          comments here and there to keep things light-hearted.
+        </StyleCard>
+        <StyleCard title="Bullet journal" page="Now" colour="turquoise">
+          <div
+            slot="sample"
+            class="w-full space-y-2.5 self-stretch ink-box-sm bg-paper p-4 pb-5"
+          >
+            <p class="border-b-3 border-pen pb-1.5 font-hand text-2xl font-bold">
+              Updated Dec&nbsp;2026
+            </p>
+            <p class="pixel-label text-sm">Building</p>
+            <ul role="list" class="space-y-1 pl-7">
+              <Bullet type="task">Something new</Bullet>
+              <Bullet type="done">Something else</Bullet>
+            </ul>
+          </div>
+          A nice way to organize different ideas in one place.
+        </StyleCard>
+        <StyleCard title="Science fair board" page="Projects" colour="lime">
+          <div
+            slot="sample"
+            class="flex w-full flex-col self-stretch font-pixel text-[0.625rem] uppercase"
+            aria-hidden="true"
+          >
+            <div class="relative isolate grid grow grid-cols-[1fr_2fr_1fr]">
+              <TriFold class="absolute inset-0 -z-1 size-full drop-shadow-(--shadow-ink-sm) forced-colors:fill-[Canvas] forced-colors:stroke-current" />
+              <div class="space-y-5 px-2 pt-4">
+                <p>What</p>
+                <p>Why</p>
+              </div>
+              <div class="flex flex-col px-2 pb-4">
+                <p class="-mx-4 -mt-2 border-3 border-pen bg-page py-1 text-center font-hand text-base leading-none font-extrabold normal-case">
+                  Project
+                </p>
+                <Image
+                  src={chip8}
+                  alt=""
+                  width={300}
+                  class="my-auto w-full border-3 border-pen"
+                />
+              </div>
+              <p class="px-2 pt-4 text-right">How</p>
+            </div>
+            <div class="h-4 border-3 border-pen bg-paper"></div>
+          </div>
+          Forces me to summarize all my projects down to the essentials.
+        </StyleCard>
+        <StyleCard title="Ruled paper" page="AI" colour="red">
+          <div
+            slot="sample"
+            class="w-full self-stretch ink-box-sm bg-paper ruled-paper pt-8 pr-2 pb-6 pl-12 leading-7 tracking-wide"
+          >
+            <p>Noah Park-Nguyen</p>
+            <p>English 404</p>
+            <p>December 21st, 2026</p>
+          </div>
+          For pages that are all text. Makes it feel like I'm writing an essay.
+        </StyleCard>
+      </div>
+      <p
+        class:list={[folio, "mt-8 flex flex-wrap justify-between"]}
+        aria-hidden="true"
+      >
+        <span>6 Stylish move!</span>
+        <span class="ml-auto">Stylish move! 7</span>
+      </p>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  /* Cut out of a second copy of the photo, so that they cover the title. */
+  .ears {
+    clip-path: polygon(
+      38.7% 34%,
+      38.5% 21.5%,
+      39.5% 17.5%,
+      41.5% 16.6%,
+      43.7% 17.6%,
+      47.5% 22.8%,
+      53.3% 21.5%,
+      60% 20.5%,
+      66.7% 21.9%,
+      71.9% 25.1%,
+      78.5% 21.1%,
+      81.5% 20.6%,
+      83.6% 21.6%,
+      84.2% 24.5%,
+      81.9% 34%
+    );
+  }
+</style>

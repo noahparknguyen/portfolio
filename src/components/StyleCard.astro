@@ -1,25 +1,32 @@
 ---
+import type { Highlighter } from "../lib/colours";
+
 interface Props {
   title: string;
-  class?: string;
+  page: string;
+  colour: Highlighter;
 }
 
-const { title, class: className } = Astro.props;
+const { title, page, colour } = Astro.props;
 ---
 
-<section class="flex flex-col ink-box bg-paper">
-  <div class="space-y-4 p-6">
-    <h2 class="pixel-label">{title}</h2>
-    <p class="body-text">
+<section
+  class="row-span-2 grid grid-rows-subgrid gap-y-4"
+  style={`--color-page: var(--color-highlight-${colour})`}
+>
+  <div>
+    <h3 class="font-hand text-2xl leading-tight font-bold">{title}</h3>
+    <a
+      href={`/${page.toLowerCase()}/`}
+      class="font-hand text-lg font-bold link"
+    >
+      {page}
+    </a>
+    <p class="mt-2 leading-7">
       <slot />
     </p>
   </div>
-  <div
-    class:list={[
-      "order-first flex items-center justify-center overflow-hidden border-b-3 border-pen graph-paper p-6",
-      className,
-    ]}
-  >
+  <div class="order-first grid place-items-center border-3 border-pen bg-page p-4 *:max-w-76">
     <slot name="sample" />
   </div>
 </section>
