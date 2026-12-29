@@ -132,8 +132,11 @@ const links = [
       </Badge>
     </li>
   </ul>
-  <div class="flex flex-col gap-3 font-hand text-lg xl:items-end">
-    <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
+  <div class="flex flex-col gap-3 font-hand text-lg max-sm:w-full xl:items-end">
+    <ul
+      role="list"
+      class="flex flex-wrap justify-between gap-x-1.5 gap-y-2 sm:gap-x-6"
+    >
       {links.map(({ href, label }) => (
         <li>
           <a href={href} class="link">
