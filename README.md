@@ -2,7 +2,7 @@
 
 Take a look at **[noahpn.dev](https://noahpn.dev)**.
 
-![The home page: a welcome card with an intro, between the clock and weather, a ball pit of tool logos, and the last played song and game.](.github/screenshot.png)
+![The home page, laid out like the start of a video game. My greeting is in a dialogue box beside my photo, above my stats, the clock and weather, a ball pit of tool logos, the last played song and game, and an intro.](.github/screenshot.png)
 
 Thanks for checking out my site's source code. I tried to keep things as simple as possible, only adding new dependencies if absolutely necessary.
 
@@ -33,4 +33,4 @@ Every font, icon, logo, image, and inspiration is credited on the [colophon](htt
 
 All animated images featured on this website remain the intellectual property of their respective copyright holders, including HAL Laboratory & Nintendo (_Kirby 64: The Crystal Shards_), Maddy Makes Games (_Celeste_), Edmund McMillen (_The Binding of Isaac_), and Team Cherry (_Hollow Knight: Silksong_, fan animation by [KTholeStudios](https://www.youtube.com/@KTholeStudios)). All media is used strictly for non-commercial tribute.
 
-The screenshot above shows the cover art of _Mint Jams_ by Casiopea (Alfa Records) and _Celeste_ (Maddy Makes Games), which belong to their owners.
+The screenshot above shows the cover art of the _Skeleton Boomerang_ soundtrack by +TEK (Skeleboom Project) and _Slay the Spire_ (Mega Crit), which belong to their owners.

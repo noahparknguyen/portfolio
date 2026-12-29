@@ -61,3 +61,4 @@ The pages in `src/exports` make the PDF and the images. Only `pnpm dev` serves t
 - **Resume PDF:** open `/exports/full-resume` in Firefox and print it to PDF, on letter paper, with headers and footers off. Save it over `public/noah-park-nguyen-resume.pdf`. It has to fit on one page.
 - **Share images:** `/exports/share-images` holds the share image, `public/og.png`, at 1200×630, and the GitHub preview, `.github/social-preview.png`, at 1280×640. Screenshot each at its exact size. The GitHub preview is uploaded by hand, in the repository's settings under "Social preview".
 - **GitHub profile banner:** `/exports/banner` is drawn at twice its size. Screenshot it at 1692×400, and save it over `banner.png` in the profile repository.
+- **README screenshot:** `.github/screenshot.png` is the home page at 1280 pixels wide, without the footer. Retake it when the home page's look changes, then update its description and the cover art's credit in the README.
