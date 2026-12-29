@@ -6,7 +6,7 @@ import Sail from "../components/Sail.astro";
 import headshot from "../assets/images/headshot.jpg";
 import MapPin from "../assets/icons/contact/map-pin.svg";
 import Mail from "../assets/icons/contact/mail.svg";
-import GitHub from "../assets/logos/github.svg";
+import github from "../assets/logos/github.svg";
 import linkedin from "../assets/logos/linkedin.png";
 import Pennant from "../assets/pennant.svg";
 import Ripples from "../assets/ripples.svg";
@@ -21,7 +21,7 @@ const contactList = [
     label: contact.linkedin.label,
     href: contact.linkedin.href,
   },
-  { icon: GitHub, label: contact.github.label, href: contact.github.href },
+  { logo: github, label: contact.github.label, href: contact.github.href },
 ];
 
 const skills = [
@@ -102,7 +102,7 @@ const skills = [
                     alt=""
                     width={32}
                     loading="eager"
-                    class="w-4 shrink-0"
+                    class="w-4 shrink-0 forced-color-adjust-none forced-colors:bg-paper forced-colors:p-px"
                   />
                 )}
                 {href ? (

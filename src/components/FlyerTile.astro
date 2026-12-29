@@ -32,7 +32,7 @@ const { name, href, why, logo, stack, big, dark } = Astro.props;
       alt=""
       width={224}
       class:list={[
-        "shrink-0 object-contain sm:h-20 sm:w-36 sm:object-left",
+        "shrink-0 object-contain forced-color-adjust-none sm:h-20 sm:w-36 sm:object-left forced-colors:bg-paper forced-colors:object-center forced-colors:p-1.5",
         big ? "size-24" : "h-14 w-18",
         big === "wide" && "lg:size-44",
         big === "tall" && "lg:h-48 lg:w-auto lg:self-start xl:h-60",
@@ -67,7 +67,7 @@ const { name, href, why, logo, stack, big, dark } = Astro.props;
             src={logo}
             alt={name}
             width={224}
-            class="h-14 w-auto object-contain sm:h-20"
+            class="h-14 w-auto object-contain forced-color-adjust-none sm:h-20 forced-colors:bg-paper forced-colors:p-1.5"
           />
         </a>
       ))}
