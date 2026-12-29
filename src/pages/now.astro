@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeading from "../components/PageHeading.astro";
 import Highlight from "../components/Highlight.astro";
 import StickyNote from "../components/StickyNote.astro";
 import Calendar from "../components/Calendar.astro";
 import JournalBox from "../components/JournalBox.astro";
 import Bullet from "../components/Bullet.astro";
+import Highlighter from "../assets/highlighter.svg";
 import { bullets } from "../lib/bullets";
 
 // Without the time, the date is read as UTC, which is still the day before here.
@@ -22,10 +22,9 @@ const key = [bullets.task, bullets.note, bullets.event];
   description="What I'm up to at this very moment, from games I'm playing to software I'm learning."
   colour="turquoise"
 >
-  <PageHeading class="mb-6 max-w-6xl!">What's going on?</PageHeading>
   <div class="w-full max-w-6xl ink-box bg-page p-2 body-text sm:p-3 lg:p-5">
     <div class="grid gap-0.75 border-3 border-pen bg-pen lg:grid-cols-2">
-      <div class="relative flex flex-col gap-12 bg-paper px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:pr-14">
+      <div class="relative flex flex-col gap-12 bg-paper px-4 pt-6 pb-16 sm:px-8 sm:pt-8 lg:pr-14">
         <span
           class="absolute bottom-9 left-5 font-hand text-base tracking-normal lg:bottom-4"
           aria-hidden="true"
@@ -33,6 +32,19 @@ const key = [bullets.task, bullets.note, bullets.event];
           {updated.getMonth() + 1}
         </span>
         <div class="space-y-8">
+          <div class="@container relative z-10">
+            <h1 class="ink-text text-left font-hand text-[19cqw] leading-none font-extrabold tracking-normal sm:max-lg:text-[10cqw]">
+              <span class="sr-only">What's going on?</span>
+              <span aria-hidden="true">
+                <span class="text-page">What's goi</span>ng on?
+              </span>
+            </h1>
+            <Highlighter
+              class="mt-3 -mr-2 ml-auto w-[94cqw] -rotate-5 drop-shadow-(--shadow-ink-sm) sm:w-1/2 lg:absolute lg:top-[10cqw] lg:left-[105cqw] lg:w-[113cqw] lg:-rotate-9"
+              role="img"
+              aria-label="A highlighter with a smiley face on it, partway through colouring in the title."
+            />
+          </div>
           <div class="flex flex-col justify-between gap-6 sm:flex-row">
             <div class="space-y-4">
               <p class="font-hand text-2xl font-bold sm:text-3xl">
@@ -107,7 +119,7 @@ const key = [bullets.task, bullets.note, bullets.event];
           </Bullet>
         </JournalBox>
       </div>
-      <div class="relative flex flex-col gap-12 bg-paper px-4 py-16 sm:px-8 lg:pt-12 lg:pl-14">
+      <div class="relative flex flex-col gap-12 bg-paper px-4 py-16 sm:px-8 lg:pt-[45%] lg:pl-14">
         <div class="absolute inset-x-2 -top-8.5 h-16 bg-[url(../assets/ring-tall.svg)] bg-repeat-space lg:inset-x-auto lg:inset-y-3 lg:-left-8.5 lg:h-auto lg:w-16 lg:bg-[url(../assets/ring.svg)]"></div>
         <span
           class="absolute right-5 bottom-4 font-hand text-base tracking-normal"
