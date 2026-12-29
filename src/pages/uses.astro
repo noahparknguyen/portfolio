@@ -258,8 +258,11 @@ const hardware: Tile[] = [
       {rules.map((rule) => (
         <FlyerTile {...rule} />
       ))}
-      <p class="bg-paper px-4 py-3 text-center font-hand tracking-normal lg:col-span-3">
+      <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-paper px-4 py-2 text-center font-hand tracking-normal text-balance lg:col-span-3">
         This is how I pick out friends as well.
+        <span class="smiley" aria-hidden="true">
+          :)
+        </span>
       </p>
     </div>
     {software.map(({ heading, items, also }) => (

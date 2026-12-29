@@ -11,7 +11,7 @@ import firefox from "../assets/logos/firefox.svg";
 import zsh from "../assets/logos/zsh.svg";
 import javascript from "../assets/logos/javascript.svg";
 
-const techs: { name: string; logo: ImageMetadata }[] = [
+const techs: { name: string; logo?: ImageMetadata }[] = [
   { name: "Zed", logo: zed },
   { name: "Obsidian", logo: obsidian },
   { name: "Ubuntu", logo: ubuntu },
@@ -22,6 +22,7 @@ const techs: { name: string; logo: ImageMetadata }[] = [
   { name: "Firefox", logo: firefox },
   { name: "Zsh", logo: zsh },
   { name: "JavaScript", logo: javascript },
+  { name: "Smiley face" },
 ];
 ---
 
@@ -36,16 +37,22 @@ const techs: { name: string; logo: ImageMetadata }[] = [
     {techs.map(({ name, logo }) => (
       <li
         title={name}
-        class="grid size-14 place-items-center rounded-full border-3 border-pen bg-page text-pen forced-color-adjust-none select-none"
+        class="smiley text-[1.4rem] text-pen filter-none forced-color-adjust-none select-none"
       >
-        <img
-          src={logo.src}
-          alt={name}
-          width={logo.width}
-          height={logo.height}
-          draggable="false"
-          class="pointer-events-none size-8 object-contain"
-        />
+        {logo ? (
+          <img
+            src={logo.src}
+            alt={name}
+            width={logo.width}
+            height={logo.height}
+            draggable="false"
+            class="pointer-events-none size-[1.375em] object-contain"
+          />
+        ) : (
+          <span role="img" aria-label={name}>
+            :)
+          </span>
+        )}
       </li>
     ))}
   </ul>
@@ -67,12 +74,17 @@ const techs: { name: string; logo: ImageMetadata }[] = [
   if (pit) {
     const list = pit.querySelector("ul")!;
     const items = [...list.querySelectorAll<HTMLElement>("li")];
-    const radii = items.map(() => Math.round(28 + Math.random() * 12));
     const thickness = 100;
     const step = 1000 / 60;
 
     let width = pit.clientWidth;
     let height = pit.clientHeight;
+
+    // Each ball gets a share of the pit, so they fit however many there are.
+    const share = Math.sqrt((width * height) / items.length);
+    const radii = items.map(() =>
+      Math.round(share * (0.34 + Math.random() * 0.14)),
+    );
 
     const engine = Engine.create({ enableSleeping: true });
     let walls: Matter.Body[] = [];
@@ -129,9 +141,8 @@ const techs: { name: string; logo: ImageMetadata }[] = [
     list.classList.add("block");
     items.forEach((item, i) => {
       item.classList.add("absolute", "top-0", "left-0");
-      item.style.width = item.style.height = `${radii[i] * 2}px`;
-      const logo = item.querySelector("img")!;
-      logo.style.width = logo.style.height = `${Math.round(radii[i] * 1.1)}px`;
+      // A ball is 2.5em wide.
+      item.style.fontSize = `${(radii[i] * 2) / 2.5}px`;
     });
 
     const draw = () => {
